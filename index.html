@@ -1,1072 +1,712 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Weeks & Leaps · baby growth ruler, week by week</title>
-<meta name="description" content="A week-by-week baby growth ruler from birth to 24 months: developmental leaps, growth spurts, teething windows and milestones. Free, private, works offline. ES/EN.">
+<title>Weeks & Leaps · your baby’s first two years, week by week</title>
+<meta name="description" content="Your baby’s first two years, week by week: what to expect, one thing to do, milestones to spot and a letter from your baby. Free, private, works offline. EN/ES.">
 <link rel="canonical" href="https://weeksandleaps.netlify.app/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Weeks & Leaps · baby growth ruler">
-<meta property="og:description" content="Enter your baby's birth date and get a personal week-by-week ruler of leaps, growth spurts, teething and milestones. No accounts, data never leaves your device.">
+<meta property="og:title" content="Weeks & Leaps · your baby’s first two years">
+<meta property="og:description" content="What to expect each week, one thing to do, milestones to spot and a letter from your baby. No accounts, and nothing leaves your device.">
 <meta property="og:image" content="https://weeksandleaps.netlify.app/og-image.png">
 <meta property="og:url" content="https://weeksandleaps.netlify.app/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#E5E9DA">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --paper:#EFF1E7;
-    --paper-alt:#E5E9DA;
-    --paper-deep:#DDE2CE;
-    --ink:#212C24;
-    --ink-soft:#63715F;
-    --line:#B7C2AC;
-    --gold:#A9841F;
-    --gold-bg:#F2E9CE;
-    --teal:#4C7186;
-    --teal-bg:#DEE9EC;
-    --plum:#8C5F82;
-    --plum-bg:#EBE0E9;
-    --indigo:#565C96;
-    --indigo-bg:#E4E5F2;
-    --amber:#B5721E;
-    --amber-bg:#F3E3C8;
-    --sage:#5E7A4E;
-    --sage-bg:#E4EBDC;
-    --coral:#C05A3F;
-    --coral-bg:#F6E2D9;
-    --white:#FBFAF6;
-    --shadow-ambient:0 18px 40px -18px rgba(33,44,36,0.28);
-    --shadow-contact:0 2px 6px -1px rgba(33,44,36,0.14);
-    --shadow-lift:0 26px 50px -20px rgba(33,44,36,0.38), 0 4px 10px -2px rgba(33,44,36,0.18);
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:
-      radial-gradient(1200px 700px at 50% -10%, rgba(251,250,246,0.85), rgba(251,250,246,0) 60%),
-      radial-gradient(900px 900px at 110% 110%, rgba(183,194,172,0.30), rgba(183,194,172,0) 55%),
-      var(--paper);
-    color:var(--ink);
-    font-family:'Inter',sans-serif;
-    -webkit-font-smoothing:antialiased;
-    min-height:100vh;
-  }
-  /* paper grain over everything, very faint */
-  body::before{
-    content:'';
-    position:fixed; inset:0;
-    pointer-events:none; z-index:100;
-    opacity:0.05;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  /* ---------- header plaque: a hanging wooden sign ---------- */
-  .plaque{
-    position:sticky;
-    top:0;
-    z-index:5;
-    background:linear-gradient(180deg, #EBEEDF 0%, var(--paper-alt) 100%);
-    border-bottom:1px solid var(--line);
-    box-shadow:0 1px 0 rgba(251,250,246,0.9) inset, 0 6px 18px -12px rgba(33,44,36,0.25);
-    padding:calc(14px + env(safe-area-inset-top)) 16px 12px;
-    text-align:center;
-    transition:box-shadow .3s ease;
-  }
-  .plaque.scrolled{
-    box-shadow:0 1px 0 rgba(251,250,246,0.9) inset, 0 14px 28px -14px rgba(33,44,36,0.45);
-  }
-  .eyebrow{
-    font-family:'IBM Plex Mono',monospace;
-    font-size:0.66rem;
-    letter-spacing:0.16em;
-    text-transform:uppercase;
-    color:var(--ink-soft);
-    margin-bottom:4px;
-  }
-  .plaque h1{
-    font-family:'Fraunces',serif;
-    font-weight:400;
-    font-style:italic;
-    font-size:0.98rem;
-    margin:0 0 10px;
-    color:var(--ink-soft);
-  }
-  .plaque h1 b{ font-style:normal; font-weight:600; color:var(--ink); }
-  .today-stat{
-    display:flex;
-    align-items:baseline;
-    justify-content:center;
-    gap:10px;
-  }
-  .today-big{
-    font-family:'Fraunces',serif;
-    font-weight:600;
-    font-size:2.7rem;
-    line-height:1;
-    color:var(--coral);
-    text-shadow:0 1px 0 rgba(251,250,246,0.8);
-  }
-  .today-label{ font-size:0.92rem; color:var(--ink-soft); }
-  .today-sub{
-    margin-top:5px;
-    font-family:'IBM Plex Mono',monospace;
-    font-size:0.76rem;
-    color:var(--ink-soft);
-  }
-  .plaque-tools{
-    margin-top:8px;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    gap:14px;
-    flex-wrap:wrap;
-  }
-  .lang-toggle{
-    display:inline-flex;
-    border:1px solid var(--line);
-    border-radius:999px;
-    overflow:hidden;
-    background:var(--white);
-    box-shadow:var(--shadow-contact), inset 0 1px 0 rgba(251,250,246,0.9);
-  }
-  .lang-toggle button{
-    appearance:none;
-    border:0;
-    background:transparent;
-    font-family:'IBM Plex Mono',monospace;
-    font-size:0.72rem;
-    font-weight:600;
-    letter-spacing:0.08em;
-    color:var(--ink-soft);
-    padding:10px 16px;
-    min-height:40px;
-    cursor:pointer;
-  }
-  .lang-toggle button.active{
-    background:var(--ink);
-    color:var(--white);
-  }
-  .link-btn{
-    appearance:none;
-    border:0;
-    background:transparent;
-    font-family:'IBM Plex Mono',monospace;
-    font-size:0.72rem;
-    color:var(--ink-soft);
-    text-decoration:underline;
-    text-underline-offset:3px;
-    cursor:pointer;
-    padding:10px 6px;
-    min-height:40px;
-  }
-  .link-btn:hover{ color:var(--ink); }
-
-  /* ---------- legend explainer ---------- */
-  .legend-panel{
-    max-width:560px;
-    margin:18px auto 6px;
-    padding:0 16px;
-  }
-  .legend-panel details{
-    background:var(--white);
-    border:1px solid var(--line);
-    border-radius:14px;
-    box-shadow:var(--shadow-contact), var(--shadow-ambient);
-    overflow:hidden;
-  }
-  .legend-panel summary{
-    list-style:none;
-    cursor:pointer;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
-    padding:14px 18px;
-    min-height:48px;
-    font-family:'Fraunces',serif;
-    font-style:italic;
-    font-size:0.95rem;
-    color:var(--ink);
-    user-select:none;
-  }
-  .legend-panel summary::-webkit-details-marker{ display:none; }
-  .legend-panel summary .chev{
-    font-family:'IBM Plex Mono',monospace;
-    font-style:normal;
-    color:var(--ink-soft);
-    transition:transform .25s ease;
-  }
-  .legend-panel details[open] summary .chev{ transform:rotate(180deg); }
-  .legend-grid{
-    display:grid;
-    grid-template-columns:1fr;
-    gap:1px;
-    background:rgba(183,194,172,0.4);
-    border-top:1px solid rgba(183,194,172,0.4);
-  }
-  @media (min-width:640px){
-    .legend-grid{ grid-template-columns:1fr 1fr; }
-  }
-  .legend-item{
-    background:var(--white);
-    padding:12px 16px;
-    display:flex;
-    gap:12px;
-    align-items:flex-start;
-  }
-  .legend-item .glyph{
-    flex-shrink:0;
-    width:38px; height:38px;
-    border-radius:10px;
-    display:flex; align-items:center; justify-content:center;
-    font-size:1.1rem;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,0.7), 0 1px 2px rgba(33,44,36,0.12);
-  }
-  .legend-item .txt{ font-size:0.78rem; line-height:1.45; color:var(--ink-soft); }
-  .legend-item .txt b{
-    display:block;
-    color:var(--ink);
-    font-weight:600;
-    font-size:0.8rem;
-    margin-bottom:1px;
-  }
-
-  /* ---------- the ruler: a raised paper strip ---------- */
-  .ruler-wrap{
-    max-width:600px;
-    margin:14px auto 0;
-    padding:0 12px 30px;
-    perspective:1200px;
-  }
-  .ruler-board{
-    position:relative;
-    background:linear-gradient(180deg, var(--white) 0%, #F6F5EE 100%);
-    border:1px solid var(--line);
-    border-radius:18px;
-    box-shadow:var(--shadow-contact), var(--shadow-ambient),
-      inset 0 1px 0 rgba(255,255,255,0.9);
-    padding:16px 14px 22px 64px;
-  }
-  /* two "nail holes" at the top of the board */
-  .ruler-board::before, .ruler-board::after{
-    content:'';
-    position:absolute;
-    top:12px;
-    width:9px; height:9px;
-    border-radius:50%;
-    background:var(--paper-deep);
-    box-shadow:inset 0 1.5px 2.5px rgba(33,44,36,0.35), 0 1px 0 rgba(255,255,255,0.8);
-  }
-  .ruler-board::before{ left:22px; }
-  .ruler-board::after{ right:22px; }
-  /* the measurement rail running down the left edge */
-  .spine{
-    position:absolute;
-    left:40px;
-    top:28px;
-    bottom:22px;
-    width:8px;
-    border-radius:5px;
-    background:linear-gradient(180deg,#EBEEE0,#DFE4D2);
-    box-shadow:
-      inset 0 0 0 1px rgba(183,194,172,0.55),
-      inset 1px 1px 2px rgba(255,255,255,0.75),
-      2px 0 5px -2px rgba(33,44,36,0.16);
-  }
-  .row{
-    position:relative;
-    padding:7px 4px 7px 2px;
-    border-bottom:1px solid rgba(183,194,172,0.28);
-    border-radius:9px;
-    transform-origin:left center;
-    transition:transform .18s ease, box-shadow .18s ease, background-color .18s ease;
-  }
-  .row-main{
-    display:flex;
-    align-items:flex-start;
-    gap:12px;
-  }
-  /* graduation tick that meets the rail */
-  .row .tick{
-    position:absolute;
-    left:-22px;
-    top:9px;
-    width:15px;
-    height:2px;
-    border-radius:2px;
-    background:var(--line);
-  }
-  .row.milestone .tick{ background:var(--sage); }
-  .row.teething .tick{ background:var(--amber); }
-  .row.fussy .tick{ background:var(--indigo); }
-  .row.fussy{ background:rgba(86,92,150,0.055); }
-  .row.spurt .tick{ background:var(--plum); }
-  .row.spurt{ background:rgba(140,95,130,0.06); }
-  .row.leap .tick{ background:var(--teal); }
-  .row.leap{ background:rgba(76,113,134,0.05); }
-  .row.month .tick{ width:26px; height:3px; background:var(--gold); left:-33px; box-shadow:0 0 0 1px rgba(169,132,31,0.15); }
-  .row.month{ background:rgba(169,132,31,0.07); box-shadow:inset 3px 0 0 -1px var(--gold); }
-
-  /* gauge = the ruler graduation number */
-  .gauge{
-    flex-shrink:0;
-    width:34px;
-    text-align:right;
-    font-family:'IBM Plex Mono',monospace;
-    line-height:1;
-    padding-top:1px;
-  }
-  .gauge b{
-    display:block;
-    font-size:1.02rem;
-    font-weight:600;
-    color:var(--ink);
-    text-shadow:0 1px 0 rgba(255,255,255,0.7);
-  }
-  .gauge i{
-    font-style:normal;
-    font-size:0.56rem;
-    letter-spacing:0.06em;
-    text-transform:uppercase;
-    color:var(--ink-soft);
-  }
-  .row.month .gauge b{ color:var(--gold); }
-
-  .rbody{
-    flex:1;
-    min-width:0;
-    display:flex;
-    flex-direction:column;
-    gap:5px;
-    padding-top:1px;
-  }
-  .rmeta{
-    display:flex;
-    align-items:baseline;
-    gap:8px;
-    flex-wrap:wrap;
-  }
-  .date{
-    font-family:'IBM Plex Mono',monospace;
-    font-size:0.72rem;
-    color:var(--ink-soft);
-    line-height:1.3;
-  }
-  .age{
-    font-size:0.66rem;
-    font-weight:600;
-    color:var(--ink-soft);
-    background:var(--paper-alt);
-    border-radius:6px;
-    padding:1px 6px;
-    box-shadow:inset 0 0 0 1px rgba(183,194,172,0.5);
-  }
-  .badges{ display:flex; gap:6px; flex-wrap:wrap; }
-  .note-line{
-    font-size:0.72rem;
-    line-height:1.45;
-    padding:5px 10px;
-    border-radius:8px;
-    border-left:3px solid currentColor;
-  }
-  .note-line.spurt{ color:var(--plum); background:rgba(140,95,130,0.09); }
-  .note-line.fussy{ color:var(--indigo); background:rgba(86,92,150,0.09); }
-  .note-line.teething{ color:var(--amber); background:rgba(181,114,30,0.10); }
-  .note-line.milestone{ color:var(--sage); background:rgba(94,122,78,0.10); }
-  .badge{
-    font-size:0.65rem;
-    font-family:'Inter',sans-serif;
-    font-weight:600;
-    padding:3px 8px;
-    border-radius:20px;
-    white-space:nowrap;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,0.55), 0 1px 2px rgba(33,44,36,0.10);
-  }
-  .badge.month{ background:var(--gold-bg); color:var(--gold); }
-  .badge.leap{ background:var(--teal-bg); color:var(--teal); }
-  .badge.spurt{ background:var(--plum-bg); color:var(--plum); }
-  .badge.fussy{ background:var(--indigo-bg); color:var(--indigo); }
-  .badge.teething{ background:var(--amber-bg); color:var(--amber); }
-  .badge.milestone{ background:var(--sage-bg); color:var(--sage); }
-  .badge.birth{ background:var(--coral-bg); color:var(--coral); }
-  .badge.today{ background:var(--coral); color:var(--white); box-shadow:0 2px 6px -1px rgba(192,90,63,0.55); }
-
-  /* the "today" card pops toward the viewer */
-  .row.today{
-    background:linear-gradient(180deg, #F9E7DE 0%, var(--coral-bg) 100%);
-    border:1px solid rgba(192,90,63,0.35);
-    border-radius:12px;
-    margin:6px -8px;
-    padding:12px 12px;
-    scroll-margin-top:170px;
-    box-shadow:var(--shadow-lift), inset 0 1px 0 rgba(255,255,255,0.8);
-    transform:translateZ(30px) scale(1.015);
-    z-index:2;
-  }
-  .row.today .tick{ background:var(--coral); width:28px; left:-33px; height:3px; }
-  .row.today .gauge b{ color:var(--coral); }
-
-  /* hover tilt on capable devices */
-  @media (hover:hover) and (prefers-reduced-motion: no-preference){
-    .row:not(.today):hover{
-      transform:rotateX(2.2deg) translateY(-1px) translateZ(6px);
-      background-color:rgba(251,250,246,0.9);
-      box-shadow:0 10px 22px -14px rgba(33,44,36,0.35);
-      z-index:1;
-    }
-  }
-  @media (prefers-reduced-motion: no-preference){
-    .row:active{ transform:scale(0.995); }
-  }
-  @media (prefers-reduced-motion: reduce){
-    html{ scroll-behavior:auto; }
-    .row, .setup-card, .legend-panel summary .chev{ transition:none; animation:none; }
-    .row.today{ transform:none; }
-  }
-
-  /* ---------- footer ---------- */
-  footer{
-    max-width:600px;
-    margin:6px auto 0;
-    padding:10px 20px calc(40px + env(safe-area-inset-bottom));
-    text-align:center;
-  }
-  footer .foot-block{
-    font-size:0.7rem;
-    color:var(--ink-soft);
-    line-height:1.55;
-    margin:0 0 12px;
-  }
-  footer .foot-block b{ color:var(--ink); font-weight:600; }
-  footer details{
-    text-align:left;
-    max-width:460px;
-    margin:0 auto 14px;
-    font-size:0.72rem;
-    color:var(--ink-soft);
-    line-height:1.55;
-  }
-  footer details summary{
-    cursor:pointer;
-    text-align:center;
-    font-family:'Fraunces',serif;
-    font-style:italic;
-    font-size:0.85rem;
-    color:var(--ink);
-    padding:8px;
-    min-height:40px;
-  }
-  .foot-mark{
-    font-family:'IBM Plex Mono',monospace;
-    font-size:0.66rem;
-    letter-spacing:0.12em;
-    text-transform:uppercase;
-    color:var(--ink-soft);
-    opacity:0.8;
-  }
-
-  /* ---------- setup screen ---------- */
-  .setup{
-    min-height:100vh;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:24px 16px;
-    perspective:900px;
-  }
-  .setup-card{
-    background:linear-gradient(180deg, var(--white) 0%, #F5F4EC 100%);
-    border:1px solid var(--line);
-    border-radius:20px;
-    box-shadow:var(--shadow-lift), inset 0 1px 0 rgba(255,255,255,0.9);
-    padding:34px 28px 30px;
-    max-width:400px;
-    width:100%;
-    text-align:center;
-    animation:cardIn .55s cubic-bezier(.2,.7,.3,1) both;
-  }
-  @keyframes cardIn{
-    from{ opacity:0; transform:translateY(26px) rotateX(7deg); }
-    to{ opacity:1; transform:translateY(0) rotateX(0); }
-  }
-  .setup-card .eyebrow{ margin-bottom:8px; }
-  .setup-card h2{
-    font-family:'Fraunces',serif;
-    font-weight:600;
-    font-size:1.45rem;
-    margin:0 0 8px;
-  }
-  .setup-card p{
-    font-size:0.8rem;
-    color:var(--ink-soft);
-    line-height:1.5;
-    margin:0 0 20px;
-  }
-  .setup-card input[type="date"]{
-    width:100%;
-    font-family:'IBM Plex Mono',monospace;
-    font-size:1rem;
-    color:var(--ink);
-    background:var(--paper);
-    border:1px solid var(--line);
-    border-radius:12px;
-    padding:13px 14px;
-    min-height:48px;
-    box-shadow:inset 0 2px 4px rgba(33,44,36,0.08);
-  }
-  .setup-card .err{
-    display:none;
-    color:var(--coral);
-    font-size:0.75rem;
-    margin:10px 0 0;
-    line-height:1.4;
-  }
-  .setup-card .err.show{ display:block; }
-  .setup-card .go{
-    appearance:none;
-    width:100%;
-    margin-top:18px;
-    border:0;
-    border-radius:12px;
-    background:var(--ink);
-    color:var(--white);
-    font-family:'Fraunces',serif;
-    font-weight:600;
-    font-size:1rem;
-    padding:14px;
-    min-height:48px;
-    cursor:pointer;
-    box-shadow:0 8px 18px -8px rgba(33,44,36,0.5), inset 0 1px 0 rgba(255,255,255,0.15);
-    transition:transform .15s ease, box-shadow .15s ease;
-  }
-  @media (prefers-reduced-motion: no-preference){
-    .setup-card .go:hover{ transform:translateY(-1px); box-shadow:0 12px 24px -10px rgba(33,44,36,0.55), inset 0 1px 0 rgba(255,255,255,0.15); }
-    .setup-card .go:active{ transform:translateY(1px) scale(0.99); }
-  }
-  .setup-card .setup-lang{ margin-top:18px; display:flex; justify-content:center; }
-  .setup-card .cancel{ margin-top:8px; }
-
+  :root{ color-scheme:light; --ink:#4A1D33; --soft:#75505F; --berry:#B01C50; --pink:#FFC9D6; --butter:#FFE58F; --mint:#C4EBD8; --sky:#CDE7FF; --lilac:#E3DBFF; --peach:#FFD3C2; --gap:12px; }
+  *{ box-sizing:border-box; min-width:0; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{ margin:0; background:#fff; color:var(--ink); font:600 17px/1.45 Nunito,'Trebuchet MS',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  h1,h2,p{ margin:0; }
+  h1,h2{ font-weight:800; line-height:1.15; text-wrap:balance; }
+  h1{ font-size:32px; } h2{ font-size:24px; }
+  a{ color:var(--berry); text-underline-offset:3px; }
+  button,input,textarea{ font:inherit; color:inherit; }
+  button{ cursor:pointer; }
+  :focus-visible{ outline:3px solid var(--berry); outline-offset:3px; }
+  main:focus{ outline:0; }
+  svg{ display:block; }
   .hidden{ display:none !important; }
+  .small{ font-size:15px; } .soft{ color:var(--soft); }
+  .src{ font-size:15px; font-weight:700; align-self:flex-start; padding:3px 0; }
 
-  /* very small screens: tighten the board */
-  @media (max-width:420px){
-    .ruler-board{ padding-left:50px; border-radius:14px; }
-    .spine{ left:32px; }
-    .row-main{ gap:9px; }
-    .gauge{ width:28px; }
-    .badge{ white-space:normal; line-height:1.35; }
+  /* page frame */
+  #app{ max-width:560px; margin:0 auto; padding:calc(22px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(112px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left)); }
+  #view{ display:flex; flex-direction:column; gap:var(--gap); }
+  .bar .brand, .bar .acts{ display:none; }
+  .tabs{ position:fixed; z-index:5; left:50%; transform:translateX(-50%); bottom:calc(14px + env(safe-area-inset-bottom)); width:min(420px,calc(100% - 32px)); padding:5px; border-radius:33px; background:#fff; box-shadow:0 6px 24px rgba(74,29,51,.22); display:flex; }
+  .tabs a{ flex:1; min-height:54px; border-radius:27px; color:var(--ink); font-size:14px; font-weight:800; line-height:1.2; text-decoration:none; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; text-align:center; }
+  .tabs a[aria-current]{ background:var(--pink); }
+  .tabs svg{ width:22px; height:22px; }
+  .hello h1{ font-size:27px; white-space:nowrap; }
+  .hello{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:4px; }
+  .acts{ display:flex; gap:6px; }
+  .chip{ min-height:44px; padding:0 15px; border:0; border-radius:22px; background:#F6EEF1; font-size:15px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; text-decoration:none; color:var(--ink); }
+  .chip.icon{ width:44px; padding:0; }
+  .chip:disabled{ opacity:.4; cursor:default; }
+  .back{ display:inline-flex; align-items:center; gap:8px; min-height:44px; align-self:flex-start; font-weight:800; text-decoration:none; }
+
+  /* tiles */
+  .tile{ position:relative; overflow:hidden; border-radius:30px; padding:20px; display:flex; flex-direction:column; gap:8px; color:var(--ink); text-decoration:none; }
+  .pink{ background:var(--pink); } .butter{ background:var(--butter); } .mint{ background:var(--mint); } .sky{ background:var(--sky); } .lilac{ background:var(--lilac); } .peach{ background:var(--peach); } .berry{ background:var(--berry); color:#fff; }
+  .two{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap); }
+  .col{ display:flex; flex-direction:column; gap:var(--gap); }
+  .big{ flex:none; font-size:42px; font-weight:800; line-height:1; }
+  .two h2{ font-size:19px; }
+  .hero{ min-height:172px; }
+  .hero h1{ font-size:27px; } .hero p{ max-width:47%; }
+  .hero .art{ position:absolute; right:14px; bottom:0; width:min(49%,200px); }
+  .hero .art.tall{ width:auto; height:158px; right:18px; }
+  .hero:has(.tall) h1, .hero:has(.tall) p{ max-width:calc(100% - 162px); }
+  .gmini{ min-height:252px; padding:0; }
+  .gmini svg{ position:absolute; left:0; top:0; height:100%; width:auto; }
+  .gmini span{ position:absolute; left:114px; right:4px; bottom:14px; font-size:14px; font-weight:800; line-height:1.15; letter-spacing:-.01em; }
+  .env{ flex:1; min-height:142px; padding:14px 18px; }
+  .env svg{ position:absolute; left:50%; bottom:0; width:170px; transform:translateX(-50%); }
+  .dear{ font:700 18px/1.1 Mali,cursive; white-space:nowrap; }
+  .count{ min-height:104px; flex-direction:row; align-items:center; gap:9px; padding:14px 12px 14px 16px; font-size:16px; line-height:1.2; }
+  .minis{ display:flex; gap:4px; } .minis svg{ width:30px; }
+  .cta{ min-height:66px; border-radius:33px; font-size:18px; font-weight:800; align-items:center; justify-content:center; text-align:center; padding:12px 20px; }
+  .btn{ width:100%; min-height:56px; border-radius:28px; border:2px solid var(--berry); background:var(--berry); color:#fff; font-size:17px; font-weight:800; padding:8px 20px; }
+  .btn.line{ background:#fff; color:var(--berry); }
+
+  .count.now{ flex-direction:column; align-items:flex-start; justify-content:center; gap:4px; }
+  @media (max-width:379px){
+    .hero h1{ font-size:24px; } .hero .art.tall{ height:140px; } .hero:has(.tall) h1, .hero:has(.tall) p{ max-width:calc(100% - 142px); }
+    .gmini svg{ left:-14px; } .gmini span{ left:100px; right:0; font-size:13px; }
+  }
+
+  /* fussy times */
+  h3{ margin:6px 0 0; font-size:17px; font-weight:800; }
+  ol{ margin:0; padding-left:24px; display:flex; flex-direction:column; gap:8px; } ol li::marker{ font-weight:800; color:var(--berry); }
+  ul{ margin:0; padding-left:22px; display:flex; flex-direction:column; gap:4px; }
+  li::marker{ color:var(--berry); } .berry li::marker{ color:#fff; }
+  .sec{ margin:10px 4px 0; font-size:22px; }
+  .tag{ align-self:flex-start; font-size:14px; font-weight:800; background:rgba(255,255,255,.6); border-radius:14px; padding:4px 12px; }
+  .now ul{ font-weight:800; } .go{ font-weight:800; color:var(--berry); text-decoration:underline; text-underline-offset:3px; margin-top:2px; }
+  .soon{ display:flex; flex-direction:column; }
+  .soon a{ display:flex; flex-direction:column; justify-content:center; min-height:52px; padding:6px 0; color:var(--ink); text-decoration:none; line-height:1.25; border-top:2px solid rgba(74,29,51,.12); }
+  .soon a:first-child{ border-top:0; } .soon span{ font-size:15px; }
+  .gir a b, .gir a small{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+  /* the record */
+  .crow .when{ display:block; width:calc(100% - 50px); height:44px; margin:0 0 8px 50px; font-size:16px; border-width:2px; }
+  .check:not(.on) + .when{ display:none; }
+  details{ border-top:2px solid rgba(74,29,51,.12); } details:first-child{ border-top:0; }
+  summary{ display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:52px; cursor:pointer; list-style:none; } summary::-webkit-details-marker{ display:none; }
+  summary b::before{ content:'+'; display:inline-block; width:22px; color:var(--berry); } details[open] summary b::before{ content:'–'; }
+  .item{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 0; border-top:2px solid rgba(74,29,51,.12); line-height:1.3; } .item:first-child{ border-top:0; }
+  .item div{ display:flex; flex-direction:column; overflow-wrap:anywhere; } .item span{ font-size:15px; } .item .text{ flex:none; font-size:15px; text-align:right; max-width:45%; }
+  .add{ display:flex; flex-direction:column; gap:10px; margin-top:6px; } .add label{ display:flex; flex-direction:column; gap:4px; font-size:15px; }
+  input[type=text]{ width:100%; height:52px; border:2px solid var(--ink); border-radius:26px; background:#fff; padding:0 18px; font-weight:700; }
+  input[type=text]::placeholder{ color:var(--soft); opacity:1; font-weight:600; }
+  .nums{ display:grid; grid-template-columns:repeat(auto-fit,minmax(118px,1fr)); gap:10px; }
+  .chip.cur{ background:var(--ink); color:#fff; } .kids{ flex-wrap:wrap; justify-content:flex-start; }
+  .filebtn{ display:flex; align-items:center; justify-content:center; text-align:center; cursor:pointer; } .filebtn:has(+ .vh:focus-visible){ outline:3px solid var(--berry); outline-offset:3px; }
+  .vh{ position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; }
+  .rep{ background:#fff; border:2px solid rgba(74,29,51,.18); } .rep h1{ font-size:28px; } .blank{ height:150px; }
+  a.btn{ display:flex; align-items:center; justify-content:center; text-decoration:none; }
+
+  /* milestone hearts */
+  .check{ display:flex; align-items:center; gap:12px; width:100%; min-height:54px; padding:5px 0; border:0; background:none; font-weight:700; line-height:1.3; text-align:left; }
+  .check svg{ flex:none; width:38px; }
+  .heart{ fill:#fff; stroke:var(--berry); stroke-width:2.5; stroke-linejoin:round; }
+  .on .heart, .heart.on{ fill:var(--berry); }
+
+  /* giraffe ruler */
+  .gir{ padding:0; }
+  .gir .neck{ position:relative; height:566px; width:100%; max-width:380px; margin:0 auto; }
+  .gir .neck > svg{ position:absolute; left:0; top:0; width:350px; height:566px; }
+  .gir a{ position:absolute; left:44px; right:8px; height:34px; border-radius:17px; padding-left:127px; display:flex; flex-direction:column; justify-content:center; color:var(--ink); text-decoration:none; line-height:1.1; }
+  .gir a b{ font-size:17px; font-weight:800; } .gir a small{ font-size:14px; }
+  .gir a:hover{ background:rgba(255,255,255,.5); }
+  .moves{ display:flex; gap:8px; justify-content:center; }
+
+  /* pace chart */
+  .pace{ position:relative; padding-top:44px; margin-top:6px; }
+  .pace .now{ position:absolute; top:0; bottom:30px; width:3px; background:var(--berry); }
+  .pace .now svg{ position:absolute; left:-18px; top:-4px; width:40px; } .pace .now b{ position:absolute; left:28px; top:6px; color:var(--berry); }
+  .pace .r{ position:relative; padding:7px 0; font-size:16px; font-weight:700; line-height:1.3; }
+  .pace .r span.l{ display:inline-block; background:#fff; padding:0 4px; }
+  .pace .b{ height:34px; margin-top:3px; border-radius:17px; padding:0 12px; font-size:15px; font-weight:800; display:flex; align-items:center; justify-content:space-between; }
+  .pace .x{ position:relative; height:28px; border-top:3px solid var(--ink); padding-top:5px; font-size:15px; font-weight:700; }
+  .pace .x i{ position:absolute; font-style:normal; transform:translateX(-50%); } .pace .x i:last-child{ right:0; transform:none; }
+  .open{ padding:14px 0 10px; display:flex; flex-direction:column; gap:8px; }
+
+  /* letter */
+  .letter{ padding:0; gap:0; }
+  .paper{ position:relative; margin:-18px 14px 0; padding:34px 24px 122px; border-radius:26px; background:#fff; font:500 18px/1.5 Mali,cursive; display:flex; flex-direction:column; gap:14px; }
+  .paper .hands{ position:absolute; left:0; top:-17px; width:100%; }
+  .paper h1{ font:700 28px/1.1 Mali,cursive; } .paper .love{ font-size:22px; font-weight:700; color:var(--berry); }
+  .flap{ position:relative; margin-top:-104px; width:100%; }
+
+  /* forms */
+  label{ font-weight:800; }
+  input[type=date]{ width:100%; height:52px; border:2px solid var(--ink); border-radius:26px; background:#fff; padding:0 18px; font-weight:700; -webkit-appearance:none; appearance:none; }
+  textarea{ width:100%; border:0; border-radius:20px; padding:16px; background:#fff; line-height:1.5; resize:vertical; }
+  textarea::placeholder{ color:var(--soft); opacity:1; }
+  .err{ color:var(--berry); font-weight:800; } .err:empty{ display:none; }
+  #setup{ min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px 16px; }
+  #setup form{ width:min(440px,100%); padding:28px 24px 24px; gap:12px; }
+  #setup .art{ width:210px; margin:0 auto -4px; }
+  .who{ display:grid; grid-template-columns:1fr 1fr; gap:8px; border:0; margin:0; padding:0; }
+  .who legend{ font-weight:800; margin-bottom:6px; padding:0; }
+  .who label{ position:relative; display:flex; align-items:center; justify-content:center; min-height:50px; border-radius:25px; background:#fff; border:2px solid transparent; }
+  .who input{ position:absolute; opacity:0; inset:0; width:100%; height:100%; margin:0; cursor:pointer; }
+  .who label:has(:checked){ border-color:var(--berry); color:var(--berry); }
+  .who label:has(:focus-visible){ outline:3px solid var(--berry); outline-offset:3px; }
+  .text{ border:0; background:none; min-height:44px; font-weight:800; text-decoration:underline; text-underline-offset:3px; }
+  footer a{ display:inline-block; padding:10px 0; font-weight:800; }
+  footer{ margin-top:16px; font-size:15px; color:var(--soft); display:flex; flex-direction:column; gap:4px; text-align:center; }
+  .printed{ display:none; }
+
+  /* desktop */
+  @media (min-width:900px){
+    :root{ --gap:16px; }
+    #app{ max-width:1200px; padding:24px 24px 40px; }
+    .bar{ display:flex; align-items:center; justify-content:space-between; gap:24px; margin-bottom:26px; }
+    .bar .brand{ display:block; font-size:23px; font-weight:800; color:var(--ink); text-decoration:none; } .bar .acts{ display:flex; }
+    .tabs{ position:static; transform:none; width:auto; padding:0; box-shadow:none; gap:4px; }
+    .tabs a{ flex:none; white-space:nowrap; min-height:44px; padding:0 18px; border-radius:22px; font-size:17px; } .tabs svg, .hello .acts{ display:none; }
+    .hello h1{ font-size:40px; }
+    #view.narrow{ max-width:620px; margin:0 auto; }
+    .rowA{ display:grid; grid-template-columns:minmax(0,1.72fr) minmax(0,1fr); gap:var(--gap); }
+    .rowB{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--gap); }
+    .rowA .hero{ padding:28px; min-height:470px; } .rowA .hero h1{ font-size:44px; } .rowA .hero p{ max-width:46ch; } .rowA .hero .art{ width:min(400px,58%); right:28px; }
+    .rowA .hero .art.tall{ width:auto; height:min(66%,350px); }
+    .rowA .hero:has(.tall) h1, .rowA .hero:has(.tall) p{ max-width:52%; }
+    .rowA .two .tile{ min-height:168px; } .rowA .count{ flex-direction:column; align-items:flex-start; padding:20px; }
+    .rowA .big{ font-size:52px; }
+    .grow{ flex:1; }
+    .paceRow{ display:grid; grid-template-columns:1fr 1.7fr; gap:64px; padding:36px 0 24px; } .paceRow h2{ font-size:38px; }
+    footer{ flex-direction:row; justify-content:space-between; gap:32px; text-align:left; } footer span{ flex:1; } footer span:last-child{ text-align:right; }
+  }
+  @media (min-width:900px) and (max-width:1160px){ .rowA .hero h1{ font-size:36px; } .rowA .hero .art.tall{ height:270px; right:14px; } }
+  @media (prefers-reduced-motion:no-preference){
+    a.tile, .btn, .chip{ transition:transform .18s ease; } a.tile:active, .btn:active, .chip:active{ transform:scale(.98); }
+    .check.on svg{ animation:pop .3s ease; } @keyframes pop{ 50%{ transform:scale(1.25); } }
+  }
+  @media print{
+    .tabs,.bar,.noprint,textarea,input,footer{ display:none !important; } .rep{ border:0; padding:8px 0; } .rep .blank{ border:1px solid #999; border-radius:12px; } #app{ padding:0; } .tile{ border:1px solid #999; break-inside:avoid; }
+    .printed{ display:block; white-space:pre-wrap; }
   }
 </style>
 </head>
 <body>
 
-<!-- ============ SETUP ============ -->
-<section class="setup hidden" id="setup" aria-labelledby="setupTitle">
-  <div class="setup-card">
-    <div class="eyebrow">Weeks &amp; Leaps</div>
-    <h2 id="setupTitle" data-i18n="setupTitle"></h2>
-    <p data-i18n="setupHint"></p>
-    <input type="date" id="birthInput" aria-describedby="setupErr">
-    <p class="err" id="setupErr" role="alert"></p>
-    <button class="go" id="setupGo" data-i18n="setupBtn"></button>
-    <div class="setup-lang">
-      <div class="lang-toggle" role="group" aria-label="Language">
-        <button type="button" data-lang="es">ES</button>
-        <button type="button" data-lang="en">EN</button>
-      </div>
-    </div>
-    <button class="link-btn cancel hidden" id="setupCancel" data-i18n="cancel"></button>
-  </div>
-</section>
+<section id="setup" class="hidden"></section>
 
-<!-- ============ APP ============ -->
 <div id="app" class="hidden">
-  <header class="plaque" id="plaque">
-    <div class="eyebrow" data-i18n="eyebrow"></div>
-    <h1><span data-i18n="bornOn"></span> <b id="birthDateLabel"></b></h1>
-    <div class="today-stat">
-      <span class="today-big" id="todayWeeks"></span>
-      <span class="today-label" data-i18n="weeksToday"></span>
-    </div>
-    <div class="today-sub" id="todaySub"></div>
-    <div class="plaque-tools">
-      <div class="lang-toggle" role="group" aria-label="Language">
-        <button type="button" data-lang="es">ES</button>
-        <button type="button" data-lang="en">EN</button>
-      </div>
-      <button class="link-btn" id="changeDate" data-i18n="changeDate"></button>
-    </div>
+  <header class="bar">
+    <a class="brand" href="#home">Weeks &amp; Leaps</a>
+    <nav class="tabs" id="tabs"></nav>
+    <div class="acts" id="barActs"></div>
   </header>
-
-  <div class="legend-panel">
-    <details id="legendDetails">
-      <summary><span data-i18n="legendTitle"></span><span class="chev">▾</span></summary>
-      <div class="legend-grid" id="legendGrid"></div>
-    </details>
-  </div>
-
-  <main class="ruler-wrap">
-    <div class="ruler-board">
-      <div class="spine"></div>
-      <div id="ruler"></div>
-    </div>
-  </main>
-
-  <footer>
-    <details>
-      <summary data-i18n="aboutTitle"></summary>
-      <p data-i18n="aboutBody"></p>
-    </details>
-    <p class="foot-block"><b data-i18n="disclaimerLead"></b> <span data-i18n="disclaimerBody"></span></p>
-    <p class="foot-block" data-i18n="privacyBody"></p>
-    <p class="foot-mark">Weeks &amp; Leaps</p>
-  </footer>
+  <main id="view" tabindex="-1"></main>
+  <footer id="foot"></footer>
 </div>
 
+<script src="content.js"></script>
 <script>
 'use strict';
-
-/* ================= i18n ================= */
-const I18N = {
-  es: {
-    locale:'es-ES',
-    eyebrow:'Semanas y Saltos · regla de crecimiento',
-    bornOn:'Nació el',
-    weeksToday:'semanas hoy',
-    todaySub:(m,w,d)=>`≈ ${m} ${m===1?'mes':'meses'} y ${w} semana${w===1?'':'s'} · día ${d} de vida`,
-    week:'Sem.',
-    ageRow:(m,w)=>`${m} m ${w} s`,
-    changeDate:'cambiar fecha',
-    cancel:'volver sin cambiar',
-    setupTitle:'¿Cuándo nació tu bebé?',
-    setupHint:'La línea de tiempo se ajusta a su fecha de nacimiento, semana a semana, desde el nacimiento hasta los 2 años. Todo se guarda solo en este dispositivo.',
-    setupBtn:'Crear la regla',
-    errEmpty:'Elige una fecha para empezar.',
-    errFuture:'Esa fecha está en el futuro. Todavía no ha nacido 🙂',
-    errTooOld:'La regla cubre los primeros 24 meses; esa fecha queda fuera del rango.',
-    badgeBirth:'🎉 nacimiento',
-    badgeMonth:(m)=>`🎂 ${m} ${m===1?'mes':'meses'}`,
-    badgeLeap:'🧠 salto',
-    badgeToday:'📍 hoy',
-    legendTitle:'¿Qué significa cada icono?',
-    legend:[
-      { icon:'🎂', cls:'month', name:'Cumple mensual', desc:'Un mes más de vida: las marcas doradas de la regla.' },
-      { icon:'🧠', cls:'leap',  name:'Salto de desarrollo', desc:'Salto mental (Wonder Weeks): días más demandantes y, después, habilidades nuevas.' },
-      { icon:'🍼', cls:'spurt', name:'Brote de crecimiento', desc:'Pide comer más seguido, duerme más y está más irritable durante unos días.' },
-      { icon:'😭', cls:'fussy', name:'Pico de llanto', desc:'El "periodo púrpura": época de más llanto, a veces sin causa clara. Es normal y pasa.' },
-      { icon:'🦷', cls:'teething', name:'Dentición', desc:'Ventana típica de dientes nuevos: babeo, encías inflamadas, todo a la boca.' },
-      { icon:'🌱', cls:'milestone', name:'Hito esperado', desc:'Rango típico en el que puede aparecer una habilidad nueva (sonreír, sentarse, caminar…).' },
-      { icon:'📍', cls:'today', name:'Hoy', desc:'La semana en la que están ahora mismo.' },
-    ],
-    aboutTitle:'¿Por qué existe esta página?',
-    aboutBody:'La hice siendo papá primerizo: quería ver de un vistazo, en una sola regla, qué le tocaba a mi bebé cada semana (saltos, brotes, dientes, hitos) sin apps con cuentas ni suscripciones. Espero que a tu familia también le sirva.',
-    disclaimerLead:'Aviso:',
-    disclaimerBody:'los rangos son promedios generales de referencia, no consejo médico. Cada bebé varía bastante, sobre todo en dentición y en hitos motores. Ante cualquier duda, consulta a tu pediatra.',
-    privacyBody:'Privacidad: la fecha de nacimiento se guarda solo en tu dispositivo. No hay cuentas, ni servidores, ni rastreo.',
-  },
-  en: {
-    locale:'en-US',
-    eyebrow:'Weeks & Leaps · growth ruler',
-    bornOn:'Born on',
-    weeksToday:'weeks old today',
-    todaySub:(m,w,d)=>`≈ ${m} month${m===1?'':'s'} and ${w} week${w===1?'':'s'} · day ${d} of life`,
-    week:'Wk.',
-    ageRow:(m,w)=>`${m} m ${w} w`,
-    changeDate:'change date',
-    cancel:'go back without changing',
-    setupTitle:'When was your baby born?',
-    setupHint:'The timeline adapts to their birth date, week by week, from birth to age 2. Everything is stored on this device only.',
-    setupBtn:'Build the ruler',
-    errEmpty:'Pick a date to get started.',
-    errFuture:'That date is in the future. They haven’t arrived yet 🙂',
-    errTooOld:'The ruler covers the first 24 months; that date is out of range.',
-    badgeBirth:'🎉 birth',
-    badgeMonth:(m)=>`🎂 ${m} month${m===1?'':'s'}`,
-    badgeLeap:'🧠 leap',
-    badgeToday:'📍 today',
-    legendTitle:'What does each icon mean?',
-    legend:[
-      { icon:'🎂', cls:'month', name:'Monthly birthday', desc:'One more month of life: the gold marks on the ruler.' },
-      { icon:'🧠', cls:'leap',  name:'Developmental leap', desc:'A mental leap (Wonder Weeks): clingier, fussier days followed by brand-new skills.' },
-      { icon:'🍼', cls:'spurt', name:'Growth spurt', desc:'Feeds more often, sleeps more, and is fussier for a few days.' },
-      { icon:'😭', cls:'fussy', name:'Crying peak', desc:'The "purple period": weeks of extra crying, sometimes with no clear cause. Normal, and it passes.' },
-      { icon:'🦷', cls:'teething', name:'Teething', desc:'Typical window for new teeth: extra drool, sore gums, everything goes in the mouth.' },
-      { icon:'🌱', cls:'milestone', name:'Expected milestone', desc:'The typical range when a new skill may appear (smiling, sitting, walking…).' },
-      { icon:'📍', cls:'today', name:'Today', desc:'The week you’re in right now.' },
-    ],
-    aboutTitle:'Why does this page exist?',
-    aboutBody:'I built it as a first-time dad: I wanted one ruler that shows, at a glance, what’s coming for my baby each week (leaps, spurts, teeth, milestones) without account-based apps or subscriptions. I hope it helps your family too.',
-    disclaimerLead:'Note:',
-    disclaimerBody:'these ranges are general reference averages, not medical advice. Every baby varies a lot, especially with teething and motor milestones. If in doubt, talk to your pediatrician.',
-    privacyBody:'Privacy: the birth date is stored on your device only. No accounts, no servers, no tracking.',
-  }
-};
-
-/* ================= data ================= */
-const LEAP_WEEKS = [5, 8, 12, 19, 26, 37, 46, 55, 64, 75]; // Wonder Weeks mental leaps
+{
+/* ================= dates: whole days, no time zones ================= */
 const DAY = 86400000;
-const MAX_MONTHS = 24;
-
-const CATEGORIES = [
-  {
-    key:'spurt', icon:'🍼', alwaysNote:true,
-    badgeLabel:(r,L)=>`${L==='es'?'brote':'spurt'} (${r.label[L]})`,
-    noteText:(r,L)=> L==='es'
-      ? `😣 brote de crecimiento (${r.label.es}): más irritable, pide comer más seguido, duerme más. Puede durar varios días`
-      : `😣 growth spurt (${r.label.en}): fussier, feeds more often, sleeps more. Can last several days`,
-    ranges:[
-      { label:{es:'7–10 días', en:'7–10 days'},     start:1,  end:1  },
-      { label:{es:'2–3 semanas', en:'2–3 weeks'},   start:2,  end:3  },
-      { label:{es:'4–6 semanas', en:'4–6 weeks'},   start:4,  end:6  },
-      { label:{es:'3 meses', en:'3 months'},        start:12, end:13 },
-      { label:{es:'6 meses', en:'6 months'},        start:25, end:26 },
-      { label:{es:'9 meses', en:'9 months'},        start:38, end:39 },
-    ]
-  },
-  {
-    key:'fussy', icon:'😭', alwaysNote:true,
-    badgeLabel:(r,L)=> L==='es'?'pico de llanto':'crying peak',
-    noteText:(r,L)=> L==='es'
-      ? '😭 "periodo púrpura": época de más llanto/cólico, a veces sin causa clara. Es normal y suele calmarse hacia las 12 a 16 semanas'
-      : '😭 the "purple period": extra crying/colic, sometimes with no clear cause. It’s normal and usually eases by weeks 12 to 16',
-    ranges:[
-      { label:{es:'pico de llanto', en:'crying peak'}, start:2, end:8 },
-    ]
-  },
-  {
-    key:'teething', icon:'🦷', alwaysNote:false,
-    badgeLabel:(r,L)=>`${L==='es'?'dentición':'teething'} (${r.label[L]})`,
-    noteText:(r,L)=> L==='es'
-      ? `🦷 dentición, ${r.label.es}: babeo extra, se lleva las manos/objetos a la boca, encías inflamadas (varía mucho, puede adelantarse o atrasarse meses)`
-      : `🦷 teething, ${r.label.en}: extra drooling, hands/objects in the mouth, sore gums (varies a lot, can run months early or late)`,
-    ranges:[
-      { label:{es:'primeros dientes', en:'first teeth'},           start:20, end:30 },
-      { label:{es:'incisivos superiores', en:'upper incisors'},    start:30, end:44 },
-      { label:{es:'muelas y colmillos', en:'molars & canines'},    start:56, end:90 },
-    ]
-  },
-  {
-    key:'milestone', icon:'🌱', alwaysNote:false,
-    badgeLabel:(r,L)=>r.label[L],
-    noteText:(r,L)=> L==='es' ? `🌱 puede empezar a: ${r.label.es}` : `🌱 may start to: ${r.label.en}`,
-    ranges:[
-      { label:{es:'primera sonrisa social', en:'first social smile'},          start:6,  end:8  },
-      { label:{es:'sostiene cabeza firme, se ríe', en:'steady head, laughs'},  start:12, end:16 },
-      { label:{es:'se voltea', en:'rolls over'},                               start:16, end:22 },
-      { label:{es:'se sienta sin apoyo', en:'sits unassisted'},                start:24, end:30 },
-      { label:{es:'gatea', en:'crawls'},                                       start:32, end:42 },
-      { label:{es:'se para con apoyo', en:'pulls to stand'},                   start:40, end:50 },
-      { label:{es:'primeras palabras', en:'first words'},                      start:48, end:60 },
-      { label:{es:'primeros pasos', en:'first steps'},                         start:52, end:68 },
-    ]
-  },
-];
-
-/* ================= state ================= */
-const STORE_KEY = 'weeksandleaps.v1';
-
-function loadConfig(){
-  try{
-    const raw = localStorage.getItem(STORE_KEY);
-    if(!raw) return null;
-    const cfg = JSON.parse(raw);
-    if(!cfg || !/^\d{4}-\d{2}-\d{2}$/.test(cfg.birthDate || '')) return null;
-    if(cfg.lang !== 'es' && cfg.lang !== 'en') cfg.lang = defaultLang();
-    return cfg;
-  }catch(e){ return null; }
+const $ = id => document.getElementById(id);
+const parse = s => { const [y,m,d] = s.split('-').map(Number); return Date.UTC(y,m-1,d)/DAY; };
+const isDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s || '') && ymd(parse(s)) === s;
+const ymd = n => new Date(n*DAY).toISOString().slice(0,10);
+const today = () => { const t = new Date(); return Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/DAY; };
+/* same day of the month, or the last day when that month is shorter */
+function addMonths(n, m){
+  const d = new Date(n*DAY), y = d.getUTCFullYear(), mo = d.getUTCMonth()+m;
+  return Date.UTC(y, mo, Math.min(d.getUTCDate(), new Date(Date.UTC(y,mo+1,0)).getUTCDate()))/DAY;
 }
-function saveConfig(cfg){
-  try{ localStorage.setItem(STORE_KEY, JSON.stringify(cfg)); }catch(e){}
+function ageAt(birth, day){
+  let m = 0; while (addMonths(birth, m+1) <= day) m++;
+  return { m, w: Math.floor((day - addMonths(birth,m))/7) };
 }
-function defaultLang(){
-  return (navigator.language || 'en').toLowerCase().startsWith('es') ? 'es' : 'en';
-}
-/* parse YYYY-MM-DD as local noon to dodge timezone off-by-one */
-function parseBirth(s){
-  const [y,m,d] = s.split('-').map(Number);
-  return new Date(y, m-1, d, 12, 0, 0);
-}
+const fmt = (n, o={month:'long',day:'numeric'}) => new Date(n*DAY).toLocaleDateString(T().locale, {...o, timeZone:'UTC'});
+const range = (a,b) => new Intl.DateTimeFormat(T().locale,{month:'long',day:'numeric',timeZone:'UTC'}).formatRange(new Date(a*DAY), new Date(b*DAY));
 
-let config = loadConfig();
-let lang = config ? config.lang : defaultLang();
-
-/* ================= helpers ================= */
-/* "10 a 16 jul 2026" (ES) / "Jul 10 to 16, 2026" (EN) — the 7 days this week covers */
-function weekRange(start, lang, locale){
-  const end = new Date(start);
-  end.setDate(end.getDate() + 6);
-  const d1 = start.getDate(), d2 = end.getDate();
-  const m1 = start.toLocaleDateString(locale, { month:'short' });
-  const m2 = end.toLocaleDateString(locale, { month:'short' });
-  const y1 = start.getFullYear(), y2 = end.getFullYear();
-  const sameMonth = start.getMonth() === end.getMonth() && y1 === y2;
-  if (lang === 'es') {
-    if (sameMonth) return `${d1} a ${d2} ${m1} ${y1}`;
-    if (y1 === y2)  return `${d1} ${m1} a ${d2} ${m2} ${y1}`;
-    return `${d1} ${m1} ${y1} a ${d2} ${m2} ${y2}`;
+/* ================= saved on this device only ================= */
+const KEY = 'weeksandleaps.v1', MAX = 104;
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const str = (x,n) => typeof x === 'string' ? x.slice(0,n) : '';
+const obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const defaultLang = () => (navigator.language||'en').toLowerCase().startsWith('es') ? 'es' : 'en';
+const defaultUnits = () => navigator.language === 'en-US' ? 'us' : 'metric';
+/* Saved data and backup files both pass through here, so nothing odd gets in. */
+function cleanBaby(b){
+  if (!b || !isDate(b.birthDate)) return null;
+  const o = { id:str(b.id,24) || uid(), name:str(b.name,40).trim(), birthDate:b.birthDate, seen:{}, q:{}, appt:{}, firsts:[], growth:[] };
+  if (isDate(b.dueDate)) o.dueDate = b.dueDate;
+  for (const [k,v] of Object.entries(obj(b.seen))) if (/^\d{1,2}-\d$/.test(k) && v) o.seen[k] = isDate(v) ? v : true;
+  for (const [k,v] of Object.entries(obj(b.q))) if (/^\w{1,8}$/.test(k) && typeof v === 'string') o.q[k] = v.slice(0,5000);
+  for (const [k,v] of Object.entries(obj(b.appt))) if (/^\w{1,8}$/.test(k) && isDate(v)) o.appt[k] = v;
+  for (const f of Array.isArray(b.firsts) ? b.firsts.slice(0,500) : []) if (f && str(f.t,120).trim() && isDate(f.d)) o.firsts.push({ id:str(f.id,24) || uid(), t:str(f.t,120).trim(), d:f.d, n:str(f.n,500).trim() });
+  for (const g of Array.isArray(b.growth) ? b.growth.slice(0,500) : []) if (g && isDate(g.d)){
+    const e = { id:str(g.id,24) || uid(), d:g.d };
+    for (const k of ['g','l','h']) if (Number.isFinite(g[k]) && g[k] > 0 && g[k] < 1e5) e[k] = g[k];
+    if (e.g || e.l || e.h) o.growth.push(e);
   }
-  if (sameMonth) return `${m1} ${d1} to ${d2}, ${y1}`;
-  if (y1 === y2)  return `${m1} ${d1} to ${m2} ${d2}, ${y1}`;
-  return `${m1} ${d1}, ${y1} to ${m2} ${d2}, ${y2}`;
+  return o;
 }
+function clean(c){
+  c = obj(c);
+  /* before babies could have names there was one baby, saved flat */
+  const babies = (Array.isArray(c.babies) ? c.babies : [c]).slice(0,8).map(cleanBaby).filter(Boolean);
+  babies.forEach((b,i) => { if (babies.findIndex(x => x.id === b.id) !== i) b.id = uid() + i; });
+  if (!babies.length) return null;
+  return { v:2, lang:UI[c.lang] ? c.lang : defaultLang(), who:c.who === 'papa' ? 'papa' : 'mama', units:['us','metric'].includes(c.units) ? c.units : defaultUnits(),
+    cur:babies.some(b => b.id === c.cur) ? c.cur : babies[0].id, babies };
+}
+function load(){ try{ return clean(JSON.parse(localStorage.getItem(KEY))); }catch(e){ return null; } }
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} };
+const pick = () => store ? store.babies.find(b => b.id === store.cur) : null;
+/* store holds everything; cfg is the baby being shown */
+let store = load(), cfg = pick(), lang = store ? store.lang : defaultLang(), start = null, setupMode = 'edit', pending = null;
+const T = () => UI[lang];
 
-function monthsAndWeeks(from, to){
-  let months = (to.getFullYear() - from.getFullYear()) * 12 + (to.getMonth() - from.getMonth());
-  let anniversary = new Date(from);
-  anniversary.setMonth(anniversary.getMonth() + months);
-  if (anniversary > to) {
-    months--;
-    anniversary = new Date(from);
-    anniversary.setMonth(anniversary.getMonth() + months);
+/* ================= the baby's numbers ================= */
+const birth = () => parse(cfg.birthDate);
+/* CDC advice: use corrected age when born more than 3 weeks early */
+const early = () => cfg.dueDate && parse(cfg.dueDate) - birth() >= 21;
+const devStart = () => early() ? parse(cfg.dueDate) : birth();
+const nowWeek = () => Math.max(0, Math.min(MAX, Math.floor((today()-birth())/7)));
+const weekStart = w => birth() + 7*w;
+const dayFor = w => w === nowWeek() ? Math.max(birth(), today()) : weekStart(w);
+const devWeek = w => Math.max(0, Math.floor((dayFor(w)-devStart())/7));
+const stageAt = w => [...STAGES].reverse().find(s => s.w <= (w >= MAX ? MAX : devWeek(w)));
+const listAt = w => { const d = Math.max(devStart(), dayFor(w)), m = ageAt(devStart(), d).m; return Object.keys(CHECKLISTS).map(Number).reverse().find(k => k <= m) || 2; };
+const monthWeek = m => Math.floor((addMonths(birth(),m)-birth())/7);
+const monthIn = w => { for (let m=1;m<=24;m++) if (monthWeek(m)===w) return m; return 0; };
+const nextVisit = () => VISITS.find(m => addMonths(birth(),m) >= today());
+const seenKey = (m,i) => `${m}-${i}`;
+const seenCount = m => CHECKLISTS[m][lang].filter((_,i) => cfg.seen[seenKey(m,i)]).length;
+
+/* ================= drawings ================= */
+const SK='#F0B48A', SK2='#DD9668', HR='#6B3A2A', INK='#4A1D33', RD='#B01C50';
+const HP='M0 9C-3 2 -14 -2 -14 -11C-14 -17 -9 -20 -5 -19C-2 -18.500 0 -16 0 -14C0 -16 2 -18.500 5 -19C9 -20 14 -17 14 -11C14 -2 3 2 0 9Z';
+const heart = (x,y,s,c) => `<path d="${HP}" transform="translate(${x} ${y}) scale(${s})" fill="${c}"/>`;
+const heartBox = on => `<svg aria-hidden="true" viewBox="-17 -22 34 34"><path class="heart${on?' on':''}" d="${HP}"/></svg>`;
+function head(x,y,s,awake=true){
+  const eyes = awake ? `<circle cx="-20" cy="5" r="5.5" fill="${INK}"/><circle cx="20" cy="5" r="5.5" fill="${INK}"/>` : `<path d="M-28 4C-23 11 -15 11 -11 4M11 4C15 11 23 11 28 4" fill="none" stroke="${INK}" stroke-width="4.500" stroke-linecap="round"/>`;
+  return `<g transform="translate(${x} ${y}) scale(${s})"><circle cx="-56" cy="8" r="11" fill="${SK2}"/><circle cx="56" cy="8" r="11" fill="${SK2}"/><path d="M-57 2C-57 -34 -32 -56 0 -56C32 -56 57 -34 57 2C60 34 36 54 0 54C-36 54 -60 34 -57 2Z" fill="${SK}"/><path d="M-11 -52C-24 -70 0 -76 3 -64C9 -76 27 -65 14 -51C6 -46 -4 -46 -11 -52Z" fill="${HR}"/>${eyes}<path d="M-10 18C-5 28 5 28 10 18" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><circle cx="-35" cy="21" r="10" fill="#F07C8E" opacity=".6"/><circle cx="35" cy="21" r="10" fill="#F07C8E" opacity=".6"/></g>`;
+}
+const dots = a => a.map(([x,y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#F48FB1"/>`).join('');
+const foot = (x,y,r,c,sole='') => `<g transform="translate(${x} ${y}) rotate(${r})" fill="${c}"><ellipse rx="16" ry="21"/><circle cx="-12" cy="-16" r="6"/><circle cx="-4" cy="-21" r="5"/><circle cx="4" cy="-22" r="5"/><circle cx="11" cy="-18" r="5"/>${sole}</g>`;
+const SOLE = '<ellipse cy="5" rx="7" ry="9" fill="#F7CBAA"/>';
+const ART = {
+  /* on the tummy: short round body, feet kicked up, propped on both arms */
+  tummy:`<svg class="art" aria-hidden="true" viewBox="0 0 282 200"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M84 150L70 92" stroke="#EAD6DE" stroke-width="32"/>${foot(67,66,6,SK2)}<path d="M58 160L34 108" stroke="#fff" stroke-width="35"/>${foot(27,82,-16,SK,SOLE)}<path d="M30 200C18 160 44 118 92 116C130 114 150 120 176 122C222 124 244 150 240 200Z" fill="#fff"/>${dots([[60,150],[88,136],[84,168],[112,154],[54,180],[112,184]])}<path d="M226 150L246 180" stroke="#fff" stroke-width="36"/><path d="M150 152L132 180" stroke="#EAD6DE" stroke-width="41"/><path d="M152 152L134 180" stroke="#fff" stroke-width="37"/><path d="M136 187L178 188M244 187L206 188" stroke="${SK}" stroke-width="24"/><circle cx="180" cy="186" r="14" fill="${SK}"/><circle cx="206" cy="186" r="14" fill="${SK}"/><path d="M193 178V194" stroke="${SK2}" stroke-width="2.500"/></g>${head(190,92,1)}</svg>`,
+  sleep:`<svg class="art" aria-hidden="true" viewBox="0 0 282 200"><path d="M96 176C96 104 150 88 206 104C250 118 262 146 262 176Z" fill="#fff"/>${dots([[150,122],[186,116],[222,134],[168,146],[206,154],[242,160]])}${head(86,112,.98,false)}<g fill="#FFE58F"><circle cx="40" cy="176" r="24"/><circle cx="84" cy="182" r="28"/><circle cx="134" cy="182" r="30"/><circle cx="186" cy="182" r="30"/><circle cx="236" cy="178" r="26"/><rect x="18" y="176" width="246" height="30" rx="14"/></g></svg>`,
+  sit:`<svg class="art tall" aria-hidden="true" viewBox="0 0 240 236"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M62 236C44 176 66 116 120 116C174 116 196 176 178 236Z" fill="#fff"/>${dots([[92,160],[120,176],[148,158],[104,196],[138,202]])}<path d="M74 146L46 186M166 146L194 186" stroke="#fff" stroke-width="32"/><circle cx="40" cy="194" r="14" fill="${SK}"/><circle cx="200" cy="194" r="14" fill="${SK}"/><path d="M92 218L62 220M148 218L178 220" stroke="#fff" stroke-width="34"/>${foot(48,212,-22,SK,SOLE)}${foot(192,212,22,SK,SOLE)}</g>${head(120,76,1)}</svg>`,
+  stand:`<svg class="art tall" aria-hidden="true" viewBox="0 0 240 262"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M100 206V238M142 206V232" stroke="#fff" stroke-width="35"/><path d="M96 252H84M146 246H160" stroke="${SK}" stroke-width="20"/><path d="M76 146L40 116M164 146L202 122" stroke="#fff" stroke-width="31"/><circle cx="32" cy="108" r="14" fill="${SK}"/><circle cx="210" cy="116" r="14" fill="${SK}"/><path d="M72 212C62 156 80 118 120 118C160 118 178 156 168 212C156 226 84 226 72 212Z" fill="#fff"/>${dots([[96,160],[122,178],[148,160],[100,198],[142,202]])}</g>${head(120,76,1)}</svg>`,
+};
+const artAt = w => { const d = w>=MAX?MAX:devWeek(w); return ART[d<6?'sleep':d<31?'tummy':d<52?'sit':'stand']; };
+const cloud = (x,y,s) => `<g transform="translate(${x} ${y}) scale(${s})" fill="#fff"><circle cx="-34" r="20"/><circle cx="-6" cy="-14" r="28"/><circle cx="28" cy="-3" r="22"/><rect x="-54" y="-2" width="104" height="22" rx="11"/></g>`;
+function parentArt(){
+  const pa = store.who==='papa', c = pa?'#2C6A9E':RD, c2 = pa?'#1F5078':'#8E1440';
+  const body = 'M52 312C52 236 92 196 150 192H198C252 196 300 236 304 312Z';
+  let d=''; for (let y=200;y<312;y+=26) for (let x=50;x<330;x+=28) d+=`<circle cx="${x+(((y-200)/26)%2?14:0)}" cy="${y}" r="4" fill="#fff" opacity=".85"/>`;
+  const back = pa ? `<path d="M106 126C98 74 124 46 170 46C216 46 240 76 232 126Z" fill="${HR}"/><circle cx="110" cy="130" r="11" fill="${SK2}"/>` : `<circle cx="164" cy="30" r="29" fill="${HR}"/><path d="M84 124C78 70 116 40 168 40C222 40 256 74 250 126C248 168 228 196 214 206H112C96 190 86 160 84 124Z" fill="${HR}"/>`;
+  const front = pa ? `<path d="M110 114C112 78 136 62 168 62C204 62 228 82 230 114C214 96 194 92 172 94C148 96 126 98 110 114Z" fill="${HR}"/>` : `<path d="M108 122C106 84 134 62 168 62C204 62 230 86 230 122C214 116 196 104 186 84C170 108 138 118 108 122Z" fill="${HR}"/><circle cx="110" cy="146" r="4.500" fill="#FFE58F"/>`;
+  return `<svg class="parent" aria-hidden="true" viewBox="0 0 400 300" width="100%">${cloud(56,84,.7)}${cloud(350,60,.62)}${heart(296,96,.8,RD)}${heart(60,150,.6,RD)}${back}<path d="M148 168H190V212C178 226 160 226 148 212Z" fill="${SK2}"/><clipPath id="dress"><path d="${body}"/></clipPath><path d="${body}" fill="${c}"/><g clip-path="url(#dress)">${pa?'':d}</g><path d="M144 190C148 216 192 216 196 190Z" fill="${SK2}"/><circle cx="169" cy="126" r="59" fill="${SK}"/>${front}<g fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"><path d="M132 134C137 141 147 141 152 134M178 134C183 141 193 141 198 134"/><path d="M155 156C160 164 172 164 177 156"/></g><circle cx="128" cy="151" r="10" fill="#F07C8E" opacity=".6"/><path d="M150 312C146 244 196 206 262 210C318 214 340 254 336 312Z" fill="#FFE58F"/><path d="M206 222C236 250 290 252 322 232" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>${head(262,166,.85,false)}<path d="M84 262C110 296 190 296 258 276" fill="none" stroke="${c2}" stroke-width="37" stroke-linecap="round"/><path d="M262 275L290 266" stroke="${SK}" stroke-width="27" stroke-linecap="round"/><g fill="#fff"><ellipse cx="22" cy="214" rx="8" ry="25" transform="rotate(-10 22 214)"/><ellipse cx="44" cy="214" rx="8" ry="25" transform="rotate(10 44 214)"/><ellipse cx="33" cy="286" rx="27" ry="28"/><circle cx="33" cy="247" r="23"/></g><ellipse cx="33" cy="288" rx="14" ry="16" fill="#C4EBD8"/><circle cx="25" cy="245" r="3" fill="${INK}"/><circle cx="41" cy="245" r="3" fill="${INK}"/>${heart(33,256,.25,RD)}</svg>`;
+}
+const GHEAD = `<path d="M62 78V36M118 78V36" stroke="#E39A3B" stroke-width="11" stroke-linecap="round"/><circle cx="62" cy="32" r="11" fill="${HR}"/><circle cx="118" cy="32" r="11" fill="${HR}"/><path d="M48 106C18 78 4 100 14 116C24 128 40 126 50 120Z" fill="#F0B23F"/><path d="M40 122C40 80 62 66 92 66C130 66 154 88 158 122C196 124 214 146 208 172C202 200 170 206 140 204C80 206 40 184 40 122Z" fill="#FFCB57"/><path d="M158 122C196 124 214 146 208 172C202 200 170 206 150 200C132 180 136 140 158 122Z" fill="#FFE3A3"/><circle cx="192" cy="150" r="4" fill="${HR}"/><path d="M160 180C170 188 182 188 190 180" fill="none" stroke="${HR}" stroke-width="4" stroke-linecap="round"/><circle cx="112" cy="118" r="7" fill="${INK}"/><path d="M106 113L97 108M108 109L102 101" stroke="${INK}" stroke-width="3.500" stroke-linecap="round"/><circle cx="106" cy="146" r="11" fill="#F07C8E" opacity=".55"/>`;
+const neck = H => `<path d="M44 ${H}V170H156V${H}Z" fill="#FFCB57"/>` + [240,314,388,462,536].filter(y=>y<H).map((y,i)=>`<ellipse cx="${i%2?136:62}" cy="${y}" rx="12" ry="17" fill="#E39A3B"/>`).join('');
+const num = (x,y,s,t,c=INK) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="${s}" fill="${c}">${t}</text>`;
+function giraffeMini(w){
+  let t=''; for (let j=-5;j<=5;j++){ const y=292-j*12; if (y>225 && y<350) t+=`<path d="M154 ${y}H${j?143:128}" stroke="${INK}" stroke-width="${j?2.5:4}" stroke-linecap="round"/>`; }
+  return `<svg aria-hidden="true" viewBox="8 16 225 333">${neck(360)}${t}${GHEAD}${heart(98,304,3,RD)}${num(98,297,w>99?27:34,w,'#fff')}</svg>`;
+}
+const duck = `<svg aria-hidden="true" viewBox="-150 -72 300 116" style="width:calc(100% + 40px);margin:auto -20px -20px"><path d="M-150 14C-110 0 -70 24 -20 12C40 0 90 24 150 8V70H-150Z" fill="#6CC1E8"/><g transform="translate(0 -8)"><path d="M-62 -8C-52 6 -36 -2 -20 -4C0 -10 26 -8 46 4C62 22 40 48 0 48C-44 48 -66 24 -62 -8Z" fill="#FFD84F" stroke="#F5BE2E" stroke-width="2"/><path d="M-30 14C-14 6 6 10 12 20C2 36 -22 34 -30 14Z" fill="#F5BE2E"/><circle cx="36" cy="-26" r="33" fill="#FFD84F"/><path d="M62 -30C78 -34 88 -26 86 -18C80 -10 68 -12 62 -16Z" fill="#F58A3C"/><circle cx="46" cy="-34" r="5" fill="${INK}"/><circle cx="36" cy="-17" r="7" fill="#F07C8E" opacity=".6"/></g><path d="M-150 34C-100 22 -60 44 0 32C60 22 100 44 150 30V70H-150Z" fill="#4FAFDC"/></svg>`;
+const envelope = `<svg aria-hidden="true" viewBox="0 0 170 92"><rect x="22" y="44" width="126" height="60" rx="10" fill="#E0705A"/>${head(85,46,.6)}<path d="M22 62Q22 54 30 58L85 86L140 58Q148 54 148 62V104H22Z" fill="#F58F73"/>${heart(85,84,.75,RD)}</svg>`;
+const icon = p => `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const ICONS = { home:'<path d="M12 20C5 15 3 11.500 3 8.500A4.500 4.500 0 0 1 12 7A4.500 4.500 0 0 1 21 8.500C21 11.500 19 15 12 20Z"/>', ahead:'<path d="M4 18V12M10 18V6M16 18V10M22 18V3"/>', doctor:'<path d="M6 3H18V21H6ZM9 8H15M9 12H15M9 16H12"/>', you:'<circle cx="12" cy="8" r="4"/><path d="M4 21C4 16 8 14 12 14S20 16 20 21"/>', edit:'<path d="M4 20L5 15L16 4L20 8L9 19Z"/>' };
+
+/* ================= pieces ================= */
+const src = k => Array.isArray(k) ? k.map(src).join('') : `<a class="src" href="${SOURCES[k].u}" target="_blank" rel="noopener">${SOURCES[k].n[lang]}${T().linkNote}</a>`;
+const tile = (c,html,href) => href ? `<a class="tile ${c}" href="${href}">${html}</a>` : `<section class="tile ${c}">${html}</section>`;
+const acts = () => `<button class="chip" data-do="lang" lang="${lang==='en'?'es':'en'}">${T().other}</button><button class="chip icon" data-do="edit" aria-label="${T().settings}" title="${T().settings}">${icon(ICONS.edit)}</button>`;
+const back = () => `<a class="back" href="#home"><svg aria-hidden="true" width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2L2 10L10 18"/></svg>${T().back}</a>`;
+const checks = (m, dated) => `<div>${CHECKLISTS[m][lang].map((t,i)=>{ const k = seenKey(m,i), v = cfg.seen[k], on = !!v; return `<div class="crow"><button class="check${on?' on':''}" data-do="seen" data-k="${k}" aria-pressed="${on}">${heartBox()}<span>${t}</span></button>${dated?`<input type="date" class="when" data-seen="${k}" aria-label="${esc(R().seenOn+': '+t)}" max="${ymd(today())}" value="${isDate(v)?v:''}">`:''}</div>`; }).join('')}</div>`;
+const R = () => REC[lang];
+const fmtD = s => fmt(parse(s), {year:'numeric', month:'short', day:'numeric'});
+const babyName = b => b.name || R().babyN(store.babies.indexOf(b)+1);
+const switcher = add => store.babies.length > 1 || add ? `<div class="moves kids noprint">${store.babies.map(b => `<button class="chip${b===cfg?' cur':''}" data-do="baby" data-id="${esc(b.id)}" aria-pressed="${b===cfg}">${esc(babyName(b))}</button>`).join('')}${add && store.babies.length < 8 ? `<button class="chip" data-do="addBaby">+ ${R().add}</button>` : ''}</div>` : '';
+/* growth is stored in grams and centimetres and shown in the family's units */
+const trim0 = (n,d) => n.toFixed(d).replace(/\.?0+$/,'');
+function fmtGrow(e){
+  const r = R(), us = store.units === 'us', out = [];
+  if (e.g){ if (us){ let oz = Math.round(e.g/28.349523*10)/10, lb = Math.floor(oz/16); oz = Math.round((oz-lb*16)*10)/10; out.push(`${lb} ${r.lb} ${trim0(oz,1)} ${r.oz}`); } else out.push(`${trim0(e.g/1000,2)} ${r.kg}`); }
+  for (const [k,l] of [['l',r.length],['h',r.head]]) if (e[k]) out.push(`${l.toLowerCase()} ${us ? trim0(e[k]/2.54,2)+' '+r.inch : trim0(e[k],1)+' '+r.cm}`);
+  return out.join(' · ');
+}
+const byDate = a => [...a].sort((x,y) => x.d < y.d ? 1 : x.d > y.d ? -1 : 0);
+/* the visit report as plain parts, used for both the page and the shared text */
+function reportParts(){
+  const r = R(), U = T(), parts = [], dm = ageAt(devStart(), Math.max(devStart(), today())).m, ages = Object.keys(CHECKLISTS).map(Number);
+  const seen = [], not = [];
+  for (const m of ages){
+    const got = [], miss = [];
+    CHECKLISTS[m][lang].forEach((t,i) => { const v = cfg.seen[seenKey(m,i)]; if (v) got.push(`${t} (${isDate(v) ? fmtD(v) : r.noDate})`); else miss.push(t); });
+    if (got.length) seen.push(['h', r.atAge(U.month(m))], ...got.map(x => ['li', x]));
+    if (miss.length && m <= dm) not.push(['h', r.atAge(U.month(m))], ...miss.map(x => ['li', x]));
   }
-  const weeks = Math.floor((to - anniversary) / (7 * DAY));
-  return { months, weeks };
+  parts.push([r.seenT, seen.length ? seen : [['p', r.nothing]]]);
+  if (not.length) parts.push([r.notYet, not]);
+  if (cfg.firsts.length) parts.push([r.firsts, byDate(cfg.firsts).reverse().map(f => ['li', `${fmtD(f.d)}: ${f.t}${f.n ? '. ' + f.n : ''}`])]);
+  if (cfg.growth.length) parts.push([r.growth, byDate(cfg.growth).reverse().map(g => ['li', `${fmtD(g.d)}: ${fmtGrow(g)}`])]);
+  const qs = Object.values(cfg.q).flatMap(x => x.split('\n')).map(x => x.trim()).filter(Boolean);
+  if (qs.length) parts.push([r.questions, qs.map(x => ['li', x])]);
+  return parts;
+}
+function reportHead(){
+  const r = R(), U = T(), a = ageAt(devStart(), Math.max(devStart(), today()));
+  return [cfg.name, r.born(fmtD(cfg.birthDate)), ageText() + (early() ? `. ${U.corrected(U.age(a.m,a.w))}. ${r.dueOn(fmtD(cfg.dueDate))}` : ''), r.made(fmtD(ymd(today())))].filter(Boolean);
+}
+const note = m => `<p class="small">${T().by(T().month(m))}</p>${src('cdc'+m)}`;
+const minis = m => `<div class="minis" aria-hidden="true">${CHECKLISTS[m][lang].map((_,i)=>heartBox(cfg.seen[seenKey(m,i)])).join('')}</div>`;
+const ageText = (w=nowWeek()) => { const a = ageAt(birth(), dayFor(w)); return T().age(a.m, a.w); };
+function countdown(){
+  const t = today(), at = [...Array(24)].map((_,i)=>i+1).find(m => addMonths(birth(),m) >= t);
+  if (!at) return `<span>${T().done}</span>`;
+  const d = addMonths(birth(),at) - t, l = T().month(at);
+  return d === 0 ? `<b class="big" style="font-size:28px">${T().today}</b><span>${T().turned(l)}</span>` : `<b class="big">${d}</b><span>${T().until(d,l)}</span>`;
+}
+/* ---------- fussy times: what is going on in a given week ---------- */
+const F = () => FUSS[lang];
+const inR = (x,r) => x >= r.a && x <= r.b;
+const leapBase = () => cfg.dueDate ? parse(cfg.dueDate) : birth();
+function events(w){
+  const d = devWeek(w), lw = Math.floor((dayFor(w)-leapBase())/7), out = [];
+  if (dayFor(w) < devStart() && early()) return out;
+  for (const x of LEAPS) if (inR(lw,x)) out.push({k:'leap', id:'leap'+x.n, x});
+  for (const x of SPURT_AGES) if (inR(d,x)) out.push({k:'spurt', id:'spurt'+x.a, x});
+  if (inR(d,CRY)) out.push({k:'cry', id:'cry'});
+  const t = TEETH.filter(x => inR(d,x)); if (t.length) out.push({k:'teeth', id:'teeth'+t[t.length-1].a, t});
+  for (const x of SLEEP) if (inR(d,x)) out.push({k:'sleep', id:'sleep'+x.a, x});
+  if (inR(d,SEP)) out.push({k:'sep', id:'sep'});
+  return out;
+}
+const evLabel = e => { const f = F(); return e.k==='leap' ? f.leap.label(e.x.n, e.x[lang].name) : e.k==='spurt' ? f.spurt.label(e.x[lang]) : e.k==='teeth' ? (e.t[e.t.length-1].a===17 ? e.t[0].s[lang] : `${f.teeth.label}: ${e.t[e.t.length-1].s[lang].toLowerCase()}`) : e.k==='sleep' ? e.x[lang].name : f[e.k].label; };
+const evShort = e => { const f = F(); return e.k==='leap' ? f.leap.short(e.x.n) : e.k==='teeth' ? e.t[e.t.length-1].s[lang] : e.k==='sleep' ? e.x[lang].name : f[e.k].short; };
+const started = w => { const b = w>0 ? events(w-1).map(e=>e.id) : []; return events(w).filter(e => !b.includes(e.id)); };
+const ul = a => `<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const EVC = { leap:'lilac', spurt:'butter', cry:'sky', teeth:'peach', sleep:'sky', sep:'pink' };
+function evTile(e){
+  const f = F(), k = f[e.k], x = e.x && e.x[lang];
+  const body = { 
+    leap: () => `<p class="tag">${k.tag(e.x.a,e.x.b)}</p><h2>${evLabel(e)}</h2><p>${x.what}</p><h3>${f.notice}</h3>${ul(k.signs)}<h3>${f.new}</h3>${ul(x.after)}<h3>${f.helps}</h3>${ul(k.help)}<p>${k.pass}</p><p class="small">${k.note}</p>`,
+    spurt:() => `<h2>${evLabel(e)}</h2><p>${k.what}</p><h3>${f.notice}</h3>${ul(k.signs)}<h3>${f.helps}</h3>${ul(k.help)}<p>${k.pass}</p>${src('spurts')}`,
+    cry:  () => `<h2>${k.label}</h2><p>${k.what}</p><h3>${f.notice}</h3>${ul(k.signs)}<h3>${f.helps}</h3>${ul(k.help)}<p>${k.pass}</p>${src('crying')}`,
+    teeth:() => `<h2>${k.label}</h2><p>${k.what}</p><h3>${f.coming}</h3>${ul(e.t.map(t=>t[lang]))}<h3>${f.notice}</h3>${ul(k.signs)}<h3>${f.helps}</h3>${ul(k.help)}<p>${k.avoid}</p><p><b>${k.not}</b></p>${src('teething')}${src('teethchart')}`,
+    sleep:() => `<h2>${x.name}</h2><p>${x.what}</p><h3>${f.notice}</h3>${ul(k.signs)}<h3>${f.helps}</h3>${ul(k.help)}<p>${k.pass}</p>${src('sleepchg')}`,
+    sep:  () => `<h2>${k.label}</h2><p>${k.what}</p><h3>${f.notice}</h3>${ul(k.signs)}<h3>${f.helps}</h3>${ul(k.help)}<p>${k.pass}</p>${src('sepanx')}`,
+  }[e.k]();
+  return tile(`${EVC[e.k]} ev`, `${body}<p class="small"><b>${f.ask}</b></p>`);
+}
+/* the next few fussy stretches after week w, with the date each starts */
+function upcoming(w, n){
+  const out = [];
+  for (let k = w+1; k <= MAX && out.length < n; k++) for (const e of started(k)) if (out.length < n) out.push([k, e]);
+  return out;
+}
+const comingList = (w,n) => { const u = upcoming(w,n), f = F(); return u.length ? `<div class="soon">${u.map(([k,e]) => `<a href="#week-${k}"><b>${evLabel(e)}</b><span>${f.around(fmt(weekStart(k)))}</span></a>`).join('')}</div>` : `<p>${f.nextNone}</p>`; };
+function nowTile(w){
+  const ev = events(w), f = F();
+  if (!ev.length){ const u = upcoming(w,1)[0]; return tile('lilac now', `<h2>${f.homeCalm}</h2><p>${f.homeCalmB}</p>${u?`<p><b>${f.next}:</b> ${evLabel(u[1])}, ${f.around(fmt(weekStart(u[0])))}</p>`:''}`, `#week-${w}`); }
+  return tile('lilac now', `<h2>${f.homeT}</h2>${ul(ev.map(evLabel))}<span class="go">${f.more}</span>`, `#week-${w}`);
+}
+function skillsTile(w){
+  const d = devWeek(w), sk = SKILLS.filter(x => inR(d,x)), f = F();
+  return sk.length ? tile('mint', `<h2>${f.skillsT}</h2><p>${f.skillsB}</p>${ul(sk.map(x=>`<b>${x[lang]}</b> (${x.by[lang]})`))}${src([...new Set(sk.map(x=>x.src))])}`) : '';
+}
+/* everything about why this week may be hard, for the week page */
+function fussy(w){
+  const ev = events(w), f = F(), U = T(), age = Math.floor((dayFor(w)-birth())/7);
+  const fever = age < 13 ? tile('peach', `<h2>${U.feverT}</h2><p><b>${U.feverB}</b></p>${src('fever')}`) : '';
+  const call = tile('berry ev', `<h2>${f.callT}</h2>${ul(f.call)}<p><b>${f.call911}</b></p><a class="src" style="color:#fff" href="${SOURCES.sick.u}" target="_blank" rel="noopener">${SOURCES.sick.n[lang]}${U.linkNote}</a>`);
+  return `${ev.length?`<h2 class="sec">${f.why}</h2>`:tile('lilac', `<h2>${f.homeCalm}</h2><p>${f.homeCalmB}</p>`)}${ev.map(evTile).join('')}${fever}${call}`;
 }
 
-function applyStaticStrings(){
-  const T = I18N[lang];
+function ruler(){
+  const cur = nowWeek(), s = start, U = T(), n = Math.min(10, MAX-s+1);
+  let svg = '', rows = '';
+  for (let i=0;i<n;i++){
+    const w = s+i, y = 552-i*34, m = monthIn(w), here = w===cur;
+    svg += `<path d="M154 ${y}H128" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>` + (here ? heart(98,y+8,1.65,RD)+num(98,y+4,w>99?16:20,w,'#fff') : num(98,y+8,22,w));
+    const ev = events(w), st = started(w).map(e=>e.id);
+    const tags = ev.filter(e => e.k==='leap' || e.k==='spurt' || st.includes(e.id)).map(evShort);
+    const md = m && `${U.month(m)}, ${fmt(addMonths(birth(),m),{month:'short',day:'numeric'})}`;
+    const t = here ? [U.here, [md, ...tags].filter(Boolean).join(' · ') || range(weekStart(w),weekStart(w)+6)]
+      : w===0 ? [U.born, fmt(birth())]
+      : m ? [md, tags.join(' · ')]
+      : tags.length ? [tags[0], tags.slice(1).join(' · ')] : null;
+    rows += `<a href="#week-${w}" style="top:${y-14-17}px" aria-label="${U.week(w)}${t?', '+t.filter(Boolean).join(', '):''}">${t?`<b>${t[0]}</b>${t[1]?`<small>${t[1]}</small>`:''}`:''}</a>`;
+  }
+  return `<section class="tile sky gir" id="ruler"><div class="neck"><svg role="img" aria-label="${U.giraffe}" viewBox="0 14 350 566">${neck(590)}${GHEAD}${svg}</svg>${rows}</div></section>
+  <div class="moves"><button class="chip" data-do="move" data-n="-8" ${s<=0?'disabled':''}>${U.earlier}</button><button class="chip" data-do="move" data-n="0">${U.today}</button><button class="chip" data-do="move" data-n="8" ${s+9>=MAX?'disabled':''}>${U.later}</button></div>`;
+}
+function pace(){
+  const U = T(), m = Math.max(0,(today()-devStart())/30.4375), P = v => (v/18*100).toFixed(2), C = ['pink','butter','mint','sky','lilac','pink'];
+  return `<div class="pace">${m<=18?`<div class="now" style="left:${P(m)}%"><svg aria-hidden="true"${m>17?' style="left:-34px"':''} viewBox="-70 -80 140 140">${head(0,0,1,false)}</svg>${m<14?`<b>${U.today}</b>`:''}</div>`:''}${MOTOR.map((r,i)=>`<div class="r"><span class="l" style="margin-left:min(${P(r.a)}% + 8px, 100% - 215px)">${r[lang]}</span><div class="b ${C[i]}" style="margin-left:${P(r.a)}%;width:${P(r.b-r.a)}%"><span>${r.a.toLocaleString(U.locale)}</span><span>${r.b.toLocaleString(U.locale)}</span></div></div>`).join('')}<div class="x">${U.birth}<i style="left:33.33%">6</i><i style="left:66.67%">12</i><i>${U.mo}</i></div></div>`;
+}
+const paceText = () => `<h2>${T().pace}</h2><p>${T().paceBody}</p>${src('who')}`;
+const readyTile = c => { const v = nextVisit(); return tile(`berry cta ${c||''}`, v ? T().ready(T().visitName(v)) : T().nextCheck, '#doctor'); };
+const tryTile = s => tile('butter grow', `<h2>${T().tryIt}</h2><p>${s.play}</p>${duck}`);
+const earlyTile = () => tile('lilac', `<h2>${T().earlyT}</h2><p>${T().earlyB}</p><label for="due2">${T().due}</label><input type="date" id="due2" data-due min="${ymd(birth())}" max="${ymd(birth()+125)}" value="${cfg.dueDate||''}">`);
+const helpNum = () => store.who==='papa' ? ['18009444773','1-800-944-4773'] : ['18338526262','1-833-852-6262'];
+
+/* ================= screens ================= */
+const wide = matchMedia('(min-width:900px)');
+const VIEWS = {
+  home(){
+    const w = nowWeek(), S = stageAt(w), s = S[lang], U = T(), m = listAt(w), h = new Date().getHours();
+    const hello = `<div class="hello"><div><h1>${U.hello[h<12?0:h<18?1:2]}</h1>${cfg.name?`<b>${esc(cfg.name)}</b> · `:''}${ageText()}</div><div class="acts">${acts()}</div></div>${switcher()}`;
+    const env = tile('peach env', `<span class="dear">${U.dear[store.who]}</span>${envelope}`, '#letter'), cnt = c => tile(`${c} count${addMonths(birth(),ageAt(birth(),Math.max(birth(),today())).m)===today()&&today()>birth()?' now':''}`, countdown(), '#ahead');
+    if (wide.matches) return `${hello}<div class="rowA">${tile('pink hero', `<h1>${s.t}. ${s.s}.</h1><p>${s.b}</p>${src(S.src)}${artAt(w)}`)}<div class="col"><div class="two">${env}${cnt('sky')}</div>${tile('mint grow', `<h2 data-count="${m}">${U.seen(seenCount(m),4)}</h2>${checks(m)}${note(m)}<a class="src" href="#record">${R().full}</a>`)}</div></div>
+      <div class="rowB"><div class="col">${ruler()}</div><div class="col">${nowTile(w)}${tile('butter', `<h2>${F().next}</h2>${comingList(w,4)}`)}${tryTile(s)}</div>${tile('pink', `<h2>${U.how[store.who]}</h2><p>${U.forYou}</p><p>${U.sadT} ${U.sadB}</p><div style="margin:auto -8px -20px">${parentArt()}</div>`, '#you')}</div>
+      <div class="paceRow"><div class="open">${paceText()}</div>${pace()}</div>${readyTile()}`;
+    return `${hello}${tile('pink hero', `<h1>${s.t}</h1><p>${s.s}</p>${artAt(w)}`, `#week-${w}`)}${nowTile(w)}
+      <div class="two">${tile('sky gmini', `${giraffeMini(w)}<span>${U.weeksOld(w)}</span>`, '#ahead')}<div class="col">${env}${cnt('butter')}</div></div>
+      <div class="two">${tile('mint', `<h2>${U.seen(seenCount(m),4)}</h2>${minis(m)}`, '#record')}${tile('pink', `<h2>${U.how[store.who]}</h2><p>${U.minute}</p>`, '#you')}</div>${readyTile()}`;
+  },
+  week(w){
+    const S = stageAt(w), s = S[lang], U = T(), m = listAt(w), a = ageAt(devStart(), Math.max(devStart(), dayFor(w)));
+    return `${back()}${tile('pink', `<p><b>${U.week(w)}, ${range(weekStart(w),weekStart(w)+6)}</b><br>${ageText(w)}${early()?`<br>${U.corrected(U.age(a.m,a.w))}`:''}</p><h1>${s.t}.<br>${s.s}.</h1><p>${s.b}</p>${src(S.src)}<div style="width:230px;align-self:center;margin:8px 0 -20px">${artAt(w)}</div>`)}
+      ${fussy(w)}${skillsTile(w)}${tile('mint', `<h2>${U.haveSeen}</h2>${checks(m)}${note(m)}`)}${tryTile(s)}
+      <div class="moves">${w>0?`<a class="chip" href="#week-${w-1}">${U.prev}</a>`:''}${w<MAX?`<a class="chip" href="#week-${w+1}">${U.next}</a>`:''}</div>`;
+  },
+  ahead(){
+    const U = T(), w = nowWeek(), i = STAGES.indexOf(stageAt(w)), n = STAGES[i+1];
+    const at = n && Math.min(MAX, n.w>=MAX ? MAX : n.w + Math.ceil((devStart()-birth())/7));
+    return `<h1>${U.ahead}</h1>${ruler()}${n?tile('pink', `<p><b>${U.upNext}, ${U.week(at).toLowerCase()}</b></p><h2>${n[lang].t}</h2><p>${n[lang].s}</p>`, `#week-${at}`):''}${tile('butter', `<h2>${F().next}</h2>${comingList(w,6)}`)}<div class="open">${paceText()}${pace()}</div>${earlyTile()}`;
+  },
+  doctor(){
+    const U = T(), v = nextVisit(), m = listAt(nowWeek()), k = v||'later', d = v && addMonths(birth(),v);
+    const ap = isDate(cfg.appt[k]) ? cfg.appt[k] : v ? ymd(d) : '';
+    return `${tile('sky', `<h1>${v?U.checkup(U.visitName(v)):U.nextCheck}</h1><p>${v?U.around(fmt(d)):U.noVisit}</p>`)}
+      ${tile('mint', `<h2>${U.soFar}</h2>${checks(m)}${note(m)}<a class="src" href="#record">${R().full}</a>`)}
+      ${tile('butter', `<label for="q" style="font-size:24px">${U.questions}</label><textarea id="q" rows="5" data-q="${k}" placeholder="${U.qph}"></textarea><div class="printed" id="qp"></div>`)}
+      <a class="tile berry cta" href="#report">${R().openReport}</a>
+      <div class="tile lilac noprint"><label for="appt">${U.appt}</label><input type="date" id="appt" data-appt="${k}" value="${ap}"><button class="btn line" data-do="cal">${U.cal}</button></div>
+      <p class="small soft noprint" style="text-align:center">${U.stays}</p>`;
+  },
+  record(){
+    const r = R(), U = T(), cur = listAt(nowWeek()), us = store.units === 'us', t = ymd(today());
+    const miles = Object.keys(CHECKLISTS).map(Number).map(m => `<details${m===cur?' open':''}><summary><b>${U.month(m)}</b><span data-n="${m}">${r.count(seenCount(m),4)}</span></summary>${checks(m,true)}${src('cdc'+m)}</details>`).join('');
+    const row = (id, a, b, act) => `<div class="item"><div><b>${a}</b>${b?`<span>${b}</span>`:''}</div><button class="text" data-do="${act}" data-id="${esc(id)}" data-ask="${r.delSure}">${r.del}</button></div>`;
+    const firsts = byDate(cfg.firsts).map(f => row(f.id, esc(f.t), `${fmtD(f.d)}${f.n ? ' · ' + esc(f.n) : ''}`, 'delFirst')).join('') || `<p class="soft">${r.none}</p>`;
+    const growth = byDate(cfg.growth).map(g => row(g.id, fmtD(g.d), fmtGrow(g), 'delGrow')).join('') || `<p class="soft">${r.none}</p>`;
+    const num = (id, l, u) => `<label>${l} (${u})<input type="text" inputmode="decimal" id="${id}" maxlength="7" autocomplete="off"></label>`;
+    return `<a class="back" href="#doctor"><svg aria-hidden="true" width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2L2 10L10 18"/></svg>${U.nav[2]}</a>
+      <h1>${r.title(esc(cfg.name))}</h1><p>${ageText()}</p>${switcher(true)}
+      ${tile('mint', `<h2>${r.miles}</h2><p>${r.milesB}</p><div class="ages">${miles}</div><p class="small">${F().ask}</p>`)}
+      ${tile('peach', `<h2>${r.firsts}</h2><p>${r.firstsB}</p><div class="items">${firsts}</div>
+        <form id="firstForm" class="add" novalidate><label>${r.what}<input type="text" id="ft" maxlength="120" placeholder="${r.whatPh}" autocomplete="off"></label><label>${r.when}<input type="date" id="fd" value="${t}" max="${t}"></label><label>${r.noteL}<input type="text" id="fn" maxlength="500" autocomplete="off"></label><button class="btn line" type="submit">${r.addBtn}</button></form>`)}
+      ${tile('sky', `<h2>${r.growth}</h2><p>${r.growthB}</p><div class="items">${growth}</div>
+        <form id="growForm" class="add" novalidate><label>${r.when}<input type="date" id="gd" value="${t}" max="${t}"></label>
+        <div class="nums">${us ? num('glb',r.weight,r.lb)+num('goz',r.weight,r.oz) : num('gkg',r.weight,r.kg)}${num('gl',r.length,us?r.inch:r.cm)}${num('gh',r.head,us?r.inch:r.cm)}</div>
+        <p class="err" id="growErr" role="alert"></p><button class="btn line" type="submit">${r.addBtn}</button>
+        <div class="moves" role="group" aria-label="${r.unitsL}">${['metric','us'].map((u,i)=>`<button type="button" class="chip${store.units===u?' cur':''}" data-do="units" data-u="${u}" aria-pressed="${store.units===u}">${r.units[i]}</button>`).join('')}</div></form>`)}
+      <a class="tile berry cta" href="#report">${r.openReport}</a>
+      ${tile('lilac', `<h2>${r.safe}</h2><p>${r.safeB}</p><button class="btn" data-do="backup">${r.backup}</button><label class="btn line filebtn" for="restoreFile">${r.restore}</label><input type="file" id="restoreFile" class="vh" accept=".json,application/json"><a class="src" href="#help">${r.help}: ${r.helpT.toLowerCase()}</a><p class="small" id="backupMsg" role="status"></p><div id="restoreAsk" class="col"></div>`)}`;
+  },
+  report(){
+    const r = R(), U = T(), head = reportHead();
+    const part = ([h, items]) => { let out = '', open = false; for (const [k,x] of items){ if (k==='li'){ if (!open){ out += '<ul>'; open = true; } out += `<li>${esc(x)}</li>`; } else { if (open){ out += '</ul>'; open = false; } out += k==='h' ? `<h3>${esc(x)}</h3>` : `<p>${esc(x)}</p>`; } } return `<section class="tile rep"><h2>${h}</h2>${out}${open?'</ul>':''}</section>`; };
+    return `<a class="back noprint" href="#record"><svg aria-hidden="true" width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2L2 10L10 18"/></svg>${r.back}</a>${switcher()}
+      <section class="tile rep"><h1>${r.report}</h1>${head.map((x,i) => `<p>${i?esc(x):`<b>${esc(x)}</b>`}</p>`).join('')}</section>
+      ${reportParts().map(part).join('')}
+      <section class="tile rep"><h2>${r.docNotes}</h2><div class="blank"></div></section>
+      <p class="small soft">${r.parentNote} ${F().disclaimer}</p>
+      <button class="btn noprint" data-do="print">${U.print}</button><button class="btn line noprint" data-do="shareReport" aria-live="polite">${r.share}</button>`;
+  },
+  help(){
+    const r = R(), ol = a => `<ol>${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+    return `${back()}<h1>${r.helpT}</h1><p>${r.helpB}</p>
+      ${tile('pink', `<h2>${r.iosT}</h2>${ol(r.ios)}`)}${tile('mint', `<h2>${r.andT}</h2>${ol(r.and)}`)}${tile('sky', `<h2>${r.pcT}</h2>${ol(r.pc)}`)}
+      ${tile('lilac', `<h2>${r.helpData}</h2><p>${r.helpDataB}</p><a class="src" href="#record">${r.helpRecord}</a>`)}`;
+  },
+  letter(){
+    const U = T(), w = nowWeek(), s = stageAt(w)[lang], a = ageAt(birth(),Math.max(birth(),today())), n = a.m+1;
+    const lines = [w===0?U.imAge(0,0):U.imAge(a.m, w), ...s.l]; if (events(w).some(e=>e.k!=='sep')) lines.push(F().letter); if (n<=24) lines.push(U.turn(U.month(n), fmt(addMonths(birth(),n))));
+    return `${back()}<section class="tile peach letter"><svg aria-hidden="true" viewBox="0 0 350 150">${heart(40,70,1.2,'#F58F73')}${heart(312,92,.9,'#F58F73')}${heart(300,36,.6,'#F58F73')}${head(175,94,1.15)}</svg>
+      <div class="paper"><svg class="hands" aria-hidden="true" viewBox="0 0 322 40"><rect x="72" width="46" height="34" rx="17" fill="${SK}"/><rect x="204" width="46" height="34" rx="17" fill="${SK}"/></svg><h1>${U.dear[store.who]}</h1><div id="letterText" style="display:contents">${lines.map(l=>`<p>${l}</p>`).join('')}</div><p class="love">${U.love}</p></div>
+      <svg class="flap" aria-hidden="true" viewBox="0 0 350 120"><path d="M0 0L175 84L350 0V120H0Z" fill="#F58F73"/>${heart(175,88,1.5,RD)}</svg></section>
+      <button class="btn" data-do="share" aria-live="polite">${U.share}</button><p class="small soft" style="text-align:center">${U.letterNew}</p>`;
+  },
+  you(){
+    const U = T(), n = helpNum(), h = U.help[store.who];
+    return `${tile('lilac', `<h1>${U.how[store.who]}</h1><p>${U.forYou}</p><div style="margin:6px -4px -20px">${parentArt()}</div>`)}
+      ${tile('pink', `<h2>${U.sadT}</h2><p>${U.sadB}</p><p>${h[0]} <a href="tel:${n[0]}" style="font-weight:800;white-space:nowrap">${n[1]}</a>${h[1]}</p><p><b>${U.crisis[0]}<a href="tel:988">988</a>${U.crisis[1]}</b></p><p>${U.abroad}</p>`)}
+      ${tile('butter', `<h2>${U.smallT}</h2><p>${U.small[today()%U.small.length]}</p>`)}
+      ${tile('sky', `<h2>${R().helpT}</h2><p>${R().helpB}</p><a class="src" href="#help">${R().iosT} · ${R().andT} · ${R().pcT}</a>`)}`;
+  },
+};
+function route(){
+  const h = location.hash.slice(1), wk = /^week-(\d{1,3})$/.exec(h);
+  if (wk) return ['week', Math.min(MAX, +wk[1])];
+  return [Object.hasOwn(VIEWS,h) && h!=='week' ? h : 'home'];
+}
+let shown = '';
+function render(moved){
+  const U = T(), [v,arg] = route();
   document.documentElement.lang = lang;
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const v = T[el.dataset.i18n];
-    if (typeof v === 'string') el.textContent = v;
-  });
-  document.querySelectorAll('.lang-toggle button').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.lang === lang);
-  });
+  if (start === null) start = Math.max(0, Math.min(MAX-9, nowWeek()-3));
+  const on = v==='week'||v==='letter' ? 'home' : v==='record'||v==='report' ? 'doctor' : v;
+  $('tabs').setAttribute('aria-label','Weeks & Leaps');
+  $('tabs').innerHTML = ['home','ahead','doctor','you'].map((k,i)=>`<a href="#${k}"${k===on?' aria-current="page"':''}>${icon(ICONS[k])}${U.nav[i]}</a>`).join('');
+  $('barActs').innerHTML = acts();
+  $('view').className = v==='home' ? '' : 'narrow';
+  $('view').innerHTML = VIEWS[v](arg);
+  $('foot').innerHTML = `<span><b>${F().disclaimer}</b></span><span>${U.made} ${U.priv} <a href="#help">${R().help}: ${R().helpT.toLowerCase()}</a></span>`;
+  const q = document.querySelector('[data-q]');
+  if (q){ q.value = cfg.q[q.dataset.q] || ''; $('qp').textContent = q.value; }
+  if (moved){ scrollTo(0,0); $('view').focus({preventScroll:true}); }
+  shown = `${ymd(today())}`;
 }
 
-/* ================= legend ================= */
-function renderLegend(){
-  const T = I18N[lang];
-  const grid = document.getElementById('legendGrid');
-  grid.innerHTML = '';
-  T.legend.forEach(item => {
-    const div = document.createElement('div');
-    div.className = 'legend-item';
-    const glyph = document.createElement('span');
-    glyph.className = 'glyph';
-    glyph.style.background = `var(--${item.cls === 'today' ? 'coral' : item.cls}-bg, var(--coral-bg))`;
-    if (item.cls === 'today') glyph.style.background = 'var(--coral-bg)';
-    glyph.textContent = item.icon;
-    const txt = document.createElement('span');
-    txt.className = 'txt';
-    const b = document.createElement('b');
-    b.textContent = item.name;
-    txt.appendChild(b);
-    txt.appendChild(document.createTextNode(item.desc));
-    div.appendChild(glyph);
-    div.appendChild(txt);
-    grid.appendChild(div);
-  });
+/* ================= setup ================= */
+function setup(mode){
+  setupMode = mode === 'add' ? 'add' : 'edit';
+  const U = T(), r = R(), c = setupMode === 'add' ? {} : cfg||{}, t = today(), who = store ? store.who : 'mama';
+  document.documentElement.lang = lang;
+  $('app').classList.add('hidden'); $('setup').classList.remove('hidden');
+  $('setup').innerHTML = `<form class="tile pink" id="setupForm" novalidate>${ART.tummy}<h1>${setupMode==='add' ? r.addT : cfg ? r.editT : U.setupT}</h1>${cfg ? '' : `<p>${U.setupB}</p>`}
+    <label for="birthInput">${U.birthL}</label><input type="date" id="birthInput" required max="${ymd(t)}" value="${c.birthDate||''}" aria-describedby="setupErr">
+    <label for="nameInput">${r.nameL}</label><input type="text" id="nameInput" maxlength="40" autocomplete="off" value="${esc(c.name||'')}">
+    <fieldset class="who"><legend>${U.whoL}</legend><label><input type="radio" name="who" value="mama" ${who!=='papa'?'checked':''}>${U.mama}</label><label><input type="radio" name="who" value="papa" ${who==='papa'?'checked':''}>${U.papa}</label></fieldset>
+    <label for="dueInput">${U.earlyL}</label><input type="date" id="dueInput" value="${c.dueDate||''}" aria-describedby="setupErr">
+    <p class="err" id="setupErr" role="alert"></p><button class="btn" type="submit">${U.go}</button>
+    <p class="small">${U.priv}</p><p class="small">${FUSS[lang].disclaimer}</p><div class="acts" style="justify-content:center;flex-wrap:wrap"><button class="text" type="button" data-do="lang" lang="${lang==='en'?'es':'en'}">${U.other}</button>${cfg?`<button class="text" type="button" data-do="cancel">${U.cancel}</button>`:''}${setupMode==='edit' && store && store.babies.length>1 ? `<button class="text" type="button" data-do="removeBaby" data-ask="${r.removeSure}">${r.remove}</button>`:''}</div></form>`;
 }
+const dueOk = (b,d) => !d || (isDate(d) && parse(d)>=parse(b) && parse(d)-parse(b)<=125);
+function check(b,d){
+  const E = T().err; if (!isDate(b)) return E.empty;
+  if (parse(b) > today()) return E.future;
+  if (parse(b) < addMonths(today(),-24) && !(setupMode==='edit' && cfg && cfg.birthDate===b)) return E.old;
+  return dueOk(b,d) ? '' : E.due;
+}
+function open(moved){ $('setup').classList.add('hidden'); $('app').classList.remove('hidden'); render(moved); }
 
-/* ================= ruler ================= */
-function renderRuler(){
-  const T = I18N[lang];
-  const BIRTH = parseBirth(config.birthDate);
-  const today = new Date();
-  const daysSinceBirth = Math.floor((today - BIRTH) / DAY);
-  const currentWeekIndex = Math.max(0, Math.floor(daysSinceBirth / 7));
-
-  document.getElementById('birthDateLabel').textContent =
-    BIRTH.toLocaleDateString(T.locale, { day:'numeric', month:'long', year:'numeric' });
-
-  const todayMw = monthsAndWeeks(BIRTH, today);
-  document.getElementById('todayWeeks').textContent = currentWeekIndex;
-  document.getElementById('todaySub').textContent =
-    T.todaySub(Math.max(0, todayMw.months), Math.max(0, todayMw.weeks), Math.max(0, daysSinceBirth));
-
-  const ruler = document.getElementById('ruler');
-  ruler.innerHTML = '';
-
-  const rows = [];
-  let i = 0;
-  while (true) {
-    const rowDate = new Date(BIRTH);
-    rowDate.setDate(rowDate.getDate() + 7 * i);
-    const mw = monthsAndWeeks(BIRTH, rowDate);
-    rows.push({ i, rowDate, mw });
-    if (mw.months >= MAX_MONTHS || i > 110) break;
-    i++;
+/* ================= actions ================= */
+/* a second tap confirms anything that deletes */
+const sure = b => { if (b.dataset.sure) return true; b.dataset.sure = 1; b.textContent = b.dataset.ask; return false; };
+const keep = () => { const y = scrollY; render(); scrollTo(0,y); };
+const numIn = id => { const el = $(id), v = el ? parseFloat(el.value.replace(',','.')) : NaN; return Number.isFinite(v) && v > 0 ? v : 0; };
+const DO = {
+  lang(){
+    lang = lang==='en'?'es':'en'; if (store){ store.lang = lang; save(); }
+    if ($('app').classList.contains('hidden')){
+      const b = $('birthInput').value, d = $('dueInput').value, n = $('nameInput').value, w = document.querySelector('[name=who]:checked').value;
+      setup(setupMode); $('birthInput').value = b; $('dueInput').value = d; $('nameInput').value = n; document.querySelector(`[name=who][value=${w}]`).checked = true;
+    } else render();
+  },
+  edit(){ setup('edit'); }, addBaby(){ setup('add'); }, cancel(){ open(); },
+  baby(b){ store.cur = b.dataset.id; cfg = pick(); start = null; save(); const y = scrollY; render(); scrollTo(0,y); const again = document.querySelector('.kids .cur'); if (again) again.focus({preventScroll:true}); },
+  removeBaby(b){ if (!sure(b)) return; store.babies = store.babies.filter(x => x !== cfg); store.cur = store.babies[0].id; cfg = pick(); start = null; save(); history.replaceState(null,'','#home'); open(true); },
+  seen(b){
+    const k = b.dataset.k, on = !cfg.seen[k], when = b.nextElementSibling; if (on) cfg.seen[k] = ymd(today()); else delete cfg.seen[k]; save();
+    b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); if (when) when.value = on ? cfg.seen[k] : '';
+    const c = document.querySelector('[data-count]'); if (c) c.textContent = T().seen(seenCount(c.dataset.count),4);
+    const n = document.querySelector(`[data-n="${k.split('-')[0]}"]`); if (n) n.textContent = R().count(seenCount(k.split('-')[0]),4);
+  },
+  delFirst(b){ if (!sure(b)) return; cfg.firsts = cfg.firsts.filter(x => x.id !== b.dataset.id); save(); keep(); },
+  delGrow(b){ if (!sure(b)) return; cfg.growth = cfg.growth.filter(x => x.id !== b.dataset.id); save(); keep(); },
+  units(b){ store.units = b.dataset.u; save(); keep(); document.querySelector('[data-do=units].cur').focus({preventScroll:true}); },
+  backup(){
+    const body = JSON.stringify({ app:'weeksandleaps', saved:new Date().toISOString(), data:store }, null, 1);
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body],{type:'application/json'})); a.download = `weeksandleaps-backup-${ymd(today())}.json`; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+    $('backupMsg').textContent = R().saved;
+  },
+  doRestore(){ if (!pending) return; store = pending; pending = null; lang = store.lang; cfg = pick(); start = null; save(); render(); $('backupMsg').textContent = R().restored; $('backupMsg').scrollIntoView({block:'center'}); },
+  noRestore(){ pending = null; $('restoreAsk').innerHTML = ''; $('restoreFile').value = ''; },
+  async shareReport(b){
+    const text = [R().report, ...reportHead(), ...reportParts().flatMap(([h,items]) => ['', h.toUpperCase(), ...items.map(([k,x]) => k==='li' ? '- '+x : x)]), '', R().parentNote].join('\n');
+    try{ if (navigator.share) await navigator.share({ title:R().report, text }); else { await navigator.clipboard.writeText(text); b.textContent = R().copied; } }catch(e){}
+  },
+  move(b){
+    const n = +b.dataset.n; start = Math.max(0, Math.min(MAX-9, n ? start+n : nowWeek()-3));
+    const y = scrollY; render(); scrollTo(0,y); const again = document.querySelector(`[data-do=move][data-n="${n}"]`); (again.disabled ? document.querySelector('[data-do=move][data-n="0"]') : again).focus({preventScroll:true});
+  },
+  print(){ print(); },
+  cal(){
+    const el = $('appt'); if (!isDate(el.value)){ el.focus(); return; }
+    const d = parse(el.value), z = n => ymd(n).replace(/-/g,''), v = nextVisit(), U = T();
+    const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Weeks and Leaps//EN','BEGIN:VEVENT',`UID:${z(d)}-${v||'later'}@weeksandleaps`,`DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g,'')}`,`DTSTART;VALUE=DATE:${z(d)}`,`DTEND;VALUE=DATE:${z(d+1)}`,`SUMMARY:${v?U.checkup(U.visitName(v)):U.nextCheck}`,'END:VEVENT','END:VCALENDAR',''].join('\r\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics],{type:'text/calendar'})); a.download = 'checkup.ics'; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  },
+  async share(b){
+    const text = [T().dear[store.who], ...[...$('letterText').children].map(p=>p.textContent), T().love].join('\n\n');
+    try{ if (navigator.share) await navigator.share({text}); else { await navigator.clipboard.writeText(text); b.textContent = T().copied; } }catch(e){}
+  },
+};
+addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (b) DO[b.dataset.do](b); });
+const SUBMIT = {
+  setupForm(){
+    const b = $('birthInput').value, d = $('dueInput').value, err = check(b,d);
+    $('setupErr').textContent = err; if (err) return;
+    const name = $('nameInput').value.trim().slice(0,40), who = document.querySelector('[name=who]:checked').value;
+    if (!store || setupMode === 'add'){
+      const baby = cleanBaby({ birthDate:b, dueDate:d, name });
+      if (store){ store.babies.push(baby); store.cur = baby.id; } else store = { v:2, lang, who, units:defaultUnits(), cur:baby.id, babies:[baby] };
+    } else { cfg.birthDate = b; cfg.name = name; if (d) cfg.dueDate = d; else delete cfg.dueDate; }
+    store.who = who; store.lang = lang; cfg = pick(); start = null; save();
+    /* ask the browser not to clear this site's data when space runs low */
+    try{ if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }catch(e){}
+    history.replaceState(null,'','#home'); open(true);
+  },
+  firstForm(){
+    const t = $('ft').value.trim(), d = $('fd').value;
+    if (!t){ $('ft').focus(); return; } if (!isDate(d) || parse(d) > today()){ $('fd').focus(); return; }
+    cfg.firsts.push({ id:uid(), t:t.slice(0,120), d, n:$('fn').value.trim().slice(0,500) }); save(); keep();
+  },
+  growForm(){
+    const d = $('gd').value, us = store.units === 'us', e = { id:uid(), d };
+    const g = us ? (numIn('glb')*16 + numIn('goz'))*28.349523 : numIn('gkg')*1000, l = numIn('gl')*(us?2.54:1), h = numIn('gh')*(us?2.54:1);
+    if (g) e.g = Math.round(g); if (l) e.l = Math.round(l*100)/100; if (h) e.h = Math.round(h*100)/100;
+    const ok = isDate(d) && parse(d) <= today() && (e.g||e.l||e.h) && (!e.g || (e.g >= 300 && e.g <= 30000)) && (!e.l || (e.l >= 20 && e.l <= 120)) && (!e.h || (e.h >= 20 && e.h <= 60));
+    if (!ok){ $('growErr').textContent = R().growthErr; return; }
+    cfg.growth.push(e); save(); keep();
+  },
+};
+addEventListener('submit', e => { e.preventDefault(); const f = SUBMIT[e.target.id]; if (f) f(); });
+addEventListener('input', e => { const q = e.target.dataset.q; if (q){ cfg.q[q] = e.target.value; $('qp').textContent = e.target.value; save(); } });
+addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.seen && cfg.seen[t.dataset.seen]){ cfg.seen[t.dataset.seen] = isDate(t.value) && parse(t.value) <= today() ? t.value : true; save(); }
+  if (t.id === 'restoreFile' && t.files[0]){
+    const r = R(), f = t.files[0];
+    (f.size > 3e6 ? Promise.reject() : f.text()).then(x => { const j = JSON.parse(x), c = clean(j && j.data ? j.data : j); if (!c) throw 0;
+      pending = c; $('backupMsg').textContent = '';
+      $('restoreAsk').innerHTML = `<p><b>${r.confirm(esc(r.babies(c.babies.length) + (c.babies.some(b=>b.name) ? ` (${c.babies.map(b=>b.name).filter(Boolean).join(', ')})` : '')))}</b></p><button class="btn" data-do="doRestore">${r.doRestore}</button><button class="text" data-do="noRestore">${r.cancel}</button>`;
+    }).catch(() => { pending = null; $('restoreAsk').innerHTML = ''; $('backupMsg').textContent = r.bad; t.value = ''; });
   }
-
-  rows.forEach(({ i, rowDate, mw }) => {
-    const isMonth = mw.weeks === 0;
-    const isLeap = LEAP_WEEKS.includes(i);
-    const isToday = i === currentWeekIndex;
-    const isBirth = i === 0;
-
-    const matches = CATEGORIES.map(cat => {
-      const range = cat.ranges.find(r => i >= r.start && i <= r.end);
-      return range ? { cat, range } : null;
-    }).filter(Boolean);
-
-    const rowClasses = ['row'];
-    if (isMonth) rowClasses.push('month');
-    if (isLeap) rowClasses.push('leap');
-    matches.forEach(m => rowClasses.push(m.cat.key));
-    if (isToday) rowClasses.push('today');
-
-    const row = document.createElement('div');
-    row.className = rowClasses.join(' ');
-    if (isToday) row.id = 'todayRow';
-
-    const dateStr = weekRange(rowDate, lang, T.locale);
-
-    let badges = '';
-    if (isBirth) badges += `<span class="badge birth">${T.badgeBirth}</span>`;
-    if (isMonth && !isBirth) badges += `<span class="badge month">${T.badgeMonth(mw.months)}</span>`;
-    if (isLeap) badges += `<span class="badge leap">${T.badgeLeap}</span>`;
-    matches.forEach(({ cat, range }) => {
-      badges += `<span class="badge ${cat.key}">${cat.icon} ${cat.badgeLabel(range, lang)}</span>`;
-    });
-    if (isToday) badges += `<span class="badge today">${T.badgeToday}</span>`;
-
-    let notes = '';
-    matches.forEach(({ cat, range }) => {
-      if (cat.alwaysNote || i === range.start) {
-        notes += `<div class="note-line ${cat.key}">${cat.noteText(range, lang)}</div>`;
-      }
-    });
-
-    row.innerHTML = `
-      <div class="row-main">
-        <span class="tick"></span>
-        <span class="gauge"><b>${i}</b><i>${T.week}</i></span>
-        <div class="rbody">
-          <div class="rmeta">
-            <span class="date">${dateStr}</span>
-            <span class="age">${T.ageRow(mw.months, mw.weeks)}</span>
-          </div>
-          ${badges ? `<div class="badges">${badges}</div>` : ''}
-          ${notes}
-        </div>
-      </div>
-    `;
-    ruler.appendChild(row);
-  });
-}
-
-function renderAll(scrollToToday){
-  applyStaticStrings();
-  renderLegend();
-  renderRuler();
-  if (scrollToToday) {
-    // wait for fonts + layout to settle so the scroll target doesn't shift under us
-    const go = () => {
-      const todayRow = document.getElementById('todayRow');
-      if (todayRow) todayRow.scrollIntoView({ behavior:'instant', block:'center' });
-    };
-    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve())
-      .then(() => setTimeout(go, 150));
-  }
-}
-
-/* ================= setup screen ================= */
-const setupEl = document.getElementById('setup');
-const appEl = document.getElementById('app');
-const birthInput = document.getElementById('birthInput');
-const setupErr = document.getElementById('setupErr');
-const setupCancel = document.getElementById('setupCancel');
-
-function fmtYMD(d){
-  const p = n => String(n).padStart(2,'0');
-  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;
-}
-
-function showSetup(){
-  const now = new Date();
-  const min = new Date(now); min.setMonth(min.getMonth() - MAX_MONTHS);
-  birthInput.min = fmtYMD(min);
-  birthInput.max = fmtYMD(now);
-  birthInput.value = config ? config.birthDate : '';
-  setupErr.classList.remove('show');
-  setupCancel.classList.toggle('hidden', !config);
-  applyStaticStrings();
-  appEl.classList.add('hidden');
-  setupEl.classList.remove('hidden');
-}
-
-function showApp(scrollToToday){
-  setupEl.classList.add('hidden');
-  appEl.classList.remove('hidden');
-  renderAll(scrollToToday);
-}
-
-function validateBirth(value){
-  const T = I18N[lang];
-  if (!value) return T.errEmpty;
-  const d = parseBirth(value);
-  const now = new Date();
-  if (d - now > DAY / 2) return T.errFuture;
-  const limit = new Date(now); limit.setMonth(limit.getMonth() - MAX_MONTHS);
-  if (d < new Date(limit.getFullYear(), limit.getMonth(), limit.getDate())) return T.errTooOld;
-  return null;
-}
-
-document.getElementById('setupGo').addEventListener('click', () => {
-  const err = validateBirth(birthInput.value);
-  if (err) {
-    setupErr.textContent = err;
-    setupErr.classList.add('show');
-    return;
-  }
-  config = { birthDate: birthInput.value, lang };
-  saveConfig(config);
-  showApp(true);
+  if (t.dataset.appt){ if (isDate(t.value)) cfg.appt[t.dataset.appt] = t.value; else delete cfg.appt[t.dataset.appt]; save(); }
+  if ('due' in t.dataset && dueOk(cfg.birthDate,t.value)){ if (t.value) cfg.dueDate = t.value; else delete cfg.dueDate; save(); const y = scrollY; render(); scrollTo(0,y); $('due2').focus({preventScroll:true}); }
 });
+addEventListener('hashchange', () => { if (cfg) open(true); });
+wide.addEventListener('change', () => { if (cfg && !$('app').classList.contains('hidden')) render(); });
+/* an installed app can stay open for days: refresh when the date has changed */
+document.addEventListener('visibilitychange', () => { if (!document.hidden && cfg && shown && shown !== ymd(today()) && !$('app').classList.contains('hidden')) render(); });
 
-setupCancel.addEventListener('click', () => showApp(false));
-
-document.getElementById('changeDate').addEventListener('click', showSetup);
-
-/* language toggles (both in setup + app header) */
-document.querySelectorAll('.lang-toggle button').forEach(btn => {
-  btn.addEventListener('click', () => {
-    if (btn.dataset.lang === lang) return;
-    lang = btn.dataset.lang;
-    if (config) { config.lang = lang; saveConfig(config); }
-    applyStaticStrings();
-    if (!appEl.classList.contains('hidden')) renderAll(false);
-    if (!setupEl.classList.contains('hidden') && birthInput.value) {
-      const err = setupErr.classList.contains('show') ? validateBirth(birthInput.value) : null;
-      if (err) setupErr.textContent = err;
-    }
-  });
-});
-
-/* header shadow deepens on scroll */
-const plaque = document.getElementById('plaque');
-window.addEventListener('scroll', () => {
-  plaque.classList.toggle('scrolled', window.scrollY > 8);
-}, { passive:true });
-
-/* legend open by default on wide screens */
-if (window.matchMedia('(min-width: 720px)').matches) {
-  document.getElementById('legendDetails').open = true;
-}
-
-/* ================= boot ================= */
-if (config) showApp(true);
-else showSetup();
-
-/* ================= service worker ================= */
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || ['localhost','127.0.0.1'].includes(location.hostname))) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
-  });
+if (cfg) open(); else setup();
+if ('serviceWorker' in navigator && (location.protocol==='https:' || ['localhost','127.0.0.1'].includes(location.hostname))) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
-
 </body>
 </html>

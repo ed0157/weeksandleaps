@@ -1,8 +1,9 @@
 /* Weeks & Leaps service worker — app-shell cache + runtime font cache */
-const CACHE = 'weeksandleaps-v1';
+const CACHE = 'weeksandleaps-v4';
 const SHELL = [
   './',
   './index.html',
+  './content.js',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
@@ -39,13 +40,13 @@ self.addEventListener('fetch', (e) => {
     return resp;
   };
 
-  // Navigations (the HTML) go network-first so deployed updates reach returning
-  // users; everything else (icons, fonts) is cache-first.
-  if (e.request.mode === 'navigate') {
+  // The HTML and its words (content.js) go network-first so deployed updates
+  // reach returning users; everything else (icons, fonts) is cache-first.
+  if (e.request.mode === 'navigate' || url.pathname.endsWith('/content.js')) {
     e.respondWith(
       fetch(e.request)
         .then((resp) => putInCache(e.request, resp))
-        .catch(() => caches.match(e.request).then((c) => c || caches.match('./index.html')))
+        .catch(() => caches.match(e.request).then((c) => c || (e.request.mode === 'navigate' ? caches.match('./index.html') : Response.error())))
     );
     return;
   }
