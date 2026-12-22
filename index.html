@@ -100,7 +100,7 @@
   .gir a b, .gir a small{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 
   /* the record */
-  .crow .when{ display:block; width:calc(100% - 50px); height:44px; margin:0 0 8px 50px; font-size:16px; border-width:2px; }
+  .crow .when{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; margin:0 0 8px 50px; font-size:15px; } .crow .when input{ flex:1 1 150px; min-width:0; width:auto; height:44px; font-size:16px; }
   .check:not(.on) + .when{ display:none; }
   details{ border-top:2px solid rgba(74,29,51,.12); } details:first-child{ border-top:0; }
   summary{ display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:52px; cursor:pointer; list-style:none; } summary::-webkit-details-marker{ display:none; }
@@ -197,7 +197,7 @@
     .check.on svg{ animation:pop .3s ease; } @keyframes pop{ 50%{ transform:scale(1.25); } }
   }
   @media print{
-    .tabs,.bar,.noprint,textarea,input,footer{ display:none !important; } .rep{ border:0; padding:8px 0; } .rep .blank{ border:1px solid #999; border-radius:12px; } #app{ padding:0; } .tile{ border:1px solid #999; break-inside:avoid; }
+    .tabs,.bar,.noprint,textarea,input,footer{ display:none !important; } .tile.rep{ border:0; border-radius:0; padding:8px 0; } #paper{ white-space:normal; } .rep .blank{ border:1px solid #999; border-radius:12px; } #app{ padding:0; } .tile{ border:1px solid #999; break-inside:avoid; }
     .printed{ display:block; white-space:pre-wrap; }
   }
 </style>
@@ -342,7 +342,11 @@ const src = k => Array.isArray(k) ? k.map(src).join('') : `<a class="src" href="
 const tile = (c,html,href) => href ? `<a class="tile ${c}" href="${href}">${html}</a>` : `<section class="tile ${c}">${html}</section>`;
 const acts = () => `<button class="chip" data-do="lang" lang="${lang==='en'?'es':'en'}">${T().other}</button><button class="chip icon" data-do="edit" aria-label="${T().settings}" title="${T().settings}">${icon(ICONS.edit)}</button>`;
 const back = () => `<a class="back" href="#home"><svg aria-hidden="true" width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2L2 10L10 18"/></svg>${T().back}</a>`;
-const checks = (m, dated) => `<div>${CHECKLISTS[m][lang].map((t,i)=>{ const k = seenKey(m,i), v = cfg.seen[k], on = !!v; return `<div class="crow"><button class="check${on?' on':''}" data-do="seen" data-k="${k}" aria-pressed="${on}">${heartBox()}<span>${t}</span></button>${dated?`<input type="date" class="when" data-seen="${k}" aria-label="${esc(R().seenOn+': '+t)}" max="${ymd(today())}" value="${isDate(v)?v:''}">`:''}</div>`; }).join('')}</div>`;
+const AGES = Object.keys(CHECKLISTS).map(Number);
+const checks = (m, dated, only) => `<div data-age="${m}">${CHECKLISTS[m][lang].map((t,i)=>{ const k = seenKey(m,i), v = cfg.seen[k], on = !!v; return only && !only(on) ? '' : `<div class="crow"><button class="check${on?' on':''}" data-do="seen" data-k="${k}" aria-pressed="${on}">${heartBox()}<span>${t}</span></button>${dated?`<label class="when">${R().whenQ}<input type="date" data-seen="${k}" aria-label="${esc(R().seenOn+': '+t)}" max="${ymd(today())}" value="${isDate(v)?v:''}"></label>`:''}</div>`; }).join('')}${dated && m < listAt(nowWeek()) && seenCount(m) < 4 && !(only && only(true)) ? `<button class="text" data-do="all">${R().all}</button>` : ''}</div>`;
+const ageRow = (m, open) => `<details${open?' open':''}><summary><b>${T().month(m)}</b><span data-n="${m}">${R().count(seenCount(m),4)}</span></summary>${checks(m,true)}${src('cdc'+m)}</details>`;
+/* age in months used for milestones, counted from the due date for babies born early */
+const devMonths = () => ageAt(devStart(), Math.max(devStart(), today())).m;
 const R = () => REC[lang];
 const fmtD = s => fmt(parse(s), {year:'numeric', month:'short', day:'numeric'});
 const babyName = b => b.name || R().babyN(store.babies.indexOf(b)+1);
@@ -358,22 +362,27 @@ function fmtGrow(e){
 const byDate = a => [...a].sort((x,y) => x.d < y.d ? 1 : x.d > y.d ? -1 : 0);
 /* the visit report as plain parts, used for both the page and the shared text */
 function reportParts(){
-  const r = R(), U = T(), parts = [], dm = ageAt(devStart(), Math.max(devStart(), today())).m, ages = Object.keys(CHECKLISTS).map(Number);
-  const seen = [], not = [];
-  for (const m of ages){
+  const r = R(), U = T(), parts = [], dm = devMonths(), nx = AGES.find(m => m > dm);
+  const seen = [], not = [], next = [];
+  for (const m of AGES){
     const got = [], miss = [];
     CHECKLISTS[m][lang].forEach((t,i) => { const v = cfg.seen[seenKey(m,i)]; if (v) got.push(`${t} (${isDate(v) ? fmtD(v) : r.noDate})`); else miss.push(t); });
     if (got.length) seen.push(['h', r.atAge(U.month(m))], ...got.map(x => ['li', x]));
     if (miss.length && m <= dm) not.push(['h', r.atAge(U.month(m))], ...miss.map(x => ['li', x]));
+    if (miss.length && m === nx) next.push(['h', r.atAge(U.month(m))], ...miss.map(x => ['li', x]));
   }
-  parts.push([r.seenT, seen.length ? seen : [['p', r.nothing]]]);
-  if (not.length) parts.push([r.notYet, not]);
+  parts.push([r.seenT, seen.length ? seen : [['p', r.nothing]], 1]);
+  if (not.length) parts.push([r.notYet, not, 1]);
+  if (next.length) parts.push([r.next, next, 1]);
   if (cfg.firsts.length) parts.push([r.firsts, byDate(cfg.firsts).reverse().map(f => ['li', `${fmtD(f.d)}: ${f.t}${f.n ? '. ' + f.n : ''}`])]);
   if (cfg.growth.length) parts.push([r.growth, byDate(cfg.growth).reverse().map(g => ['li', `${fmtD(g.d)}: ${fmtGrow(g)}`])]);
   const qs = Object.values(cfg.q).flatMap(x => x.split('\n')).map(x => x.trim()).filter(Boolean);
   if (qs.length) parts.push([r.questions, qs.map(x => ['li', x])]);
   return parts;
 }
+/* one report section as plain text blocks */
+const reportPart = ([h, items]) => { let out = '', open = false; for (const [k,x] of items){ if (k==='li'){ if (!open){ out += '<ul>'; open = true; } out += `<li>${esc(x)}</li>`; } else { if (open){ out += '</ul>'; open = false; } out += k==='h' ? `<h3>${esc(x)}</h3>` : `<p>${esc(x)}</p>`; } } return `<section class="tile rep"><h2>${h}</h2>${out}${open?'</ul>':''}</section>`; };
+const paper = () => reportParts().filter(p => p[2]).map(reportPart).join('');
 function reportHead(){
   const r = R(), U = T(), a = ageAt(devStart(), Math.max(devStart(), today()));
   return [cfg.name, r.born(fmtD(cfg.birthDate)), ageText() + (early() ? `. ${U.corrected(U.age(a.m,a.w))}. ${r.dueOn(fmtD(cfg.dueDate))}` : ''), r.made(fmtD(ymd(today())))].filter(Boolean);
@@ -497,10 +506,12 @@ const VIEWS = {
     return `<h1>${U.ahead}</h1>${ruler()}${n?tile('pink', `<p><b>${U.upNext}, ${U.week(at).toLowerCase()}</b></p><h2>${n[lang].t}</h2><p>${n[lang].s}</p>`, `#week-${at}`):''}${tile('butter', `<h2>${F().next}</h2>${comingList(w,6)}`)}<div class="open">${paceText()}${pace()}</div>${earlyTile()}`;
   },
   doctor(){
-    const U = T(), v = nextVisit(), m = listAt(nowWeek()), k = v||'later', d = v && addMonths(birth(),v);
+    const U = T(), v = nextVisit(), m = listAt(nowWeek()), k = v||'later', d = v && addMonths(birth(),v), past = AGES.filter(x => x < m && seenCount(x) < 4), nx = AGES.find(x => x > m);
     const ap = isDate(cfg.appt[k]) ? cfg.appt[k] : v ? ymd(d) : '';
     return `${tile('sky', `<h1>${v?U.checkup(U.visitName(v)):U.nextCheck}</h1><p>${v?U.around(fmt(d)):U.noVisit}</p>`)}
-      ${tile('mint', `<h2>${U.soFar}</h2>${checks(m)}${note(m)}<a class="src" href="#record">${R().full}</a>`)}
+      ${tile('mint', `<h2>${U.soFar}</h2>${checks(m,true)}${note(m)}<a class="src" href="#record">${R().full}</a>`)}
+      ${past.length ? tile('peach noprint', `<h2>${R().earlier}</h2><p>${R().earlierB}</p><div class="ages">${past.map(x => ageRow(x)).join('')}</div>`) : ''}
+      ${nx ? tile('lilac noprint', `<h2>${R().next}</h2><p>${R().nextB}</p><div class="ages">${ageRow(nx,true)}</div>`) : ''}
       ${tile('butter', `<label for="q" style="font-size:24px">${U.questions}</label><textarea id="q" rows="5" data-q="${k}" placeholder="${U.qph}"></textarea><div class="printed" id="qp"></div>`)}
       <a class="tile berry cta" href="#report">${R().openReport}</a>
       <div class="tile lilac noprint"><label for="appt">${U.appt}</label><input type="date" id="appt" data-appt="${k}" value="${ap}"><button class="btn line" data-do="cal">${U.cal}</button></div>
@@ -508,7 +519,7 @@ const VIEWS = {
   },
   record(){
     const r = R(), U = T(), cur = listAt(nowWeek()), us = store.units === 'us', t = ymd(today());
-    const miles = Object.keys(CHECKLISTS).map(Number).map(m => `<details${m===cur?' open':''}><summary><b>${U.month(m)}</b><span data-n="${m}">${r.count(seenCount(m),4)}</span></summary>${checks(m,true)}${src('cdc'+m)}</details>`).join('');
+    const miles = AGES.map(m => ageRow(m, m===cur || m===AGES.find(x => x > cur))).join('');
     const row = (id, a, b, act) => `<div class="item"><div><b>${a}</b>${b?`<span>${b}</span>`:''}</div><button class="text" data-do="${act}" data-id="${esc(id)}" data-ask="${r.delSure}">${r.del}</button></div>`;
     const firsts = byDate(cfg.firsts).map(f => row(f.id, esc(f.t), `${fmtD(f.d)}${f.n ? ' · ' + esc(f.n) : ''}`, 'delFirst')).join('') || `<p class="soft">${r.none}</p>`;
     const growth = byDate(cfg.growth).map(g => row(g.id, fmtD(g.d), fmtGrow(g), 'delGrow')).join('') || `<p class="soft">${r.none}</p>`;
@@ -528,10 +539,12 @@ const VIEWS = {
   },
   report(){
     const r = R(), U = T(), head = reportHead();
-    const part = ([h, items]) => { let out = '', open = false; for (const [k,x] of items){ if (k==='li'){ if (!open){ out += '<ul>'; open = true; } out += `<li>${esc(x)}</li>`; } else { if (open){ out += '</ul>'; open = false; } out += k==='h' ? `<h3>${esc(x)}</h3>` : `<p>${esc(x)}</p>`; } } return `<section class="tile rep"><h2>${h}</h2>${out}${open?'</ul>':''}</section>`; };
+    const dm = devMonths(), nx = AGES.find(m => m > dm);
+    const live = (title, body, ages, want) => { const a = ages.filter(m => CHECKLISTS[m][lang].some((_,i) => !!cfg.seen[seenKey(m,i)] === want)); return a.length || want ? `<section class="tile rep noprint"><h2>${title}</h2>${a.length ? `${body ? `<p>${body}</p>` : ''}${a.map(m => `<h3>${r.atAge(U.month(m))}</h3>${checks(m, true, on => on === want)}`).join('')}` : `<p>${r.nothing}</p>`}</section>` : ''; };
     return `<a class="back noprint" href="#record"><svg aria-hidden="true" width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2L2 10L10 18"/></svg>${r.back}</a>${switcher()}
       <section class="tile rep"><h1>${r.report}</h1>${head.map((x,i) => `<p>${i?esc(x):`<b>${esc(x)}</b>`}</p>`).join('')}</section>
-      ${reportParts().map(part).join('')}
+      ${live(r.seenT, '', AGES, true)}${live(r.notYet, r.tapB, AGES.filter(m => m <= dm), false)}${nx ? live(r.next, r.nextB, [nx], false) : ''}
+      <div class="printed" id="paper">${paper()}</div>${reportParts().filter(p => !p[2]).map(reportPart).join('')}
       <section class="tile rep"><h2>${r.docNotes}</h2><div class="blank"></div></section>
       <p class="small soft">${r.parentNote} ${F().disclaimer}</p>
       <button class="btn noprint" data-do="print">${U.print}</button><button class="btn line noprint" data-do="shareReport" aria-live="polite">${r.share}</button>`;
@@ -621,11 +634,16 @@ const DO = {
   baby(b){ store.cur = b.dataset.id; cfg = pick(); start = null; save(); const y = scrollY; render(); scrollTo(0,y); const again = document.querySelector('.kids .cur'); if (again) again.focus({preventScroll:true}); },
   removeBaby(b){ if (!sure(b)) return; store.babies = store.babies.filter(x => x !== cfg); store.cur = store.babies[0].id; cfg = pick(); start = null; save(); history.replaceState(null,'','#home'); open(true); },
   seen(b){
-    const k = b.dataset.k, on = !cfg.seen[k], when = b.nextElementSibling; if (on) cfg.seen[k] = ymd(today()); else delete cfg.seen[k]; save();
-    b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); if (when) when.value = on ? cfg.seen[k] : '';
+    /* an earlier age was seen some time ago, so today's date would be wrong there */
+    const k = b.dataset.k, on = !cfg.seen[k], m = +k.split('-')[0];
+    if (on) cfg.seen[k] = m < listAt(nowWeek()) ? true : ymd(today()); else delete cfg.seen[k]; save();
+    b.classList.toggle('on',on); b.setAttribute('aria-pressed',on);
+    const when = b.parentElement.querySelector('[data-seen]'); if (when) when.value = isDate(cfg.seen[k]) ? cfg.seen[k] : '';
     const c = document.querySelector('[data-count]'); if (c) c.textContent = T().seen(seenCount(c.dataset.count),4);
-    const n = document.querySelector(`[data-n="${k.split('-')[0]}"]`); if (n) n.textContent = R().count(seenCount(k.split('-')[0]),4);
+    const n = document.querySelector(`[data-n="${m}"]`); if (n) n.textContent = R().count(seenCount(m),4);
+    if ($('paper')) $('paper').innerHTML = paper();
   },
+  all(b){ const box = b.parentElement; box.querySelectorAll('.check:not(.on)').forEach(DO.seen); b.remove(); const f = box.querySelector('.check'); if (f) f.focus({preventScroll:true}); },
   delFirst(b){ if (!sure(b)) return; cfg.firsts = cfg.firsts.filter(x => x.id !== b.dataset.id); save(); keep(); },
   delGrow(b){ if (!sure(b)) return; cfg.growth = cfg.growth.filter(x => x.id !== b.dataset.id); save(); keep(); },
   units(b){ store.units = b.dataset.u; save(); keep(); document.querySelector('[data-do=units].cur').focus({preventScroll:true}); },
@@ -689,7 +707,7 @@ addEventListener('submit', e => { e.preventDefault(); const f = SUBMIT[e.target.
 addEventListener('input', e => { const q = e.target.dataset.q; if (q){ cfg.q[q] = e.target.value; $('qp').textContent = e.target.value; save(); } });
 addEventListener('change', e => {
   const t = e.target;
-  if (t.dataset.seen && cfg.seen[t.dataset.seen]){ cfg.seen[t.dataset.seen] = isDate(t.value) && parse(t.value) <= today() ? t.value : true; save(); }
+  if (t.dataset.seen && cfg.seen[t.dataset.seen]){ cfg.seen[t.dataset.seen] = isDate(t.value) && parse(t.value) <= today() ? t.value : true; save(); if ($('paper')) $('paper').innerHTML = paper(); }
   if (t.id === 'restoreFile' && t.files[0]){
     const r = R(), f = t.files[0];
     (f.size > 3e6 ? Promise.reject() : f.text()).then(x => { const j = JSON.parse(x), c = clean(j && j.data ? j.data : j); if (!c) throw 0;

@@ -1,5 +1,5 @@
 /* Weeks & Leaps service worker — app-shell cache + runtime font cache */
-const CACHE = 'weeksandleaps-v5';
+const CACHE = 'weeksandleaps-v6';
 const SHELL = [
   './',
   './index.html',
