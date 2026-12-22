@@ -1,14 +1,14 @@
 /* Weeks & Leaps service worker — app-shell cache + runtime font cache */
-const CACHE = 'weeksandleaps-v7';
+const CACHE = 'weeksandleaps-v8';
 const SHELL = [
   './',
   './index.html',
   './content.js',
   './manifest.json',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png',
+  './icons/icon-192.png?v=2',
+  './icons/icon-512.png?v=2',
+  './icons/icon-maskable-512.png?v=2',
+  './icons/apple-touch-icon.png?v=2',
 ];
 
 self.addEventListener('install', (e) => {

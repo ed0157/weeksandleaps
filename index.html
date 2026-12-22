@@ -9,13 +9,13 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Weeks & Leaps · your baby’s first two years">
 <meta property="og:description" content="What to expect each week, one thing to do, milestones to spot and a letter from your baby. No accounts, and nothing leaves your device.">
-<meta property="og:image" content="https://weeksandleaps.netlify.app/og-image.png">
+<meta property="og:image" content="https://weeksandleaps.netlify.app/og-image.png?v=2">
 <meta property="og:url" content="https://weeksandleaps.netlify.app/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="icon" href="icons/icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png?v=2" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -554,7 +554,7 @@ const VIEWS = {
   help(){
     const r = R(), ol = a => `<ol>${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
     return `<h1>${r.helpT}</h1><p>${r.helpB}</p>
-      ${tile('pink', `<h2>${r.iosT}</h2>${ol(r.ios)}`)}${tile('mint', `<h2>${r.andT}</h2>${ol(r.and)}`)}${tile('sky', `<h2>${r.pcT}</h2>${ol(r.pc)}`)}
+      ${tile('pink', `<h2>${r.iosT}</h2>${ol(r.ios)}`)}${tile('mint', `<h2>${r.andT}</h2>${ol(r.and)}`)}${tile('sky', `<h2>${r.pcT}</h2>${ol(r.pc)}`)}${tile('butter', `<h2>${r.iconT}</h2><p>${r.iconB}</p>${ol(r.icon)}`)}
       ${safeTile()}`;
   },
   letter(){
