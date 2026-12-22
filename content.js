@@ -281,7 +281,7 @@ const FUSS = {
 
 const UI = {
   en:{
-    locale:'en-US', other:'Español', nav:['This week','Ahead','Doctor','For you'],
+    locale:'en-US', other:'Español', nav:['This week','Ahead','Doctor','For you','Help'],
     hello:['Good morning','Good afternoon','Good evening'],
     age:(m,w)=> m===24&&!w ? '2 years old' : m===0 ? (w===0?'Brand new':`${w} week${w===1?'':'s'} old`) : `${m} month${m===1?'':'s'}${w?` and ${w} week${w===1?'':'s'}`:''} old`,
     weeksOld:n=>n===1?'week old':'weeks old', month:n=>n===12?'1 year':n===24?'2 years':`${n} month${n===1?'':'s'}`,
@@ -307,7 +307,7 @@ const UI = {
     linkNote:'', growing:'Growing up',
   },
   es:{
-    locale:'es-ES', other:'English', nav:['Hoy','Lo que viene','Pediatra','Para ti'],
+    locale:'es-ES', other:'English', nav:['Hoy','Lo que viene','Pediatra','Para ti','Ayuda'],
     hello:['Buenos días','Buenas tardes','Buenas noches'],
     age:(m,w)=> m===24&&!w ? '2 años' : m===0 ? (w===0?'Recién nacido':`${w} semana${w===1?'':'s'}`) : `${m} ${m===1?'mes':'meses'}${w?` y ${w} semana${w===1?'':'s'}`:''}`,
     weeksOld:n=>n===1?'semana':'semanas', month:n=>n===12?'1 año':n===24?'2 años':`${n} ${n===1?'mes':'meses'}`,

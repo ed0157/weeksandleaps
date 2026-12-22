@@ -43,8 +43,9 @@
   #app{ max-width:560px; margin:0 auto; padding:calc(22px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(112px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left)); }
   #view{ display:flex; flex-direction:column; gap:var(--gap); }
   .bar .brand, .bar .acts{ display:none; }
-  .tabs{ position:fixed; z-index:5; left:50%; transform:translateX(-50%); bottom:calc(14px + env(safe-area-inset-bottom)); width:min(420px,calc(100% - 32px)); padding:5px; border-radius:33px; background:#fff; box-shadow:0 6px 24px rgba(74,29,51,.22); display:flex; }
-  .tabs a{ flex:1; min-height:54px; border-radius:27px; color:var(--ink); font-size:14px; font-weight:800; line-height:1.2; text-decoration:none; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; text-align:center; }
+  .tabs{ position:fixed; z-index:5; left:50%; transform:translateX(-50%); bottom:calc(14px + env(safe-area-inset-bottom)); width:min(420px,calc(100% - 32px)); padding:5px; border-radius:33px; background:#fff; box-shadow:0 6px 24px rgba(74,29,51,.22); display:flex; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x proximity; scrollbar-width:none; }
+  .tabs::-webkit-scrollbar{ display:none; }
+  .tabs a{ flex:0 0 23.500%; scroll-snap-align:start; min-height:54px; border-radius:27px; color:var(--ink); font-size:14px; font-weight:800; line-height:1.2; text-decoration:none; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; text-align:center; }
   .tabs a[aria-current]{ background:var(--pink); }
   .tabs svg{ width:22px; height:22px; }
   .hello h1{ font-size:27px; white-space:nowrap; }
@@ -175,7 +176,7 @@
     #app{ max-width:1200px; padding:24px 24px 40px; }
     .bar{ display:flex; align-items:center; justify-content:space-between; gap:24px; margin-bottom:26px; }
     .bar .brand{ display:block; font-size:23px; font-weight:800; color:var(--ink); text-decoration:none; } .bar .acts{ display:flex; }
-    .tabs{ position:static; transform:none; width:auto; padding:0; box-shadow:none; gap:4px; }
+    .tabs{ position:static; transform:none; width:auto; padding:0; box-shadow:none; gap:4px; overflow:visible; }
     .tabs a{ flex:none; white-space:nowrap; min-height:44px; padding:0 18px; border-radius:22px; font-size:17px; } .tabs svg, .hello .acts{ display:none; }
     .hello h1{ font-size:40px; }
     #view.narrow{ max-width:620px; margin:0 auto; }
@@ -334,7 +335,7 @@ function giraffeMini(w){
 const duck = `<svg aria-hidden="true" viewBox="-150 -72 300 116" style="width:calc(100% + 40px);margin:auto -20px -20px"><path d="M-150 14C-110 0 -70 24 -20 12C40 0 90 24 150 8V70H-150Z" fill="#6CC1E8"/><g transform="translate(0 -8)"><path d="M-62 -8C-52 6 -36 -2 -20 -4C0 -10 26 -8 46 4C62 22 40 48 0 48C-44 48 -66 24 -62 -8Z" fill="#FFD84F" stroke="#F5BE2E" stroke-width="2"/><path d="M-30 14C-14 6 6 10 12 20C2 36 -22 34 -30 14Z" fill="#F5BE2E"/><circle cx="36" cy="-26" r="33" fill="#FFD84F"/><path d="M62 -30C78 -34 88 -26 86 -18C80 -10 68 -12 62 -16Z" fill="#F58A3C"/><circle cx="46" cy="-34" r="5" fill="${INK}"/><circle cx="36" cy="-17" r="7" fill="#F07C8E" opacity=".6"/></g><path d="M-150 34C-100 22 -60 44 0 32C60 22 100 44 150 30V70H-150Z" fill="#4FAFDC"/></svg>`;
 const envelope = `<svg aria-hidden="true" viewBox="0 0 170 92"><rect x="22" y="44" width="126" height="60" rx="10" fill="#E0705A"/>${head(85,46,.6)}<path d="M22 62Q22 54 30 58L85 86L140 58Q148 54 148 62V104H22Z" fill="#F58F73"/>${heart(85,84,.75,RD)}</svg>`;
 const icon = p => `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
-const ICONS = { home:'<path d="M12 20C5 15 3 11.500 3 8.500A4.500 4.500 0 0 1 12 7A4.500 4.500 0 0 1 21 8.500C21 11.500 19 15 12 20Z"/>', ahead:'<path d="M4 18V12M10 18V6M16 18V10M22 18V3"/>', doctor:'<path d="M6 3H18V21H6ZM9 8H15M9 12H15M9 16H12"/>', you:'<circle cx="12" cy="8" r="4"/><path d="M4 21C4 16 8 14 12 14S20 16 20 21"/>', edit:'<path d="M4 20L5 15L16 4L20 8L9 19Z"/>' };
+const ICONS = { home:'<path d="M12 20C5 15 3 11.500 3 8.500A4.500 4.500 0 0 1 12 7A4.500 4.500 0 0 1 21 8.500C21 11.500 19 15 12 20Z"/>', ahead:'<path d="M4 18V12M10 18V6M16 18V10M22 18V3"/>', doctor:'<path d="M6 3H18V21H6ZM9 8H15M9 12H15M9 16H12"/>', help:'<circle cx="12" cy="12" r="9"/><path d="M9.500 9.500A2.500 2.500 0 1 1 12 12.500V14M12 17.200V17.300"/>', you:'<circle cx="12" cy="8" r="4"/><path d="M4 21C4 16 8 14 12 14S20 16 20 21"/>', edit:'<path d="M4 20L5 15L16 4L20 8L9 19Z"/>' };
 
 /* ================= pieces ================= */
 const src = k => Array.isArray(k) ? k.map(src).join('') : `<a class="src" href="${SOURCES[k].u}" target="_blank" rel="noopener">${SOURCES[k].n[lang]}${T().linkNote}</a>`;
@@ -537,7 +538,7 @@ const VIEWS = {
   },
   help(){
     const r = R(), ol = a => `<ol>${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
-    return `${back()}<h1>${r.helpT}</h1><p>${r.helpB}</p>
+    return `<h1>${r.helpT}</h1><p>${r.helpB}</p>
       ${tile('pink', `<h2>${r.iosT}</h2>${ol(r.ios)}`)}${tile('mint', `<h2>${r.andT}</h2>${ol(r.and)}`)}${tile('sky', `<h2>${r.pcT}</h2>${ol(r.pc)}`)}
       ${tile('lilac', `<h2>${r.helpData}</h2><p>${r.helpDataB}</p><a class="src" href="#record">${r.helpRecord}</a>`)}`;
   },
@@ -553,8 +554,7 @@ const VIEWS = {
     const U = T(), n = helpNum(), h = U.help[store.who];
     return `${tile('lilac', `<h1>${U.how[store.who]}</h1><p>${U.forYou}</p><div style="margin:6px -4px -20px">${parentArt()}</div>`)}
       ${tile('pink', `<h2>${U.sadT}</h2><p>${U.sadB}</p><p>${h[0]} <a href="tel:${n[0]}" style="font-weight:800;white-space:nowrap">${n[1]}</a>${h[1]}</p><p><b>${U.crisis[0]}<a href="tel:988">988</a>${U.crisis[1]}</b></p><p>${U.abroad}</p>`)}
-      ${tile('butter', `<h2>${U.smallT}</h2><p>${U.small[today()%U.small.length]}</p>`)}
-      ${tile('sky', `<h2>${R().helpT}</h2><p>${R().helpB}</p><a class="src" href="#help">${R().iosT} · ${R().andT} · ${R().pcT}</a>`)}`;
+      ${tile('butter', `<h2>${U.smallT}</h2><p>${U.small[today()%U.small.length]}</p>`)}`;
   },
 };
 function route(){
@@ -569,7 +569,8 @@ function render(moved){
   if (start === null) start = Math.max(0, Math.min(MAX-9, nowWeek()-3));
   const on = v==='week'||v==='letter' ? 'home' : v==='record'||v==='report' ? 'doctor' : v;
   $('tabs').setAttribute('aria-label','Weeks & Leaps');
-  $('tabs').innerHTML = ['home','ahead','doctor','you'].map((k,i)=>`<a href="#${k}"${k===on?' aria-current="page"':''}>${icon(ICONS[k])}${U.nav[i]}</a>`).join('');
+  $('tabs').innerHTML = ['home','ahead','doctor','you','help'].map((k,i)=>`<a href="#${k}"${k===on?' aria-current="page"':''}>${icon(ICONS[k])}${U.nav[i]}</a>`).join('');
+  const cur = $('tabs').querySelector('[aria-current]'); if (cur && !wide.matches) $('tabs').scrollLeft = Math.max(0, cur.offsetLeft - ($('tabs').clientWidth - cur.offsetWidth)/2);
   $('barActs').innerHTML = acts();
   $('view').className = v==='home' ? '' : 'narrow';
   $('view').innerHTML = VIEWS[v](arg);
