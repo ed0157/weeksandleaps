@@ -2,15 +2,15 @@
   "id": "/",
   "name": "Weeks & Leaps",
   "short_name": "Weeks&Leaps",
-  "description": "Baby growth ruler: developmental leaps, growth spurts, teething windows and milestones, week by week from birth to 24 months.",
+  "description": "Your baby’s first two years, week by week: what to expect, milestones to spot and a letter from your baby.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "dir": "ltr",
   "categories": ["health", "lifestyle", "parenting"],
-  "background_color": "#EFF1E7",
-  "theme_color": "#E5E9DA",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
   "lang": "es",
   "icons": [
     {

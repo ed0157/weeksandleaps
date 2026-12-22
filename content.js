@@ -1,0 +1,186 @@
+'use strict';
+/* ============================================================
+   All the words parents read, in English and Spanish.
+   Edit this file to change advice, milestones or letters.
+   Weeks are counted from birth, or from the due date for
+   babies born three or more weeks early.
+   ============================================================ */
+
+/* Where each fact comes from. Every advice entry names one of these. */
+const SOURCES = {
+  sleep:    { n:{en:'AAP on safe sleep', es:'AAP: sueño seguro'}, u:'https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/a-parents-guide-to-safe-sleep.aspx' },
+  swaddle:  { n:{en:'AAP on swaddling', es:'AAP: envolver al bebé'}, u:'https://www.healthychildren.org/English/ages-stages/baby/diapers-clothing/Pages/Swaddling-Is-It-Safe.aspx' },
+  feeding:  { n:{en:'AAP on newborn feeding', es:'AAP: alimentar al recién nacido'}, u:'https://www.healthychildren.org/English/ages-stages/baby/breastfeeding/Pages/How-Often-to-Breastfeed.aspx' },
+  crying:   { n:{en:'AAP on crying', es:'AAP: el llanto'}, u:'https://www.healthychildren.org/English/ages-stages/baby/crying-colic/Pages/Colic.aspx' },
+  fever:    { n:{en:'AAP on fever', es:'AAP: la fiebre'}, u:'https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/When-to-Call-the-Pediatrician.aspx' },
+  tummy:    { n:{en:'AAP on tummy time', es:'AAP: tiempo boca abajo'}, u:'https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/back-to-sleep-tummy-to-play.aspx' },
+  solids:   { n:{en:'AAP on starting solids', es:'AAP: primeros sólidos'}, u:'https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/starting-solid-foods.aspx' },
+  teething: { n:{en:'AAP on teething', es:'AAP: la dentición'}, u:'https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Teething-Pain.aspx' },
+  choking:  { n:{en:'AAP on choking', es:'AAP: atragantamiento'}, u:'https://www.healthychildren.org/English/ages-stages/toddler/nutrition/Pages/Selecting-Snacks-for-Toddlers.aspx' },
+  home:     { n:{en:'AAP on childproofing', es:'AAP: casa segura'}, u:'https://www.healthychildren.org/English/safety-prevention/at-home/Pages/home-safety-heres-how.aspx' },
+  milk:     { n:{en:'AAP on food and drinks', es:'AAP: comidas y bebidas'}, u:'https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/starting-solid-foods.aspx' },
+  carseat:  { n:{en:'AAP on car seats', es:'AAP: silla de auto'}, u:'https://www.healthychildren.org/English/safety-prevention/on-the-go/Pages/Rear-Facing-Car-Seats-for-Infants-Toddlers.aspx' },
+  brush:    { n:{en:'AAP on brushing', es:'AAP: el cepillado'}, u:'https://www.healthychildren.org/English/healthy-living/oral-health/Pages/Brushing-Up-on-Oral-Health-Never-Too-Early-to-Start.aspx' },
+  who:      { n:{en:'WHO motor development study', es:'OMS: estudio de desarrollo motor'}, u:'https://www.who.int/tools/child-growth-standards/standards/motor-development-milestones' },
+};
+const cdc = (slug, en, es) => ({ n:{en:`CDC milestones, ${en}`, es:`CDC: hitos, ${es}`}, u:`https://www.cdc.gov/act-early/milestones/${slug}.html` });
+Object.assign(SOURCES, {
+  cdc2:cdc('2-months','2 months','2 meses'), cdc4:cdc('4-months','4 months','4 meses'), cdc6:cdc('6-months','6 months','6 meses'),
+  cdc9:cdc('9-months','9 months','9 meses'), cdc12:cdc('1-year','1 year','1 año'), cdc15:cdc('15-months','15 months','15 meses'),
+  cdc18:cdc('18-months','18 months','18 meses'), cdc24:cdc('2-years','2 years','2 años'),
+});
+
+/* One entry covers every week from `w` until the next entry.
+   t: headline, s: one thing to do, b: why, play: something to try, l: letter from baby */
+const STAGES = [
+  { w:0, src:'sleep',
+    en:{ t:'Welcome, little one', s:'Back to sleep, every time', b:'Put them to sleep on their back, on their own firm, flat surface with nothing soft in it. Keep them in your room, if you can for the first 6 months.', play:'Hold them skin to skin on your chest while you’re wide awake.', l:['Everything is bright and new, but I already know your voice.','Please lay me on my back to sleep, with nothing soft around me.'] },
+    es:{ t:'Te damos la bienvenida', s:'Siempre a dormir boca arriba', b:'Acuéstale boca arriba, en su propia superficie firme y plana, sin nada blando dentro. Si puedes, que duerma en tu cuarto los primeros 6 meses.', play:'Ponle piel con piel sobre tu pecho mientras estés bien despierta o despierto.', l:['Todo es nuevo y brillante, pero ya conozco tu voz.','Por favor, acuéstame boca arriba para dormir, sin nada blando a mi lado.'] } },
+  { w:1, src:'feeding',
+    en:{ t:'Little and often', s:'Feeding all day is normal', b:'Most breastfed newborns eat 8 to 12 times in 24 hours. Call your doctor if they’re hard to wake for feeds or have fewer wet diapers than usual.', play:'Bring your face close, about a forearm away. That’s where they see best.', l:['My tummy is tiny, so I’m hungry again already.','I like looking at your face while I eat.'] },
+    es:{ t:'Poquito y seguido', s:'Comer todo el día es normal', b:'La mayoría de los recién nacidos que toman pecho comen de 8 a 12 veces en 24 horas. Llama a tu pediatra si cuesta despertarle para comer o moja menos pañales de lo normal.', play:'Acerca tu cara, más o menos a un antebrazo de distancia. Ahí es donde ve mejor.', l:['Mi pancita es muy pequeña, por eso ya tengo hambre otra vez.','Me gusta mirarte la cara mientras como.'] } },
+  { w:2, src:'crying',
+    en:{ t:'More crying now', s:'It’s not your fault', b:'Crying often grows in these weeks and eases by 3 to 4 months. If it gets to be too much, lay them on their back in the crib and step away for a few minutes. Never shake a baby.', play:'Try swaying, a soft shushing sound, or a slow walk outside.', l:['Sometimes I cry and even I don’t know why.','If you need a minute, put me in my crib and breathe. I’ll still love you.'] },
+    es:{ t:'Ahora llora más', s:'No es culpa tuya', b:'El llanto suele aumentar en estas semanas y calmarse hacia los 3 o 4 meses. Si te supera, déjale boca arriba en la cuna y aléjate unos minutos. Nunca sacudas a un bebé.', play:'Prueba a mecerle, a hacer un “shhh” suave o a dar un paseo tranquilo.', l:['A veces lloro y ni yo sé por qué.','Si necesitas un minuto, déjame en la cuna y respira. Te voy a querer igual.'] } },
+  { w:6, src:'tummy',
+    en:{ t:'Here come the smiles', s:'Short tummy times count', b:'A real smile often shows up around now. A few minutes on their tummy, a few times a day, builds a strong neck. Only while they’re awake and you’re watching.', play:'Lie down face to face on the floor and smile first.', l:['I’ve been practicing something with my mouth. It’s called smiling!','Lie on the floor with me so I can show you.'] },
+    es:{ t:'Llegan las sonrisas', s:'Unos minutos boca abajo ayudan', b:'La primera sonrisa de verdad suele llegar por ahora. Unos minutos boca abajo, varias veces al día, fortalecen el cuello. Solo despierto y contigo mirando.', play:'Échate en el suelo, cara a cara, y sonríe primero.', l:['He estado practicando algo con la boca. ¡Se llama sonreír!','Échate en el suelo conmigo y te lo enseño.'] } },
+  { w:9, src:'cdc4',
+    en:{ t:'Finding their voice', s:'Pause, and let them answer', b:'Coos are the start of conversation. Say something, wait, and give them time to “talk” back.', play:'Copy the sounds they make and see if they do it again.', l:['Ooo. Aah. That means I love talking with you.','Wait for me when it’s my turn. I’m still a little slow.'] },
+    es:{ t:'Encuentra su voz', s:'Haz una pausa y deja que responda', b:'Los “ajó” son el comienzo de la conversación. Di algo, espera y dale tiempo para “contestar”.', play:'Imita los sonidos que hace y mira si los repite.', l:['Ajó. Aaa. Eso quiere decir que me encanta hablar contigo.','Espérame cuando me toque. Todavía voy despacito.'] } },
+  { w:13, src:'swaddle',
+    en:{ t:'Strong little neck', s:'Watch for the first roll', b:'Many babies start trying to roll at 3 to 4 months. Stop swaddling at the first sign, because a swaddled baby who rolls over is at higher risk of suffocation.', play:'Shake a rattle to one side during tummy time and let them look for it.', l:['Look, I can hold my own head up!','Soon I’ll try to roll. When I do, please leave my arms free at bedtime.'] },
+    es:{ t:'Cuellito fuerte', s:'Atención a la primera vuelta', b:'Muchos bebés empiezan a intentar darse la vuelta entre los 3 y 4 meses. Deja de envolverle a la primera señal: si se da la vuelta envuelto, aumenta el riesgo de asfixia.', play:'Mueve un sonajero hacia un lado mientras está boca abajo y deja que lo busque.', l:['¡Mira, ya sostengo la cabeza!','Pronto intentaré darme la vuelta. Cuando lo haga, déjame los brazos libres para dormir.'] } },
+  { w:17, src:'swaddle',
+    en:{ t:'Rolling is close', s:'Time to stop swaddling', b:'Stop at the first sign of trying to roll. The risk of suffocation goes up if a swaddled baby rolls onto their tummy.', play:'Put a toy just out of reach at tummy time, while they’re awake and you’re right there.', l:['My arms are getting strong, and soon I’ll roll over all by myself.','When you see me try, please stop swaddling me. I’m safer with my arms free.'] },
+    es:{ t:'Pronto se dará la vuelta', s:'Es hora de dejar de envolverle', b:'Deja de envolverle a la primera señal de que intenta girarse. El riesgo de asfixia aumenta si un bebé envuelto queda boca abajo.', play:'Pon un juguete casi a su alcance cuando esté boca abajo, despierto y contigo al lado.', l:['Mis brazos están cada vez más fuertes y pronto me daré la vuelta.','Cuando veas que lo intento, deja de envolverme. Es más seguro con los brazos libres.'] } },
+  { w:22, src:'solids',
+    en:{ t:'Solid food is near', s:'Wait for the signs', b:'Around 6 months, look for these: sitting with little support, good head control, and reaching for your food. Until then, breast milk or formula is all they need.', play:'Let them sit with you at dinner and hold a spoon.', l:['What are you eating? It looks interesting.','Let me sit up well first. Then I want to try everything.'] },
+    es:{ t:'Ya casi come sólidos', s:'Espera las señales', b:'Hacia los 6 meses, fíjate en esto: se sienta con poca ayuda, controla bien la cabeza e intenta agarrar tu comida. Hasta entonces, le basta con leche materna o fórmula.', play:'Que te acompañe a la mesa y juegue con una cuchara.', l:['¿Qué comes? Se ve interesante.','Primero deja que me siente bien. Después quiero probarlo todo.'] } },
+  { w:26, src:'solids',
+    en:{ t:'First bites', s:'Soft, simple and slow', b:'Start with one soft food at a time. Once a few go well, egg and smooth, thinned peanut butter can join in. If they have bad eczema or a food allergy, ask your doctor first. No honey before 12 months.', play:'Offer a taste, then let them squish it. The mess is part of learning.', l:['I made a funny face, but that doesn’t mean I didn’t like it.','Can I try it again tomorrow?'] },
+    es:{ t:'Primeros bocados', s:'Blando, sencillo y sin prisa', b:'Empieza con un alimento blando a la vez. Cuando varios le sienten bien, puedes añadir huevo y crema de cacahuate suave y diluida. Si tiene eccema fuerte o alguna alergia, consulta antes a tu pediatra. Nada de miel antes de los 12 meses.', play:'Dale a probar y deja que lo aplaste. Ensuciarse es parte de aprender.', l:['Puse una cara rara, pero no quiere decir que no me gustara.','¿Puedo probarlo otra vez mañana?'] } },
+  { w:31, src:'cdc9',
+    en:{ t:'Sitting up tall', s:'Play down on the floor', b:'The floor is the best place to practice sitting, reaching and tipping over safely. Stay close, and keep them off beds and sofas unless you’re holding on.', play:'Hide a toy under a cloth and ask where it went.', l:['The world looks better sitting up.','Peekaboo is the funniest thing anyone has ever done. Again!'] },
+    es:{ t:'Se sienta solito', s:'A jugar en el suelo', b:'El suelo es el mejor lugar para practicar sentarse, estirarse y caerse sin peligro. Quédate cerca, y nada de camas ni sofás si no le estás sujetando.', play:'Esconde un juguete debajo de un pañuelo y pregunta dónde está.', l:['El mundo se ve mejor desde aquí arriba.','El cucú-tras es lo más divertido que ha hecho nadie. ¡Otra vez!'] } },
+  { w:35, src:'home',
+    en:{ t:'On the move', s:'Time to childproof', b:'Put gates at the top and bottom of stairs, fix heavy furniture and TVs to the wall, and lock away medicines and cleaners. Some babies skip crawling, and that’s fine.', play:'Make a small cushion hill for them to climb over with you.', l:['I see something on the other side of the room. I’m going to get it.','Could you check what’s at my height? I put everything in my mouth.'] },
+    es:{ t:'En movimiento', s:'Prepara la casa', b:'Pon rejas arriba y abajo de las escaleras, fija a la pared los muebles pesados y la tele, y guarda bajo llave medicinas y productos de limpieza. Algunos bebés no gatean, y no pasa nada.', play:'Haz una montañita de cojines para que la suba contigo.', l:['Veo algo al otro lado del cuarto. Voy por ello.','¿Miras qué hay a mi altura? Todo me lo llevo a la boca.'] } },
+  { w:40, src:'home',
+    en:{ t:'Pulling up to stand', s:'Lower the crib mattress', b:'Once they can pull up, the mattress should be at its lowest setting. Check that low tables and shelves can’t tip over on them.', play:'Put a favorite toy on the sofa so they have a reason to stand.', l:['I stood up! Then I forgot how to sit down.','Will you help me bend my knees?'] },
+    es:{ t:'Se pone de pie', s:'Baja el colchón de la cuna', b:'Cuando ya se levanta agarrándose, el colchón debe estar en la posición más baja. Revisa que mesas y estantes no se le puedan caer encima.', play:'Pon su juguete favorito en el sofá para que quiera levantarse.', l:['¡Me puse de pie! Después se me olvidó cómo sentarme.','¿Me ayudas a doblar las rodillas?'] } },
+  { w:46, src:'choking',
+    en:{ t:'Almost one!', s:'Cut food small', b:'Give soft pieces no bigger than half an inch (1 cm). Avoid whole grapes, hot dogs, nuts and popcorn, and always have them eat sitting down with you.', play:'Wave bye-bye to everything: the bath, the dog, the moon.', l:['I want to feed myself now, with my own fingers.','Small pieces, please. And stay with me while I eat.'] },
+    es:{ t:'¡Casi un año!', s:'La comida, en trocitos', b:'Dale trozos blandos de 1 cm como mucho. Evita uvas enteras, salchichas, frutos secos y palomitas, y que siempre coma sentado y contigo.', play:'Digan adiós con la mano a todo: al baño, al perro, a la luna.', l:['Ahora quiero comer yo, con mis propios dedos.','Trocitos pequeños, por favor. Y quédate conmigo mientras como.'] } },
+  { w:52, src:'milk',
+    en:{ t:'One whole year!', s:'Cow’s milk can start', b:'From 12 months, plain whole cow’s milk can be a drink, and honey is okay too. If they haven’t seen a dentist yet, now is the time.', play:'Look through photos of their first year together.', l:['We did it! A whole year of you and me.','Thank you for every night you got up.'] },
+    es:{ t:'¡Un año entero!', s:'Ya puede tomar leche de vaca', b:'Desde los 12 meses puede beber leche de vaca entera sin azúcar, y también comer miel. Si aún no ha ido al dentista, es el momento.', play:'Miren juntos las fotos de su primer año.', l:['¡Lo logramos! Un año entero contigo.','Gracias por cada noche que te levantaste.'] } },
+  { w:57, src:'who',
+    en:{ t:'First steps, any day', s:'There’s no rush', b:'Healthy babies walk alone anywhere from about 8 to almost 18 months. Bare feet indoors help them feel the floor.', play:'Kneel a few steps away with your arms open.', l:['I’m thinking about letting go of the sofa.','If I fall, smile at me and I’ll try again.'] },
+    es:{ t:'Primeros pasos, a su tiempo', s:'No hay prisa', b:'Los bebés sanos caminan solos entre los 8 y casi los 18 meses. Ir descalzo en casa le ayuda a sentir el suelo.', play:'Arrodíllate a unos pasos con los brazos abiertos.', l:['Estoy pensando en soltarme del sofá.','Si me caigo, sonríeme y lo intento otra vez.'] } },
+  { w:65, src:'cdc15',
+    en:{ t:'Big feelings', s:'Say the feeling out loud', b:'They feel a lot and can’t say it yet. Stay close, keep your voice calm and name it: “You’re mad because we had to leave.”', play:'Dance to one song together, then stop when it stops.', l:['I got really mad about a banana. I can’t explain it.','It helps when you stay near me.'] },
+    es:{ t:'Emociones grandes', s:'Ponles nombre', b:'Siente mucho y todavía no puede decirlo. Quédate cerca, habla con calma y nómbralo: “Te enojaste porque tuvimos que irnos”.', play:'Bailen una canción y paren cuando pare la música.', l:['Me enojé muchísimo por un plátano. No sé explicarlo.','Me ayuda que te quedes cerca.'] } },
+  { w:78, src:'cdc18',
+    en:{ t:'Words are coming', s:'Say what you both see', b:'Talking, singing and reading every day all help. When they point at something, tell them its name.', play:'Read the same book again. They love knowing what comes next.', l:['I understand much more than I can say.','Read me the one with the dog. Yes, again.'] },
+    es:{ t:'Llegan las palabras', s:'Di lo que ven juntos', b:'Hablar, cantar y leer todos los días ayuda. Cuando señale algo, dile cómo se llama.', play:'Lean otra vez el mismo libro. Le encanta saber qué viene después.', l:['Entiendo mucho más de lo que puedo decir.','Léeme el del perro. Sí, otra vez.'] } },
+  { w:91, src:'carseat',
+    en:{ t:'Little explorer', s:'Keep the car seat rear-facing', b:'Rear-facing is safest for as long as possible, up to the height or weight limit of their seat. Turning 2 isn’t a reason to switch.', play:'Kick a big, soft ball back and forth outside.', l:['I can run now. Mostly in the wrong direction.','Come and see this rock I found.'] },
+    es:{ t:'Pequeño gran explorador', s:'En el auto, mirando hacia atrás', b:'Viajar mirando hacia atrás es lo más seguro durante el mayor tiempo posible, hasta el límite de altura o peso de su silla. Cumplir 2 años no es motivo para girarla.', play:'Jueguen afuera a patear una pelota grande y blanda.', l:['Ya puedo correr. Casi siempre hacia el lado equivocado.','Ven a ver la piedra que encontré.'] } },
+  { w:104, src:'cdc24',
+    en:{ t:'Two years!', s:'Look how far you’ve come', b:'This is the end of the ruler, not of the growing. Your doctor can tell you which checkups come next.', play:'Ask them to help with something real, like carrying a spoon to the table.', l:['I’m two! I can say your name and run to you.','Thank you for growing up with me.'] },
+    es:{ t:'¡Dos años!', s:'Mira todo lo que han crecido', b:'Aquí termina la regla, pero no el crecimiento. Tu pediatra te dirá qué revisiones siguen.', play:'Pídele ayuda con algo de verdad, como llevar una cuchara a la mesa.', l:['¡Tengo dos años! Ya digo tu nombre y corro hacia ti.','Gracias por crecer conmigo.'] } },
+];
+
+/* CDC: skills most children (75% or more) have by each age, in months. */
+const CHECKLISTS = {
+  2:{ en:['Smiles when you smile or talk','Looks at your face','Makes sounds besides crying','Holds their head up on their tummy'], es:['Sonríe cuando le sonríes o le hablas','Te mira la cara','Hace sonidos además de llorar','Levanta la cabeza boca abajo'] },
+  4:{ en:['Holds their head steady','Pushes up on their forearms','Coos when you talk','Turns to your voice'], es:['Mantiene firme la cabeza','Se apoya en los antebrazos','Hace “ajó” cuando le hablas','Se gira hacia tu voz'] },
+  6:{ en:['Rolls from tummy to back','Reaches for a toy they want','Laughs','Takes turns making sounds with you'], es:['Se gira de boca abajo a boca arriba','Se estira para agarrar un juguete','Se ríe','Se turna contigo para hacer sonidos'] },
+  9:{ en:['Sits without support','Looks when you call their name','Says “mamama” or “bababa”','Lifts their arms to be picked up'], es:['Se sienta sin apoyo','Mira cuando le llamas por su nombre','Dice “mamama” o “bababa”','Levanta los brazos para que le cargues'] },
+  12:{ en:['Pulls up to stand','Walks holding on to furniture','Waves bye-bye','Calls a parent “mama” or “dada”'], es:['Se pone de pie agarrándose','Camina agarrándose de los muebles','Dice adiós con la mano','Te llama “mamá” o “papá”'] },
+  15:{ en:['Takes a few steps alone','Tries a word or two besides “mama” and “dada”','Points to ask for something','Claps when excited'], es:['Da unos pasos sin ayuda','Intenta una o dos palabras además de “mamá” y “papá”','Señala para pedir algo','Aplaude cuando se emociona'] },
+  18:{ en:['Walks without holding on','Tries three or more words besides “mama” and “dada”','Points to show you something','Follows a simple request'], es:['Camina sin agarrarse','Intenta tres o más palabras además de “mamá” y “papá”','Señala para mostrarte algo','Sigue una indicación sencilla'] },
+  24:{ en:['Puts two words together','Runs','Kicks a ball','Points to pictures in a book when you ask'], es:['Junta dos palabras','Corre','Patea una pelota','Señala dibujos en un libro cuando le preguntas'] },
+};
+const VISITS = [1,2,4,6,9,12,15,18,24]; // well-child checkups, in months
+
+/* WHO: earliest 1% to latest 1% of healthy children, in months. */
+const MOTOR = [
+  { a:3.8, b:9.2,  en:'Sits without support',       es:'Se sienta sin apoyo' },
+  { a:4.8, b:11.4, en:'Stands holding on',          es:'Se para agarrándose' },
+  { a:5.2, b:13.5, en:'Crawls on hands and knees',  es:'Gatea' },
+  { a:5.9, b:13.7, en:'Walks holding on',           es:'Camina agarrándose' },
+  { a:6.9, b:16.9, en:'Stands alone',               es:'Se para sin ayuda' },
+  { a:8.2, b:17.6, en:'Walks alone',                es:'Camina sin ayuda' },
+];
+
+const LEAP_WEEKS = [5, 8, 12, 19, 26, 37, 46, 55, 64, 75]; // The Wonder Weeks, counted from the due date
+const SPURTS = [[2,3],[6,6],[12,13],[25,26]];
+
+const UI = {
+  en:{
+    locale:'en-US', other:'Español', nav:['This week','Ahead','Doctor','For you'],
+    hello:['Good morning','Good afternoon','Good evening'],
+    age:(m,w)=> m===24&&!w ? '2 years old' : m===0 ? (w===0?'Brand new':`${w} week${w===1?'':'s'} old`) : `${m} month${m===1?'':'s'}${w?` and ${w} week${w===1?'':'s'}`:''} old`,
+    weeksOld:n=>n===1?'week old':'weeks old', month:n=>n===12?'1 year':n===24?'2 years':`${n} month${n===1?'':'s'}`,
+    until:(d,l)=>`day${d===1?'':'s'} until ${l}`, today:'Today', turned:l=>`${l} old!`, done:'Two whole years!',
+    seen:(n,t)=>`You’ve seen ${n} of ${t}`, haveSeen:'Have you seen these?', soFar:'What you’ve seen',
+    by:l=>`Most babies do these by ${l}. If yours doesn’t, or has lost a skill, tell your doctor.`,
+    how:{mama:'How are you, mama?',papa:'How are you, papa?'}, minute:'Take a minute', dear:{mama:'Dear mama,',papa:'Dear papa,'},
+    ready:l=>`Get ready for the ${l} checkup`, visitName:n=>n===12?'1-year':n===24?'2-year':`${n}-month`,
+    week:n=>`Week ${n}`, prev:'Previous week', next:'Next week', tryIt:'Try this', back:'This week', corrected:l=>`Corrected age: ${l}`,
+    ahead:'What’s ahead', here:'You are here', born:'Born', earlier:'Earlier', later:'Later', upNext:'Coming next', giraffe:'A smiling giraffe whose neck is a ruler of weeks',
+    pace:'Every baby has their own pace', paceBody:'Each bar runs from the earliest 1% of healthy babies to the latest 1%, in months.', birth:'Birth', mo:'18 months',
+    spurt:'Growth spurt', leap:'Leap, maybe', teeth:'First teeth',
+    leapT:n=>`Leap ${n}?`, leapB:'Maybe. The Wonder Weeks puts one around now, counted from the due date. Many parents find it useful, but a small independent study didn’t see the pattern.',
+    spurtT:'Hungrier than usual?', spurtB:'Many babies have a growth spurt around now. They may want to eat more often and be fussier for a few days.',
+    feverT:'Fever before 3 months', feverB:'38 °C (100.4 °F) or more is an emergency at this age. Call your doctor or go to the emergency room right away, day or night.',
+    cryT:'Still crying a lot?', cryB:'It usually eases by 3 to 4 months. If you’re overwhelmed, lay them on their back in the crib and step away for a few minutes. Never shake a baby.',
+    teethT:'Drooling a lot?', teethB:'It could be teeth, though timing varies a lot: the first often shows up between 4 and 10 months. Rub the gums with a clean finger, and skip numbing gels.', teethHot:'38 °C (100.4 °F) or more is not teething. Call your doctor.',
+    molarT:'More teeth coming', molarB:'Molars and canines arrive between about 1 and 2 and a half years. Brush twice a day with a smear of fluoride toothpaste the size of a grain of rice.',
+    earlyT:'Born early?', earlyB:'Add the due date. If your baby came 3 or more weeks early, milestones will count from there. Birthdays stay on the real day.', due:'Due date',
+    checkup:l=>`${l} checkup`, around:d=>`Around ${d}. Bring this page so you don’t have to remember everything in the room.`, noVisit:'Ask your doctor when the next checkup is.', nextCheck:'Next checkup',
+    questions:'Questions to ask', qph:'Write them here as you think of them', appt:'Appointment date', print:'Print or save as PDF', cal:'Add to my calendar', stays:'Your notes stay on this device.',
+    letterNew:'A new letter comes as your baby grows.', share:'Share this letter', copied:'Letter copied', imAge:(m,w)=> w===0?'I’m finally here!' : m<3?`I’m ${w} week${w===1?'':'s'} old!`:`I’m ${m===12?'one year':m===24?'two years':m+' months'} old!`, turn:(l,d)=>`I turn ${l} on ${d}.`, love:'Love, me',
+    forYou:'This part is just for you.', sadT:'Sad or worried for more than two weeks?', sadB:'It’s common, and it can be treated. You don’t have to wait for a checkup to say so.',
+    help:{mama:['In the US, call or text',' any time. It’s free, in English and Spanish.'],papa:['Dads get postpartum depression too. In the US, call',' between 8 a.m. and 11 p.m. Eastern to talk with someone who understands.']},
+    crisis:['If you might hurt yourself or your baby, call 911 or ',' now.'], abroad:'Outside the US, call your doctor or your local emergency number.', smallT:'One small thing', small:['Ask someone to hold the baby while you eat something warm.','Step outside for five minutes, even in slippers.','Text one friend how you really are.','Let one chore wait until tomorrow.','Drink a full glass of water, slowly.'],
+    settings:'Edit details', setupT:'When was your baby born?', setupB:'We’ll build their first two years, week by week.', birthL:'Birth date', whoL:'Letters are for', mama:'Mama', papa:'Papa', earlyL:'Born early? Add the due date (optional)', go:'See this week', cancel:'Go back without changing',
+    priv:'No accounts, no tracking. Your baby’s dates stay on this device.', made:'Made by a first-time dad. General information, not medical advice.',
+    err:{empty:'Pick a birth date to start.',future:'That date is in the future. Come back when they’re here!',old:'This covers the first 24 months, and that date is further back.',due:'The due date should be within 4 months after the birth date.'},
+    linkNote:'', growing:'Growing up',
+  },
+  es:{
+    locale:'es-ES', other:'English', nav:['Hoy','Lo que viene','Pediatra','Para ti'],
+    hello:['Buenos días','Buenas tardes','Buenas noches'],
+    age:(m,w)=> m===24&&!w ? '2 años' : m===0 ? (w===0?'Recién nacido':`${w} semana${w===1?'':'s'}`) : `${m} ${m===1?'mes':'meses'}${w?` y ${w} semana${w===1?'':'s'}`:''}`,
+    weeksOld:n=>n===1?'semana':'semanas', month:n=>n===12?'1 año':n===24?'2 años':`${n} ${n===1?'mes':'meses'}`,
+    until:(d,l)=>`día${d===1?'':'s'} para cumplir ${l}`, today:'Hoy', turned:l=>`¡Cumple ${l}!`, done:'¡Dos años enteros!',
+    seen:(n,t)=>`Has visto ${n} de ${t}`, haveSeen:'¿Ya has visto esto?', soFar:'Lo que ya has visto',
+    by:l=>`La mayoría lo hace a los ${l}. Si no es así, o si perdió algo que ya hacía, díselo a tu pediatra.`,
+    how:{mama:'¿Cómo estás, mamá?',papa:'¿Cómo estás, papá?'}, minute:'Tómate un minuto', dear:{mama:'Querida mamá:',papa:'Querido papá:'},
+    ready:l=>`Prepara la revisión de los ${l}`, visitName:n=>n===12?'12 meses':n===24?'2 años':n===1?'1 mes':`${n} meses`,
+    week:n=>`Semana ${n}`, prev:'Semana anterior', next:'Semana siguiente', tryIt:'Prueba esto', back:'Esta semana', corrected:l=>`Edad corregida: ${l}`,
+    ahead:'Lo que viene', here:'Están aquí', born:'Nacimiento', earlier:'Antes', later:'Después', upNext:'Lo siguiente', giraffe:'Una jirafa sonriente cuyo cuello es una regla de semanas',
+    pace:'Cada bebé va a su ritmo', paceBody:'Cada barra va del 1% de bebés sanos que lo logra antes al 1% que lo logra después, en meses.', birth:'Nace', mo:'18 meses',
+    spurt:'Estirón', leap:'Salto, quizás', teeth:'Primeros dientes',
+    leapT:n=>`¿Salto ${n}?`, leapB:'Quizás. The Wonder Weeks sitúa uno por ahora, contando desde la fecha prevista de parto. A muchas familias les sirve, pero un pequeño estudio independiente no encontró ese patrón.',
+    spurtT:'¿Más hambre de lo normal?', spurtB:'Muchos bebés dan un estirón por ahora. Puede querer comer más seguido y estar más irritable unos días.',
+    feverT:'Fiebre antes de los 3 meses', feverB:'38 °C o más es una urgencia a esta edad. Llama a tu pediatra o ve a urgencias enseguida, de día o de noche.',
+    cryT:'¿Sigue llorando mucho?', cryB:'Suele calmarse hacia los 3 o 4 meses. Si te supera, déjale boca arriba en la cuna y aléjate unos minutos. Nunca sacudas a un bebé.',
+    teethT:'¿Babea mucho?', teethB:'Pueden ser los dientes, aunque varía mucho: el primero suele salir entre los 4 y los 10 meses. Frótale las encías con un dedo limpio y evita los geles anestésicos.', teethHot:'38 °C o más no es por los dientes. Llama a tu pediatra.',
+    molarT:'Vienen más dientes', molarB:'Las muelas y los colmillos salen entre 1 y 2 años y medio, más o menos. Cepíllale dos veces al día con pasta con flúor, del tamaño de un grano de arroz.',
+    earlyT:'¿Nació antes de tiempo?', earlyB:'Añade la fecha prevista de parto. Si llegó 3 semanas antes o más, los hitos contarán desde ahí. Los cumpleaños siguen en su día real.', due:'Fecha prevista de parto',
+    checkup:l=>`Revisión de los ${l}`, around:d=>`Alrededor del ${d}. Lleva esta página para no tener que acordarte de todo en la consulta.`, noVisit:'Pregunta a tu pediatra cuándo toca la próxima revisión.', nextCheck:'Próxima revisión',
+    questions:'Preguntas para hacer', qph:'Escríbelas aquí cuando se te ocurran', appt:'Fecha de la cita', print:'Imprimir o guardar en PDF', cal:'Añadir a mi calendario', stays:'Tus notas se quedan en este dispositivo.',
+    letterNew:'Llegan cartas nuevas a medida que crece tu bebé.', share:'Compartir esta carta', copied:'Carta copiada', imAge:(m,w)=> w===0?'¡Por fin estoy aquí!' : m<3?`¡Tengo ${w} semana${w===1?'':'s'}!`:`¡Tengo ${m===12?'un año':m===24?'dos años':m+' meses'}!`, turn:(l,d)=>`Cumplo ${l} el ${d}.`, love:'Te quiero, yo',
+    forYou:'Esta parte es solo para ti.', sadT:'¿Más de dos semanas de tristeza o preocupación?', sadB:'Es común y tiene tratamiento. No hace falta esperar a una revisión para decirlo.',
+    help:{mama:['En Estados Unidos, llama o escribe al',' a cualquier hora. Es gratis, en inglés y español.'],papa:['A los papás también les pasa. En Estados Unidos, llama al',' de 8 a. m. a 11 p. m. (hora del Este) para hablar con alguien que te entienda.']},
+    crisis:['Si crees que podrías hacerte daño o hacérselo a tu bebé, llama ya al 911 o al ','.'], abroad:'Fuera de Estados Unidos, llama a tu médico o al número de emergencias de tu país.', smallT:'Una cosa pequeña', small:['Pide a alguien que cargue al bebé mientras comes algo caliente.','Sal cinco minutos a la calle, aunque sea en pantuflas.','Escríbele a alguien cómo estás de verdad.','Deja una tarea para mañana.','Bebe un vaso de agua entero, despacio.'],
+    settings:'Editar datos', setupT:'¿Cuándo nació tu bebé?', setupB:'Prepararemos sus primeros dos años, semana a semana.', birthL:'Fecha de nacimiento', whoL:'Las cartas son para', mama:'Mamá', papa:'Papá', earlyL:'¿Nació antes de tiempo? Añade la fecha prevista (opcional)', go:'Ver esta semana', cancel:'Volver sin cambiar',
+    priv:'Sin cuentas ni rastreo. Las fechas de tu bebé se quedan en este dispositivo.', made:'Hecho por un papá primerizo. Información general, no consejo médico.',
+    err:{empty:'Elige una fecha de nacimiento para empezar.',future:'Esa fecha está en el futuro. ¡Vuelve cuando haya nacido!',old:'Esto cubre los primeros 24 meses, y esa fecha es anterior.',due:'La fecha prevista debe estar dentro de los 4 meses siguientes al nacimiento.'},
+    linkNote:' (en inglés)', growing:'Cómo crece',
+  },
+};
