@@ -333,3 +333,42 @@ const UI = {
     linkNote:' (en inglés)', growing:'Cómo crece',
   },
 };
+
+/* ============================================================
+   The baby's record: milestones with dates, firsts, growth,
+   the visit report and backups.
+   ============================================================ */
+const REC = {
+  en:{
+    title:n=>n?`${n}’s record`:'Your baby’s record', babyN:i=>`Baby ${i}`, add:'Add a baby', nameL:'Baby’s name (optional)', addT:'Add another baby', editT:'Edit details',
+    remove:'Remove this baby', removeSure:'Tap again to remove this baby and their record',
+    miles:'Milestones', milesB:'Tap a heart when you’ve seen it. Today’s date is saved, and you can change it.', seenOn:'Date seen', count:(n,t)=>`${n} of ${t}`,
+    firsts:'Firsts and notes', firstsB:'First tooth, first word, first steps, or anything you want to remember or ask about.', what:'What happened', whatPh:'First tooth', when:'Date', noteL:'Note (optional)', addBtn:'Add', none:'Nothing here yet.', del:'Remove', delSure:'Tap again to remove',
+    growth:'Growth', growthB:'Write down the numbers from each checkup. Your pediatrician can tell you what they mean for your baby.', weight:'Weight', length:'Length', head:'Head', kg:'kg', cm:'cm', lb:'lb', oz:'oz', inch:'in', units:['kg and cm','lb and in'], unitsL:'Units', growthErr:'Add at least one number, and check that it looks right.',
+    openReport:'Open the visit report', full:'See the full record',
+    safe:'Keep your record safe', safeB:'Everything is saved only on this device. A browser can clear it, so save a backup file now and then, and add this app to your home screen.', backup:'Save a backup', restore:'Restore from a backup', saved:'Backup saved. Look in your downloads.', bad:'That file isn’t a Weeks & Leaps backup.', confirm:x=>`This backup holds ${x}. Restoring replaces everything saved on this device.`, babies:n=>n===1?'1 baby':`${n} babies`, doRestore:'Restore', cancel:'Cancel', restored:'Backup restored.',
+    report:'Visit report', made:d=>`Prepared ${d}`, born:d=>`Born ${d}`, dueOn:d=>`Due date ${d}`, seenT:'Milestones seen', noDate:'date not saved', notYet:'Not seen yet', atAge:l=>`By ${l}`, questions:'Questions', docNotes:'Doctor’s notes',
+    help:'Help', helpT:'Put it on your phone', helpB:'Add Weeks & Leaps to your home screen and it opens like any other app: full screen, and it works without internet. Your record is also much less likely to be cleared.',
+    iosT:'iPhone or iPad', ios:['Open this page in Safari. It doesn’t work from Chrome on an iPhone.','Tap the Share button, the square with an arrow pointing up.','Scroll down and tap “Add to Home Screen”.','Tap “Add”. The icon appears on your home screen.'],
+    andT:'Android', and:['Open this page in Chrome.','Tap the three dots at the top right.','Tap “Add to Home screen” or “Install app”.','Tap “Install”. The icon appears with your other apps.'],
+    pcT:'Computer', pc:['Open this page in Chrome or Edge.','Click the install icon at the right of the address bar, or open the menu and choose “Install Weeks & Leaps”.'],
+    helpData:'Your data', helpDataB:'Nothing you enter leaves this device. To move your record to another phone, save a backup here and restore it there.', helpRecord:'Go to the record and backups',
+    parentNote:'Written by a parent with Weeks & Leaps. These are a parent’s notes, not a medical assessment. Milestone lists are from the CDC.', share:'Share the report', copied:'Report copied', nothing:'No milestones ticked yet.', back:'Record',
+  },
+  es:{
+    title:n=>n?`Registro de ${n}`:'Registro de tu bebé', babyN:i=>`Bebé ${i}`, add:'Añadir un bebé', nameL:'Nombre del bebé (opcional)', addT:'Añadir otro bebé', editT:'Editar datos',
+    remove:'Quitar este bebé', removeSure:'Toca otra vez para quitar a este bebé y su registro',
+    miles:'Hitos', milesB:'Toca un corazón cuando lo hayas visto. Se guarda la fecha de hoy, y puedes cambiarla.', seenOn:'Fecha en que lo viste', count:(n,t)=>`${n} de ${t}`,
+    firsts:'Primeras veces y notas', firstsB:'El primer diente, la primera palabra, los primeros pasos, o lo que quieras recordar o preguntar.', what:'Qué pasó', whatPh:'Primer diente', when:'Fecha', noteL:'Nota (opcional)', addBtn:'Añadir', none:'Aún no hay nada.', del:'Quitar', delSure:'Toca otra vez para quitar',
+    growth:'Crecimiento', growthB:'Apunta los números de cada revisión. Tu pediatra te dirá qué significan para tu bebé.', weight:'Peso', length:'Talla', head:'Cabeza', kg:'kg', cm:'cm', lb:'lb', oz:'oz', inch:'in', units:['kg y cm','lb e in'], unitsL:'Unidades', growthErr:'Añade al menos un número y revisa que esté bien.',
+    openReport:'Abrir el informe para la visita', full:'Ver el registro completo',
+    safe:'Cuida tu registro', safeB:'Todo se guarda solo en este dispositivo. El navegador puede borrarlo, así que guarda una copia de vez en cuando y añade esta app a tu pantalla de inicio.', backup:'Guardar una copia', restore:'Recuperar una copia', saved:'Copia guardada. Búscala en tus descargas.', bad:'Ese archivo no es una copia de Weeks & Leaps.', confirm:x=>`Esta copia tiene ${x}. Al recuperarla se reemplaza todo lo guardado en este dispositivo.`, babies:n=>n===1?'1 bebé':`${n} bebés`, doRestore:'Recuperar', cancel:'Cancelar', restored:'Copia recuperada.',
+    report:'Informe para la visita', made:d=>`Preparado el ${d}`, born:d=>`Nació el ${d}`, dueOn:d=>`Fecha prevista de parto: ${d}`, seenT:'Hitos vistos', noDate:'sin fecha guardada', notYet:'Aún no vistos', atAge:l=>`A los ${l}`, questions:'Preguntas', docNotes:'Notas del pediatra',
+    help:'Ayuda', helpT:'Ponla en tu teléfono', helpB:'Añade Weeks & Leaps a tu pantalla de inicio y se abrirá como cualquier otra app: a pantalla completa y sin internet. Además, es mucho menos probable que se borre tu registro.',
+    iosT:'iPhone o iPad', ios:['Abre esta página en Safari. Desde Chrome no funciona en un iPhone.','Toca el botón Compartir, el cuadrado con una flecha hacia arriba.','Baja y toca “Añadir a pantalla de inicio”.','Toca “Añadir”. El icono aparece en tu pantalla de inicio.'],
+    andT:'Android', and:['Abre esta página en Chrome.','Toca los tres puntos de arriba a la derecha.','Toca “Añadir a pantalla de inicio” o “Instalar aplicación”.','Toca “Instalar”. El icono aparece con tus otras apps.'],
+    pcT:'Computadora', pc:['Abre esta página en Chrome o Edge.','Haz clic en el icono de instalar, a la derecha de la barra de direcciones, o abre el menú y elige “Instalar Weeks & Leaps”.'],
+    helpData:'Tus datos', helpDataB:'Nada de lo que escribes sale de este dispositivo. Para pasar tu registro a otro teléfono, guarda una copia aquí y recupérala allí.', helpRecord:'Ir al registro y las copias',
+    parentNote:'Escrito por una madre o un padre con Weeks & Leaps. Son notas de la familia, no una evaluación médica. Las listas de hitos son de los CDC.', share:'Compartir el informe', copied:'Informe copiado', nothing:'Aún no has marcado hitos.', back:'Registro',
+  },
+};

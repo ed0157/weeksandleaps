@@ -87,6 +87,7 @@
 
   /* fussy times */
   h3{ margin:6px 0 0; font-size:17px; font-weight:800; }
+  ol{ margin:0; padding-left:24px; display:flex; flex-direction:column; gap:8px; } ol li::marker{ font-weight:800; color:var(--berry); }
   ul{ margin:0; padding-left:22px; display:flex; flex-direction:column; gap:4px; }
   li::marker{ color:var(--berry); } .berry li::marker{ color:#fff; }
   .sec{ margin:10px 4px 0; font-size:22px; }
@@ -96,6 +97,24 @@
   .soon a{ display:flex; flex-direction:column; justify-content:center; min-height:52px; padding:6px 0; color:var(--ink); text-decoration:none; line-height:1.25; border-top:2px solid rgba(74,29,51,.12); }
   .soon a:first-child{ border-top:0; } .soon span{ font-size:15px; }
   .gir a b, .gir a small{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+  /* the record */
+  .crow .when{ display:block; width:calc(100% - 50px); height:44px; margin:0 0 8px 50px; font-size:16px; border-width:2px; }
+  .check:not(.on) + .when{ display:none; }
+  details{ border-top:2px solid rgba(74,29,51,.12); } details:first-child{ border-top:0; }
+  summary{ display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:52px; cursor:pointer; list-style:none; } summary::-webkit-details-marker{ display:none; }
+  summary b::before{ content:'+'; display:inline-block; width:22px; color:var(--berry); } details[open] summary b::before{ content:'–'; }
+  .item{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 0; border-top:2px solid rgba(74,29,51,.12); line-height:1.3; } .item:first-child{ border-top:0; }
+  .item div{ display:flex; flex-direction:column; overflow-wrap:anywhere; } .item span{ font-size:15px; } .item .text{ flex:none; font-size:15px; text-align:right; max-width:45%; }
+  .add{ display:flex; flex-direction:column; gap:10px; margin-top:6px; } .add label{ display:flex; flex-direction:column; gap:4px; font-size:15px; }
+  input[type=text]{ width:100%; height:52px; border:2px solid var(--ink); border-radius:26px; background:#fff; padding:0 18px; font-weight:700; }
+  input[type=text]::placeholder{ color:var(--soft); opacity:1; font-weight:600; }
+  .nums{ display:grid; grid-template-columns:repeat(auto-fit,minmax(118px,1fr)); gap:10px; }
+  .chip.cur{ background:var(--ink); color:#fff; } .kids{ flex-wrap:wrap; justify-content:flex-start; }
+  .filebtn{ display:flex; align-items:center; justify-content:center; text-align:center; cursor:pointer; } .filebtn:has(+ .vh:focus-visible){ outline:3px solid var(--berry); outline-offset:3px; }
+  .vh{ position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; }
+  .rep{ background:#fff; border:2px solid rgba(74,29,51,.18); } .rep h1{ font-size:28px; } .blank{ height:150px; }
+  a.btn{ display:flex; align-items:center; justify-content:center; text-decoration:none; }
 
   /* milestone hearts */
   .check{ display:flex; align-items:center; gap:12px; width:100%; min-height:54px; padding:5px 0; border:0; background:none; font-weight:700; line-height:1.3; text-align:left; }
@@ -146,6 +165,7 @@
   .who label:has(:checked){ border-color:var(--berry); color:var(--berry); }
   .who label:has(:focus-visible){ outline:3px solid var(--berry); outline-offset:3px; }
   .text{ border:0; background:none; min-height:44px; font-weight:800; text-decoration:underline; text-underline-offset:3px; }
+  footer a{ display:inline-block; padding:10px 0; font-weight:800; }
   footer{ margin-top:16px; font-size:15px; color:var(--soft); display:flex; flex-direction:column; gap:4px; text-align:center; }
   .printed{ display:none; }
 
@@ -176,7 +196,7 @@
     .check.on svg{ animation:pop .3s ease; } @keyframes pop{ 50%{ transform:scale(1.25); } }
   }
   @media print{
-    .tabs,.bar,.noprint,textarea,input,footer{ display:none !important; } #app{ padding:0; } .tile{ border:1px solid #999; break-inside:avoid; }
+    .tabs,.bar,.noprint,textarea,input,footer{ display:none !important; } .rep{ border:0; padding:8px 0; } .rep .blank{ border:1px solid #999; border-radius:12px; } #app{ padding:0; } .tile{ border:1px solid #999; break-inside:avoid; }
     .printed{ display:block; white-space:pre-wrap; }
   }
 </style>
@@ -220,20 +240,42 @@ const range = (a,b) => new Intl.DateTimeFormat(T().locale,{month:'long',day:'num
 
 /* ================= saved on this device only ================= */
 const KEY = 'weeksandleaps.v1', MAX = 104;
-function load(){
-  try{
-    const c = JSON.parse(localStorage.getItem(KEY));
-    if (!c || !isDate(c.birthDate)) return null;
-    if (!isDate(c.dueDate)) delete c.dueDate;
-    if (!UI[c.lang]) c.lang = defaultLang();
-    if (c.who !== 'papa') c.who = 'mama';
-    for (const k of ['seen','q','appt']) if (!c[k] || typeof c[k] !== 'object') c[k] = {};
-    return c;
-  }catch(e){ return null; }
-}
-const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(cfg)); }catch(e){} };
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+const str = (x,n) => typeof x === 'string' ? x.slice(0,n) : '';
+const obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const defaultLang = () => (navigator.language||'en').toLowerCase().startsWith('es') ? 'es' : 'en';
-let cfg = load(), lang = cfg ? cfg.lang : defaultLang(), start = null;
+const defaultUnits = () => navigator.language === 'en-US' ? 'us' : 'metric';
+/* Saved data and backup files both pass through here, so nothing odd gets in. */
+function cleanBaby(b){
+  if (!b || !isDate(b.birthDate)) return null;
+  const o = { id:str(b.id,24) || uid(), name:str(b.name,40).trim(), birthDate:b.birthDate, seen:{}, q:{}, appt:{}, firsts:[], growth:[] };
+  if (isDate(b.dueDate)) o.dueDate = b.dueDate;
+  for (const [k,v] of Object.entries(obj(b.seen))) if (/^\d{1,2}-\d$/.test(k) && v) o.seen[k] = isDate(v) ? v : true;
+  for (const [k,v] of Object.entries(obj(b.q))) if (/^\w{1,8}$/.test(k) && typeof v === 'string') o.q[k] = v.slice(0,5000);
+  for (const [k,v] of Object.entries(obj(b.appt))) if (/^\w{1,8}$/.test(k) && isDate(v)) o.appt[k] = v;
+  for (const f of Array.isArray(b.firsts) ? b.firsts.slice(0,500) : []) if (f && str(f.t,120).trim() && isDate(f.d)) o.firsts.push({ id:str(f.id,24) || uid(), t:str(f.t,120).trim(), d:f.d, n:str(f.n,500).trim() });
+  for (const g of Array.isArray(b.growth) ? b.growth.slice(0,500) : []) if (g && isDate(g.d)){
+    const e = { id:str(g.id,24) || uid(), d:g.d };
+    for (const k of ['g','l','h']) if (Number.isFinite(g[k]) && g[k] > 0 && g[k] < 1e5) e[k] = g[k];
+    if (e.g || e.l || e.h) o.growth.push(e);
+  }
+  return o;
+}
+function clean(c){
+  c = obj(c);
+  /* before babies could have names there was one baby, saved flat */
+  const babies = (Array.isArray(c.babies) ? c.babies : [c]).slice(0,8).map(cleanBaby).filter(Boolean);
+  babies.forEach((b,i) => { if (babies.findIndex(x => x.id === b.id) !== i) b.id = uid() + i; });
+  if (!babies.length) return null;
+  return { v:2, lang:UI[c.lang] ? c.lang : defaultLang(), who:c.who === 'papa' ? 'papa' : 'mama', units:['us','metric'].includes(c.units) ? c.units : defaultUnits(),
+    cur:babies.some(b => b.id === c.cur) ? c.cur : babies[0].id, babies };
+}
+function load(){ try{ return clean(JSON.parse(localStorage.getItem(KEY))); }catch(e){ return null; } }
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} };
+const pick = () => store ? store.babies.find(b => b.id === store.cur) : null;
+/* store holds everything; cfg is the baby being shown */
+let store = load(), cfg = pick(), lang = store ? store.lang : defaultLang(), start = null, setupMode = 'edit', pending = null;
 const T = () => UI[lang];
 
 /* ================= the baby's numbers ================= */
@@ -275,7 +317,7 @@ const ART = {
 const artAt = w => { const d = w>=MAX?MAX:devWeek(w); return ART[d<6?'sleep':d<31?'tummy':d<52?'sit':'stand']; };
 const cloud = (x,y,s) => `<g transform="translate(${x} ${y}) scale(${s})" fill="#fff"><circle cx="-34" r="20"/><circle cx="-6" cy="-14" r="28"/><circle cx="28" cy="-3" r="22"/><rect x="-54" y="-2" width="104" height="22" rx="11"/></g>`;
 function parentArt(){
-  const pa = cfg.who==='papa', c = pa?'#2C6A9E':RD, c2 = pa?'#1F5078':'#8E1440';
+  const pa = store.who==='papa', c = pa?'#2C6A9E':RD, c2 = pa?'#1F5078':'#8E1440';
   const body = 'M52 312C52 236 92 196 150 192H198C252 196 300 236 304 312Z';
   let d=''; for (let y=200;y<312;y+=26) for (let x=50;x<330;x+=28) d+=`<circle cx="${x+(((y-200)/26)%2?14:0)}" cy="${y}" r="4" fill="#fff" opacity=".85"/>`;
   const back = pa ? `<path d="M106 126C98 74 124 46 170 46C216 46 240 76 232 126Z" fill="${HR}"/><circle cx="110" cy="130" r="11" fill="${SK2}"/>` : `<circle cx="164" cy="30" r="29" fill="${HR}"/><path d="M84 124C78 70 116 40 168 40C222 40 256 74 250 126C248 168 228 196 214 206H112C96 190 86 160 84 124Z" fill="${HR}"/>`;
@@ -299,7 +341,42 @@ const src = k => Array.isArray(k) ? k.map(src).join('') : `<a class="src" href="
 const tile = (c,html,href) => href ? `<a class="tile ${c}" href="${href}">${html}</a>` : `<section class="tile ${c}">${html}</section>`;
 const acts = () => `<button class="chip" data-do="lang" lang="${lang==='en'?'es':'en'}">${T().other}</button><button class="chip icon" data-do="edit" aria-label="${T().settings}" title="${T().settings}">${icon(ICONS.edit)}</button>`;
 const back = () => `<a class="back" href="#home"><svg aria-hidden="true" width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2L2 10L10 18"/></svg>${T().back}</a>`;
-const checks = m => `<div>${CHECKLISTS[m][lang].map((t,i)=>{ const on=!!cfg.seen[seenKey(m,i)]; return `<button class="check${on?' on':''}" data-do="seen" data-k="${seenKey(m,i)}" aria-pressed="${on}">${heartBox()}<span>${t}</span></button>`; }).join('')}</div>`;
+const checks = (m, dated) => `<div>${CHECKLISTS[m][lang].map((t,i)=>{ const k = seenKey(m,i), v = cfg.seen[k], on = !!v; return `<div class="crow"><button class="check${on?' on':''}" data-do="seen" data-k="${k}" aria-pressed="${on}">${heartBox()}<span>${t}</span></button>${dated?`<input type="date" class="when" data-seen="${k}" aria-label="${esc(R().seenOn+': '+t)}" max="${ymd(today())}" value="${isDate(v)?v:''}">`:''}</div>`; }).join('')}</div>`;
+const R = () => REC[lang];
+const fmtD = s => fmt(parse(s), {year:'numeric', month:'short', day:'numeric'});
+const babyName = b => b.name || R().babyN(store.babies.indexOf(b)+1);
+const switcher = add => store.babies.length > 1 || add ? `<div class="moves kids noprint">${store.babies.map(b => `<button class="chip${b===cfg?' cur':''}" data-do="baby" data-id="${esc(b.id)}" aria-pressed="${b===cfg}">${esc(babyName(b))}</button>`).join('')}${add && store.babies.length < 8 ? `<button class="chip" data-do="addBaby">+ ${R().add}</button>` : ''}</div>` : '';
+/* growth is stored in grams and centimetres and shown in the family's units */
+const trim0 = (n,d) => n.toFixed(d).replace(/\.?0+$/,'');
+function fmtGrow(e){
+  const r = R(), us = store.units === 'us', out = [];
+  if (e.g){ if (us){ let oz = Math.round(e.g/28.349523*10)/10, lb = Math.floor(oz/16); oz = Math.round((oz-lb*16)*10)/10; out.push(`${lb} ${r.lb} ${trim0(oz,1)} ${r.oz}`); } else out.push(`${trim0(e.g/1000,2)} ${r.kg}`); }
+  for (const [k,l] of [['l',r.length],['h',r.head]]) if (e[k]) out.push(`${l.toLowerCase()} ${us ? trim0(e[k]/2.54,2)+' '+r.inch : trim0(e[k],1)+' '+r.cm}`);
+  return out.join(' · ');
+}
+const byDate = a => [...a].sort((x,y) => x.d < y.d ? 1 : x.d > y.d ? -1 : 0);
+/* the visit report as plain parts, used for both the page and the shared text */
+function reportParts(){
+  const r = R(), U = T(), parts = [], dm = ageAt(devStart(), Math.max(devStart(), today())).m, ages = Object.keys(CHECKLISTS).map(Number);
+  const seen = [], not = [];
+  for (const m of ages){
+    const got = [], miss = [];
+    CHECKLISTS[m][lang].forEach((t,i) => { const v = cfg.seen[seenKey(m,i)]; if (v) got.push(`${t} (${isDate(v) ? fmtD(v) : r.noDate})`); else miss.push(t); });
+    if (got.length) seen.push(['h', r.atAge(U.month(m))], ...got.map(x => ['li', x]));
+    if (miss.length && m <= dm) not.push(['h', r.atAge(U.month(m))], ...miss.map(x => ['li', x]));
+  }
+  parts.push([r.seenT, seen.length ? seen : [['p', r.nothing]]]);
+  if (not.length) parts.push([r.notYet, not]);
+  if (cfg.firsts.length) parts.push([r.firsts, byDate(cfg.firsts).reverse().map(f => ['li', `${fmtD(f.d)}: ${f.t}${f.n ? '. ' + f.n : ''}`])]);
+  if (cfg.growth.length) parts.push([r.growth, byDate(cfg.growth).reverse().map(g => ['li', `${fmtD(g.d)}: ${fmtGrow(g)}`])]);
+  const qs = Object.values(cfg.q).flatMap(x => x.split('\n')).map(x => x.trim()).filter(Boolean);
+  if (qs.length) parts.push([r.questions, qs.map(x => ['li', x])]);
+  return parts;
+}
+function reportHead(){
+  const r = R(), U = T(), a = ageAt(devStart(), Math.max(devStart(), today()));
+  return [cfg.name, r.born(fmtD(cfg.birthDate)), ageText() + (early() ? `. ${U.corrected(U.age(a.m,a.w))}. ${r.dueOn(fmtD(cfg.dueDate))}` : ''), r.made(fmtD(ymd(today())))].filter(Boolean);
+}
 const note = m => `<p class="small">${T().by(T().month(m))}</p>${src('cdc'+m)}`;
 const minis = m => `<div class="minis" aria-hidden="true">${CHECKLISTS[m][lang].map((_,i)=>heartBox(cfg.seen[seenKey(m,i)])).join('')}</div>`;
 const ageText = (w=nowWeek()) => { const a = ageAt(birth(), dayFor(w)); return T().age(a.m, a.w); };
@@ -391,21 +468,21 @@ const paceText = () => `<h2>${T().pace}</h2><p>${T().paceBody}</p>${src('who')}`
 const readyTile = c => { const v = nextVisit(); return tile(`berry cta ${c||''}`, v ? T().ready(T().visitName(v)) : T().nextCheck, '#doctor'); };
 const tryTile = s => tile('butter grow', `<h2>${T().tryIt}</h2><p>${s.play}</p>${duck}`);
 const earlyTile = () => tile('lilac', `<h2>${T().earlyT}</h2><p>${T().earlyB}</p><label for="due2">${T().due}</label><input type="date" id="due2" data-due min="${ymd(birth())}" max="${ymd(birth()+125)}" value="${cfg.dueDate||''}">`);
-const helpNum = () => cfg.who==='papa' ? ['18009444773','1-800-944-4773'] : ['18338526262','1-833-852-6262'];
+const helpNum = () => store.who==='papa' ? ['18009444773','1-800-944-4773'] : ['18338526262','1-833-852-6262'];
 
 /* ================= screens ================= */
 const wide = matchMedia('(min-width:900px)');
 const VIEWS = {
   home(){
     const w = nowWeek(), S = stageAt(w), s = S[lang], U = T(), m = listAt(w), h = new Date().getHours();
-    const hello = `<div class="hello"><div><h1>${U.hello[h<12?0:h<18?1:2]}</h1>${ageText()}</div><div class="acts">${acts()}</div></div>`;
-    const env = tile('peach env', `<span class="dear">${U.dear[cfg.who]}</span>${envelope}`, '#letter'), cnt = c => tile(`${c} count${addMonths(birth(),ageAt(birth(),Math.max(birth(),today())).m)===today()&&today()>birth()?' now':''}`, countdown(), '#ahead');
-    if (wide.matches) return `${hello}<div class="rowA">${tile('pink hero', `<h1>${s.t}. ${s.s}.</h1><p>${s.b}</p>${src(S.src)}${artAt(w)}`)}<div class="col"><div class="two">${env}${cnt('sky')}</div>${tile('mint grow', `<h2 data-count="${m}">${U.seen(seenCount(m),4)}</h2>${checks(m)}${note(m)}`)}</div></div>
-      <div class="rowB"><div class="col">${ruler()}</div><div class="col">${nowTile(w)}${tile('butter', `<h2>${F().next}</h2>${comingList(w,4)}`)}${tryTile(s)}</div>${tile('pink', `<h2>${U.how[cfg.who]}</h2><p>${U.forYou}</p><p>${U.sadT} ${U.sadB}</p><div style="margin:auto -8px -20px">${parentArt()}</div>`, '#you')}</div>
+    const hello = `<div class="hello"><div><h1>${U.hello[h<12?0:h<18?1:2]}</h1>${cfg.name?`<b>${esc(cfg.name)}</b> · `:''}${ageText()}</div><div class="acts">${acts()}</div></div>${switcher()}`;
+    const env = tile('peach env', `<span class="dear">${U.dear[store.who]}</span>${envelope}`, '#letter'), cnt = c => tile(`${c} count${addMonths(birth(),ageAt(birth(),Math.max(birth(),today())).m)===today()&&today()>birth()?' now':''}`, countdown(), '#ahead');
+    if (wide.matches) return `${hello}<div class="rowA">${tile('pink hero', `<h1>${s.t}. ${s.s}.</h1><p>${s.b}</p>${src(S.src)}${artAt(w)}`)}<div class="col"><div class="two">${env}${cnt('sky')}</div>${tile('mint grow', `<h2 data-count="${m}">${U.seen(seenCount(m),4)}</h2>${checks(m)}${note(m)}<a class="src" href="#record">${R().full}</a>`)}</div></div>
+      <div class="rowB"><div class="col">${ruler()}</div><div class="col">${nowTile(w)}${tile('butter', `<h2>${F().next}</h2>${comingList(w,4)}`)}${tryTile(s)}</div>${tile('pink', `<h2>${U.how[store.who]}</h2><p>${U.forYou}</p><p>${U.sadT} ${U.sadB}</p><div style="margin:auto -8px -20px">${parentArt()}</div>`, '#you')}</div>
       <div class="paceRow"><div class="open">${paceText()}</div>${pace()}</div>${readyTile()}`;
     return `${hello}${tile('pink hero', `<h1>${s.t}</h1><p>${s.s}</p>${artAt(w)}`, `#week-${w}`)}${nowTile(w)}
       <div class="two">${tile('sky gmini', `${giraffeMini(w)}<span>${U.weeksOld(w)}</span>`, '#ahead')}<div class="col">${env}${cnt('butter')}</div></div>
-      <div class="two">${tile('mint', `<h2>${U.seen(seenCount(m),4)}</h2>${minis(m)}`, `#week-${w}`)}${tile('pink', `<h2>${U.how[cfg.who]}</h2><p>${U.minute}</p>`, '#you')}</div>${readyTile()}`;
+      <div class="two">${tile('mint', `<h2>${U.seen(seenCount(m),4)}</h2>${minis(m)}`, '#record')}${tile('pink', `<h2>${U.how[store.who]}</h2><p>${U.minute}</p>`, '#you')}</div>${readyTile()}`;
   },
   week(w){
     const S = stageAt(w), s = S[lang], U = T(), m = listAt(w), a = ageAt(devStart(), Math.max(devStart(), dayFor(w)));
@@ -422,25 +499,62 @@ const VIEWS = {
     const U = T(), v = nextVisit(), m = listAt(nowWeek()), k = v||'later', d = v && addMonths(birth(),v);
     const ap = isDate(cfg.appt[k]) ? cfg.appt[k] : v ? ymd(d) : '';
     return `${tile('sky', `<h1>${v?U.checkup(U.visitName(v)):U.nextCheck}</h1><p>${v?U.around(fmt(d)):U.noVisit}</p>`)}
-      ${tile('mint', `<h2>${U.soFar}</h2>${checks(m)}${note(m)}`)}
+      ${tile('mint', `<h2>${U.soFar}</h2>${checks(m)}${note(m)}<a class="src" href="#record">${R().full}</a>`)}
       ${tile('butter', `<label for="q" style="font-size:24px">${U.questions}</label><textarea id="q" rows="5" data-q="${k}" placeholder="${U.qph}"></textarea><div class="printed" id="qp"></div>`)}
-      <button class="btn noprint" data-do="print">${U.print}</button>
+      <a class="tile berry cta" href="#report">${R().openReport}</a>
       <div class="tile lilac noprint"><label for="appt">${U.appt}</label><input type="date" id="appt" data-appt="${k}" value="${ap}"><button class="btn line" data-do="cal">${U.cal}</button></div>
       <p class="small soft noprint" style="text-align:center">${U.stays}</p>`;
+  },
+  record(){
+    const r = R(), U = T(), cur = listAt(nowWeek()), us = store.units === 'us', t = ymd(today());
+    const miles = Object.keys(CHECKLISTS).map(Number).map(m => `<details${m===cur?' open':''}><summary><b>${U.month(m)}</b><span data-n="${m}">${r.count(seenCount(m),4)}</span></summary>${checks(m,true)}${src('cdc'+m)}</details>`).join('');
+    const row = (id, a, b, act) => `<div class="item"><div><b>${a}</b>${b?`<span>${b}</span>`:''}</div><button class="text" data-do="${act}" data-id="${esc(id)}" data-ask="${r.delSure}">${r.del}</button></div>`;
+    const firsts = byDate(cfg.firsts).map(f => row(f.id, esc(f.t), `${fmtD(f.d)}${f.n ? ' · ' + esc(f.n) : ''}`, 'delFirst')).join('') || `<p class="soft">${r.none}</p>`;
+    const growth = byDate(cfg.growth).map(g => row(g.id, fmtD(g.d), fmtGrow(g), 'delGrow')).join('') || `<p class="soft">${r.none}</p>`;
+    const num = (id, l, u) => `<label>${l} (${u})<input type="text" inputmode="decimal" id="${id}" maxlength="7" autocomplete="off"></label>`;
+    return `<a class="back" href="#doctor"><svg aria-hidden="true" width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2L2 10L10 18"/></svg>${U.nav[2]}</a>
+      <h1>${r.title(esc(cfg.name))}</h1><p>${ageText()}</p>${switcher(true)}
+      ${tile('mint', `<h2>${r.miles}</h2><p>${r.milesB}</p><div class="ages">${miles}</div><p class="small">${F().ask}</p>`)}
+      ${tile('peach', `<h2>${r.firsts}</h2><p>${r.firstsB}</p><div class="items">${firsts}</div>
+        <form id="firstForm" class="add" novalidate><label>${r.what}<input type="text" id="ft" maxlength="120" placeholder="${r.whatPh}" autocomplete="off"></label><label>${r.when}<input type="date" id="fd" value="${t}" max="${t}"></label><label>${r.noteL}<input type="text" id="fn" maxlength="500" autocomplete="off"></label><button class="btn line" type="submit">${r.addBtn}</button></form>`)}
+      ${tile('sky', `<h2>${r.growth}</h2><p>${r.growthB}</p><div class="items">${growth}</div>
+        <form id="growForm" class="add" novalidate><label>${r.when}<input type="date" id="gd" value="${t}" max="${t}"></label>
+        <div class="nums">${us ? num('glb',r.weight,r.lb)+num('goz',r.weight,r.oz) : num('gkg',r.weight,r.kg)}${num('gl',r.length,us?r.inch:r.cm)}${num('gh',r.head,us?r.inch:r.cm)}</div>
+        <p class="err" id="growErr" role="alert"></p><button class="btn line" type="submit">${r.addBtn}</button>
+        <div class="moves" role="group" aria-label="${r.unitsL}">${['metric','us'].map((u,i)=>`<button type="button" class="chip${store.units===u?' cur':''}" data-do="units" data-u="${u}" aria-pressed="${store.units===u}">${r.units[i]}</button>`).join('')}</div></form>`)}
+      <a class="tile berry cta" href="#report">${r.openReport}</a>
+      ${tile('lilac', `<h2>${r.safe}</h2><p>${r.safeB}</p><button class="btn" data-do="backup">${r.backup}</button><label class="btn line filebtn" for="restoreFile">${r.restore}</label><input type="file" id="restoreFile" class="vh" accept=".json,application/json"><a class="src" href="#help">${r.help}: ${r.helpT.toLowerCase()}</a><p class="small" id="backupMsg" role="status"></p><div id="restoreAsk" class="col"></div>`)}`;
+  },
+  report(){
+    const r = R(), U = T(), head = reportHead();
+    const part = ([h, items]) => { let out = '', open = false; for (const [k,x] of items){ if (k==='li'){ if (!open){ out += '<ul>'; open = true; } out += `<li>${esc(x)}</li>`; } else { if (open){ out += '</ul>'; open = false; } out += k==='h' ? `<h3>${esc(x)}</h3>` : `<p>${esc(x)}</p>`; } } return `<section class="tile rep"><h2>${h}</h2>${out}${open?'</ul>':''}</section>`; };
+    return `<a class="back noprint" href="#record"><svg aria-hidden="true" width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2L2 10L10 18"/></svg>${r.back}</a>${switcher()}
+      <section class="tile rep"><h1>${r.report}</h1>${head.map((x,i) => `<p>${i?esc(x):`<b>${esc(x)}</b>`}</p>`).join('')}</section>
+      ${reportParts().map(part).join('')}
+      <section class="tile rep"><h2>${r.docNotes}</h2><div class="blank"></div></section>
+      <p class="small soft">${r.parentNote} ${F().disclaimer}</p>
+      <button class="btn noprint" data-do="print">${U.print}</button><button class="btn line noprint" data-do="shareReport" aria-live="polite">${r.share}</button>`;
+  },
+  help(){
+    const r = R(), ol = a => `<ol>${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+    return `${back()}<h1>${r.helpT}</h1><p>${r.helpB}</p>
+      ${tile('pink', `<h2>${r.iosT}</h2>${ol(r.ios)}`)}${tile('mint', `<h2>${r.andT}</h2>${ol(r.and)}`)}${tile('sky', `<h2>${r.pcT}</h2>${ol(r.pc)}`)}
+      ${tile('lilac', `<h2>${r.helpData}</h2><p>${r.helpDataB}</p><a class="src" href="#record">${r.helpRecord}</a>`)}`;
   },
   letter(){
     const U = T(), w = nowWeek(), s = stageAt(w)[lang], a = ageAt(birth(),Math.max(birth(),today())), n = a.m+1;
     const lines = [w===0?U.imAge(0,0):U.imAge(a.m, w), ...s.l]; if (events(w).some(e=>e.k!=='sep')) lines.push(F().letter); if (n<=24) lines.push(U.turn(U.month(n), fmt(addMonths(birth(),n))));
     return `${back()}<section class="tile peach letter"><svg aria-hidden="true" viewBox="0 0 350 150">${heart(40,70,1.2,'#F58F73')}${heart(312,92,.9,'#F58F73')}${heart(300,36,.6,'#F58F73')}${head(175,94,1.15)}</svg>
-      <div class="paper"><svg class="hands" aria-hidden="true" viewBox="0 0 322 40"><rect x="72" width="46" height="34" rx="17" fill="${SK}"/><rect x="204" width="46" height="34" rx="17" fill="${SK}"/></svg><h1>${U.dear[cfg.who]}</h1><div id="letterText" style="display:contents">${lines.map(l=>`<p>${l}</p>`).join('')}</div><p class="love">${U.love}</p></div>
+      <div class="paper"><svg class="hands" aria-hidden="true" viewBox="0 0 322 40"><rect x="72" width="46" height="34" rx="17" fill="${SK}"/><rect x="204" width="46" height="34" rx="17" fill="${SK}"/></svg><h1>${U.dear[store.who]}</h1><div id="letterText" style="display:contents">${lines.map(l=>`<p>${l}</p>`).join('')}</div><p class="love">${U.love}</p></div>
       <svg class="flap" aria-hidden="true" viewBox="0 0 350 120"><path d="M0 0L175 84L350 0V120H0Z" fill="#F58F73"/>${heart(175,88,1.5,RD)}</svg></section>
       <button class="btn" data-do="share" aria-live="polite">${U.share}</button><p class="small soft" style="text-align:center">${U.letterNew}</p>`;
   },
   you(){
-    const U = T(), n = helpNum(), h = U.help[cfg.who];
-    return `${tile('lilac', `<h1>${U.how[cfg.who]}</h1><p>${U.forYou}</p><div style="margin:6px -4px -20px">${parentArt()}</div>`)}
+    const U = T(), n = helpNum(), h = U.help[store.who];
+    return `${tile('lilac', `<h1>${U.how[store.who]}</h1><p>${U.forYou}</p><div style="margin:6px -4px -20px">${parentArt()}</div>`)}
       ${tile('pink', `<h2>${U.sadT}</h2><p>${U.sadB}</p><p>${h[0]} <a href="tel:${n[0]}" style="font-weight:800;white-space:nowrap">${n[1]}</a>${h[1]}</p><p><b>${U.crisis[0]}<a href="tel:988">988</a>${U.crisis[1]}</b></p><p>${U.abroad}</p>`)}
-      ${tile('butter', `<h2>${U.smallT}</h2><p>${U.small[today()%U.small.length]}</p>`)}`;
+      ${tile('butter', `<h2>${U.smallT}</h2><p>${U.small[today()%U.small.length]}</p>`)}
+      ${tile('sky', `<h2>${R().helpT}</h2><p>${R().helpB}</p><a class="src" href="#help">${R().iosT} · ${R().andT} · ${R().pcT}</a>`)}`;
   },
 };
 function route(){
@@ -453,13 +567,13 @@ function render(moved){
   const U = T(), [v,arg] = route();
   document.documentElement.lang = lang;
   if (start === null) start = Math.max(0, Math.min(MAX-9, nowWeek()-3));
-  const on = v==='week'||v==='letter' ? 'home' : v;
+  const on = v==='week'||v==='letter' ? 'home' : v==='record'||v==='report' ? 'doctor' : v;
   $('tabs').setAttribute('aria-label','Weeks & Leaps');
   $('tabs').innerHTML = ['home','ahead','doctor','you'].map((k,i)=>`<a href="#${k}"${k===on?' aria-current="page"':''}>${icon(ICONS[k])}${U.nav[i]}</a>`).join('');
   $('barActs').innerHTML = acts();
   $('view').className = v==='home' ? '' : 'narrow';
   $('view').innerHTML = VIEWS[v](arg);
-  $('foot').innerHTML = `<span><b>${F().disclaimer}</b></span><span>${U.made} ${U.priv}</span>`;
+  $('foot').innerHTML = `<span><b>${F().disclaimer}</b></span><span>${U.made} ${U.priv} <a href="#help">${R().help}: ${R().helpT.toLowerCase()}</a></span>`;
   const q = document.querySelector('[data-q]');
   if (q){ q.value = cfg.q[q.dataset.q] || ''; $('qp').textContent = q.value; }
   if (moved){ scrollTo(0,0); $('view').focus({preventScroll:true}); }
@@ -467,40 +581,63 @@ function render(moved){
 }
 
 /* ================= setup ================= */
-function setup(){
-  const U = T(), c = cfg||{}, t = today();
+function setup(mode){
+  setupMode = mode === 'add' ? 'add' : 'edit';
+  const U = T(), r = R(), c = setupMode === 'add' ? {} : cfg||{}, t = today(), who = store ? store.who : 'mama';
   document.documentElement.lang = lang;
   $('app').classList.add('hidden'); $('setup').classList.remove('hidden');
-  $('setup').innerHTML = `<form class="tile pink" novalidate>${ART.tummy}<h1>${U.setupT}</h1><p>${U.setupB}</p>
-    <label for="birthInput">${U.birthL}</label><input type="date" id="birthInput" required min="${ymd(addMonths(t,-24))}" max="${ymd(t)}" value="${c.birthDate||''}" aria-describedby="setupErr">
-    <fieldset class="who"><legend>${U.whoL}</legend><label><input type="radio" name="who" value="mama" ${c.who!=='papa'?'checked':''}>${U.mama}</label><label><input type="radio" name="who" value="papa" ${c.who==='papa'?'checked':''}>${U.papa}</label></fieldset>
+  $('setup').innerHTML = `<form class="tile pink" id="setupForm" novalidate>${ART.tummy}<h1>${setupMode==='add' ? r.addT : cfg ? r.editT : U.setupT}</h1>${cfg ? '' : `<p>${U.setupB}</p>`}
+    <label for="birthInput">${U.birthL}</label><input type="date" id="birthInput" required max="${ymd(t)}" value="${c.birthDate||''}" aria-describedby="setupErr">
+    <label for="nameInput">${r.nameL}</label><input type="text" id="nameInput" maxlength="40" autocomplete="off" value="${esc(c.name||'')}">
+    <fieldset class="who"><legend>${U.whoL}</legend><label><input type="radio" name="who" value="mama" ${who!=='papa'?'checked':''}>${U.mama}</label><label><input type="radio" name="who" value="papa" ${who==='papa'?'checked':''}>${U.papa}</label></fieldset>
     <label for="dueInput">${U.earlyL}</label><input type="date" id="dueInput" value="${c.dueDate||''}" aria-describedby="setupErr">
     <p class="err" id="setupErr" role="alert"></p><button class="btn" type="submit">${U.go}</button>
-    <p class="small">${U.priv}</p><p class="small">${FUSS[lang].disclaimer}</p><div class="acts" style="justify-content:center;flex-wrap:wrap"><button class="text" type="button" data-do="lang" lang="${lang==='en'?'es':'en'}">${U.other}</button>${cfg?`<button class="text" type="button" data-do="cancel">${U.cancel}</button>`:''}</div></form>`;
+    <p class="small">${U.priv}</p><p class="small">${FUSS[lang].disclaimer}</p><div class="acts" style="justify-content:center;flex-wrap:wrap"><button class="text" type="button" data-do="lang" lang="${lang==='en'?'es':'en'}">${U.other}</button>${cfg?`<button class="text" type="button" data-do="cancel">${U.cancel}</button>`:''}${setupMode==='edit' && store && store.babies.length>1 ? `<button class="text" type="button" data-do="removeBaby" data-ask="${r.removeSure}">${r.remove}</button>`:''}</div></form>`;
 }
 const dueOk = (b,d) => !d || (isDate(d) && parse(d)>=parse(b) && parse(d)-parse(b)<=125);
 function check(b,d){
   const E = T().err; if (!isDate(b)) return E.empty;
   if (parse(b) > today()) return E.future;
-  if (parse(b) < addMonths(today(),-24)) return E.old;
+  if (parse(b) < addMonths(today(),-24) && !(setupMode==='edit' && cfg && cfg.birthDate===b)) return E.old;
   return dueOk(b,d) ? '' : E.due;
 }
 function open(moved){ $('setup').classList.add('hidden'); $('app').classList.remove('hidden'); render(moved); }
 
 /* ================= actions ================= */
+/* a second tap confirms anything that deletes */
+const sure = b => { if (b.dataset.sure) return true; b.dataset.sure = 1; b.textContent = b.dataset.ask; return false; };
+const keep = () => { const y = scrollY; render(); scrollTo(0,y); };
+const numIn = id => { const el = $(id), v = el ? parseFloat(el.value.replace(',','.')) : NaN; return Number.isFinite(v) && v > 0 ? v : 0; };
 const DO = {
   lang(){
-    lang = lang==='en'?'es':'en'; if (cfg){ cfg.lang = lang; save(); }
+    lang = lang==='en'?'es':'en'; if (store){ store.lang = lang; save(); }
     if ($('app').classList.contains('hidden')){
-      const b = $('birthInput').value, d = $('dueInput').value, w = document.querySelector('[name=who]:checked').value;
-      setup(); $('birthInput').value = b; $('dueInput').value = d; document.querySelector(`[name=who][value=${w}]`).checked = true;
+      const b = $('birthInput').value, d = $('dueInput').value, n = $('nameInput').value, w = document.querySelector('[name=who]:checked').value;
+      setup(setupMode); $('birthInput').value = b; $('dueInput').value = d; $('nameInput').value = n; document.querySelector(`[name=who][value=${w}]`).checked = true;
     } else render();
   },
-  edit: setup, cancel(){ open(); },
+  edit(){ setup('edit'); }, addBaby(){ setup('add'); }, cancel(){ open(); },
+  baby(b){ store.cur = b.dataset.id; cfg = pick(); start = null; save(); const y = scrollY; render(); scrollTo(0,y); const again = document.querySelector('.kids .cur'); if (again) again.focus({preventScroll:true}); },
+  removeBaby(b){ if (!sure(b)) return; store.babies = store.babies.filter(x => x !== cfg); store.cur = store.babies[0].id; cfg = pick(); start = null; save(); history.replaceState(null,'','#home'); open(true); },
   seen(b){
-    const k = b.dataset.k, on = !cfg.seen[k]; if (on) cfg.seen[k] = true; else delete cfg.seen[k]; save();
-    b.classList.toggle('on',on); b.setAttribute('aria-pressed',on);
+    const k = b.dataset.k, on = !cfg.seen[k], when = b.nextElementSibling; if (on) cfg.seen[k] = ymd(today()); else delete cfg.seen[k]; save();
+    b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); if (when) when.value = on ? cfg.seen[k] : '';
     const c = document.querySelector('[data-count]'); if (c) c.textContent = T().seen(seenCount(c.dataset.count),4);
+    const n = document.querySelector(`[data-n="${k.split('-')[0]}"]`); if (n) n.textContent = R().count(seenCount(k.split('-')[0]),4);
+  },
+  delFirst(b){ if (!sure(b)) return; cfg.firsts = cfg.firsts.filter(x => x.id !== b.dataset.id); save(); keep(); },
+  delGrow(b){ if (!sure(b)) return; cfg.growth = cfg.growth.filter(x => x.id !== b.dataset.id); save(); keep(); },
+  units(b){ store.units = b.dataset.u; save(); keep(); document.querySelector('[data-do=units].cur').focus({preventScroll:true}); },
+  backup(){
+    const body = JSON.stringify({ app:'weeksandleaps', saved:new Date().toISOString(), data:store }, null, 1);
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body],{type:'application/json'})); a.download = `weeksandleaps-backup-${ymd(today())}.json`; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+    $('backupMsg').textContent = R().saved;
+  },
+  doRestore(){ if (!pending) return; store = pending; pending = null; lang = store.lang; cfg = pick(); start = null; save(); render(); $('backupMsg').textContent = R().restored; $('backupMsg').scrollIntoView({block:'center'}); },
+  noRestore(){ pending = null; $('restoreAsk').innerHTML = ''; $('restoreFile').value = ''; },
+  async shareReport(b){
+    const text = [R().report, ...reportHead(), ...reportParts().flatMap(([h,items]) => ['', h.toUpperCase(), ...items.map(([k,x]) => k==='li' ? '- '+x : x)]), '', R().parentNote].join('\n');
+    try{ if (navigator.share) await navigator.share({ title:R().report, text }); else { await navigator.clipboard.writeText(text); b.textContent = R().copied; } }catch(e){}
   },
   move(b){
     const n = +b.dataset.n; start = Math.max(0, Math.min(MAX-9, n ? start+n : nowWeek()-3));
@@ -514,23 +651,51 @@ const DO = {
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics],{type:'text/calendar'})); a.download = 'checkup.ics'; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000);
   },
   async share(b){
-    const text = [T().dear[cfg.who], ...[...$('letterText').children].map(p=>p.textContent), T().love].join('\n\n');
+    const text = [T().dear[store.who], ...[...$('letterText').children].map(p=>p.textContent), T().love].join('\n\n');
     try{ if (navigator.share) await navigator.share({text}); else { await navigator.clipboard.writeText(text); b.textContent = T().copied; } }catch(e){}
   },
 };
 addEventListener('click', e => { const b = e.target.closest('[data-do]'); if (b) DO[b.dataset.do](b); });
-addEventListener('submit', e => {
-  e.preventDefault();
-  const b = $('birthInput').value, d = $('dueInput').value, err = check(b,d);
-  $('setupErr').textContent = err; if (err) return;
-  const same = cfg && cfg.birthDate===b;
-  cfg = { ...(cfg||{}), birthDate:b, lang, who:document.querySelector('[name=who]:checked').value, seen:same?cfg.seen:{}, q:same?cfg.q:{}, appt:same?cfg.appt:{} };
-  if (d) cfg.dueDate = d; else delete cfg.dueDate;
-  start = null; save(); history.replaceState(null,'','#home'); open(true);
-});
+const SUBMIT = {
+  setupForm(){
+    const b = $('birthInput').value, d = $('dueInput').value, err = check(b,d);
+    $('setupErr').textContent = err; if (err) return;
+    const name = $('nameInput').value.trim().slice(0,40), who = document.querySelector('[name=who]:checked').value;
+    if (!store || setupMode === 'add'){
+      const baby = cleanBaby({ birthDate:b, dueDate:d, name });
+      if (store){ store.babies.push(baby); store.cur = baby.id; } else store = { v:2, lang, who, units:defaultUnits(), cur:baby.id, babies:[baby] };
+    } else { cfg.birthDate = b; cfg.name = name; if (d) cfg.dueDate = d; else delete cfg.dueDate; }
+    store.who = who; store.lang = lang; cfg = pick(); start = null; save();
+    /* ask the browser not to clear this site's data when space runs low */
+    try{ if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }catch(e){}
+    history.replaceState(null,'','#home'); open(true);
+  },
+  firstForm(){
+    const t = $('ft').value.trim(), d = $('fd').value;
+    if (!t){ $('ft').focus(); return; } if (!isDate(d) || parse(d) > today()){ $('fd').focus(); return; }
+    cfg.firsts.push({ id:uid(), t:t.slice(0,120), d, n:$('fn').value.trim().slice(0,500) }); save(); keep();
+  },
+  growForm(){
+    const d = $('gd').value, us = store.units === 'us', e = { id:uid(), d };
+    const g = us ? (numIn('glb')*16 + numIn('goz'))*28.349523 : numIn('gkg')*1000, l = numIn('gl')*(us?2.54:1), h = numIn('gh')*(us?2.54:1);
+    if (g) e.g = Math.round(g); if (l) e.l = Math.round(l*100)/100; if (h) e.h = Math.round(h*100)/100;
+    const ok = isDate(d) && parse(d) <= today() && (e.g||e.l||e.h) && (!e.g || (e.g >= 300 && e.g <= 30000)) && (!e.l || (e.l >= 20 && e.l <= 120)) && (!e.h || (e.h >= 20 && e.h <= 60));
+    if (!ok){ $('growErr').textContent = R().growthErr; return; }
+    cfg.growth.push(e); save(); keep();
+  },
+};
+addEventListener('submit', e => { e.preventDefault(); const f = SUBMIT[e.target.id]; if (f) f(); });
 addEventListener('input', e => { const q = e.target.dataset.q; if (q){ cfg.q[q] = e.target.value; $('qp').textContent = e.target.value; save(); } });
 addEventListener('change', e => {
   const t = e.target;
+  if (t.dataset.seen && cfg.seen[t.dataset.seen]){ cfg.seen[t.dataset.seen] = isDate(t.value) && parse(t.value) <= today() ? t.value : true; save(); }
+  if (t.id === 'restoreFile' && t.files[0]){
+    const r = R(), f = t.files[0];
+    (f.size > 3e6 ? Promise.reject() : f.text()).then(x => { const j = JSON.parse(x), c = clean(j && j.data ? j.data : j); if (!c) throw 0;
+      pending = c; $('backupMsg').textContent = '';
+      $('restoreAsk').innerHTML = `<p><b>${r.confirm(esc(r.babies(c.babies.length) + (c.babies.some(b=>b.name) ? ` (${c.babies.map(b=>b.name).filter(Boolean).join(', ')})` : '')))}</b></p><button class="btn" data-do="doRestore">${r.doRestore}</button><button class="text" data-do="noRestore">${r.cancel}</button>`;
+    }).catch(() => { pending = null; $('restoreAsk').innerHTML = ''; $('backupMsg').textContent = r.bad; t.value = ''; });
+  }
   if (t.dataset.appt){ if (isDate(t.value)) cfg.appt[t.dataset.appt] = t.value; else delete cfg.appt[t.dataset.appt]; save(); }
   if ('due' in t.dataset && dueOk(cfg.birthDate,t.value)){ if (t.value) cfg.dueDate = t.value; else delete cfg.dueDate; save(); const y = scrollY; render(); scrollTo(0,y); $('due2').focus({preventScroll:true}); }
 });

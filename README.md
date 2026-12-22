@@ -23,6 +23,9 @@ What to expect this week, one thing to do about it, milestones to spot, and a le
 Enter your baby's birth date once. The app then follows their real age:
 
 - **This week**: what's changing, one thing to do, something to try together, and where the advice comes from
+- **Your baby's record**: tick milestones with the date you saw them, add firsts and notes, log weight, length and head size, for one baby or several
+- **Visit report**: one page for the pediatrician to print, save as PDF or share
+- **Backups**: save the record to a file and restore it on any device
 - **Why so fussy?**: leaps, growth spurts, the crying weeks, teething, sleep changes and separation anxiety, with what you may notice, what helps, and when to call the pediatrician
 - **Dear mama / Dear papa**: a short letter from your baby that changes as they grow
 - **Ahead**: a giraffe ruler of the weeks, with birthdays on their real dates, plus the normal range for sitting, crawling and walking
