@@ -85,6 +85,18 @@
     .gmini svg{ left:-14px; } .gmini span{ left:100px; right:0; font-size:13px; }
   }
 
+  /* fussy times */
+  h3{ margin:6px 0 0; font-size:17px; font-weight:800; }
+  ul{ margin:0; padding-left:22px; display:flex; flex-direction:column; gap:4px; }
+  li::marker{ color:var(--berry); } .berry li::marker{ color:#fff; }
+  .sec{ margin:10px 4px 0; font-size:22px; }
+  .tag{ align-self:flex-start; font-size:14px; font-weight:800; background:rgba(255,255,255,.6); border-radius:14px; padding:4px 12px; }
+  .now ul{ font-weight:800; } .go{ font-weight:800; color:var(--berry); text-decoration:underline; text-underline-offset:3px; margin-top:2px; }
+  .soon{ display:flex; flex-direction:column; }
+  .soon a{ display:flex; flex-direction:column; justify-content:center; min-height:52px; padding:6px 0; color:var(--ink); text-decoration:none; line-height:1.25; border-top:2px solid rgba(74,29,51,.12); }
+  .soon a:first-child{ border-top:0; } .soon span{ font-size:15px; }
+  .gir a b, .gir a small{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
   /* milestone hearts */
   .check{ display:flex; align-items:center; gap:12px; width:100%; min-height:54px; padding:5px 0; border:0; background:none; font-weight:700; line-height:1.3; text-align:left; }
   .check svg{ flex:none; width:38px; }
@@ -156,7 +168,7 @@
     .rowA .big{ font-size:52px; }
     .grow{ flex:1; }
     .paceRow{ display:grid; grid-template-columns:1fr 1.7fr; gap:64px; padding:36px 0 24px; } .paceRow h2{ font-size:38px; }
-    footer{ flex-direction:row; justify-content:space-between; }
+    footer{ flex-direction:row; justify-content:space-between; gap:32px; text-align:left; } footer span{ flex:1; } footer span:last-child{ text-align:right; }
   }
   @media (min-width:900px) and (max-width:1160px){ .rowA .hero h1{ font-size:36px; } .rowA .hero .art.tall{ height:270px; right:14px; } }
   @media (prefers-reduced-motion:no-preference){
@@ -283,7 +295,7 @@ const icon = p => `<svg aria-hidden="true" width="22" height="22" viewBox="0 0 2
 const ICONS = { home:'<path d="M12 20C5 15 3 11.500 3 8.500A4.500 4.500 0 0 1 12 7A4.500 4.500 0 0 1 21 8.500C21 11.500 19 15 12 20Z"/>', ahead:'<path d="M4 18V12M10 18V6M16 18V10M22 18V3"/>', doctor:'<path d="M6 3H18V21H6ZM9 8H15M9 12H15M9 16H12"/>', you:'<circle cx="12" cy="8" r="4"/><path d="M4 21C4 16 8 14 12 14S20 16 20 21"/>', edit:'<path d="M4 20L5 15L16 4L20 8L9 19Z"/>' };
 
 /* ================= pieces ================= */
-const src = k => `<a class="src" href="${SOURCES[k].u}" target="_blank" rel="noopener">${SOURCES[k].n[lang]}${T().linkNote}</a>`;
+const src = k => Array.isArray(k) ? k.map(src).join('') : `<a class="src" href="${SOURCES[k].u}" target="_blank" rel="noopener">${SOURCES[k].n[lang]}${T().linkNote}</a>`;
 const tile = (c,html,href) => href ? `<a class="tile ${c}" href="${href}">${html}</a>` : `<section class="tile ${c}">${html}</section>`;
 const acts = () => `<button class="chip" data-do="lang" lang="${lang==='en'?'es':'en'}">${T().other}</button><button class="chip icon" data-do="edit" aria-label="${T().settings}" title="${T().settings}">${icon(ICONS.edit)}</button>`;
 const back = () => `<a class="back" href="#home"><svg aria-hidden="true" width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2L2 10L10 18"/></svg>${T().back}</a>`;
@@ -297,18 +309,61 @@ function countdown(){
   const d = addMonths(birth(),at) - t, l = T().month(at);
   return d === 0 ? `<b class="big" style="font-size:28px">${T().today}</b><span>${T().turned(l)}</span>` : `<b class="big">${d}</b><span>${T().until(d,l)}</span>`;
 }
-/* extra tiles that only belong to certain weeks */
-function extras(w){
-  const d = devWeek(w), age = Math.floor((dayFor(w)-birth())/7), U = T(), out = [];
-  if (age < 13) out.push(tile('peach', `<h2>${U.feverT}</h2><p><b>${U.feverB}</b></p>${src('fever')}`));
-  if (d >= 6 && d <= 14) out.push(tile('sky', `<h2>${U.cryT}</h2><p>${U.cryB}</p>${src('crying')}`));
-  if (SPURTS.some(([a,b]) => d>=a && d<=b)) out.push(tile('butter', `<h2>${U.spurtT}</h2><p>${U.spurtB}</p>`));
-  if (d >= 15 && d < 52) out.push(tile('sky', `<h2>${U.teethT}</h2><p>${U.teethB}</p><p><b>${U.teethHot}</b></p>${src('teething')}`));
-  if (d >= 52) out.push(tile('sky', `<h2>${U.molarT}</h2><p>${U.molarB}</p>${src('brush')}`));
-  const L = leapAt(w); if (L) out.push(tile('lilac', `<h2>${U.leapT(L)}</h2><p>${U.leapB}</p>`));
+/* ---------- fussy times: what is going on in a given week ---------- */
+const F = () => FUSS[lang];
+const inR = (x,r) => x >= r.a && x <= r.b;
+const leapBase = () => cfg.dueDate ? parse(cfg.dueDate) : birth();
+function events(w){
+  const d = devWeek(w), lw = Math.floor((dayFor(w)-leapBase())/7), out = [];
+  if (dayFor(w) < devStart() && early()) return out;
+  for (const x of LEAPS) if (inR(lw,x)) out.push({k:'leap', id:'leap'+x.n, x});
+  for (const x of SPURT_AGES) if (inR(d,x)) out.push({k:'spurt', id:'spurt'+x.a, x});
+  if (inR(d,CRY)) out.push({k:'cry', id:'cry'});
+  const t = TEETH.filter(x => inR(d,x)); if (t.length) out.push({k:'teeth', id:'teeth'+t[t.length-1].a, t});
+  for (const x of SLEEP) if (inR(d,x)) out.push({k:'sleep', id:'sleep'+x.a, x});
+  if (inR(d,SEP)) out.push({k:'sep', id:'sep'});
   return out;
 }
-function leapAt(w){ const s = cfg.dueDate ? parse(cfg.dueDate) : birth(); return LEAP_WEEKS.indexOf(Math.floor((weekStart(w)+6-s)/7))+1; }
+const evLabel = e => { const f = F(); return e.k==='leap' ? f.leap.label(e.x.n, e.x[lang].name) : e.k==='spurt' ? f.spurt.label(e.x[lang]) : e.k==='teeth' ? (e.t[e.t.length-1].a===17 ? e.t[0].s[lang] : `${f.teeth.label}: ${e.t[e.t.length-1].s[lang].toLowerCase()}`) : e.k==='sleep' ? e.x[lang].name : f[e.k].label; };
+const evShort = e => { const f = F(); return e.k==='leap' ? f.leap.short(e.x.n) : e.k==='teeth' ? e.t[e.t.length-1].s[lang] : e.k==='sleep' ? e.x[lang].name : f[e.k].short; };
+const started = w => { const b = w>0 ? events(w-1).map(e=>e.id) : []; return events(w).filter(e => !b.includes(e.id)); };
+const ul = a => `<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const EVC = { leap:'lilac', spurt:'butter', cry:'sky', teeth:'peach', sleep:'sky', sep:'pink' };
+function evTile(e){
+  const f = F(), k = f[e.k], x = e.x && e.x[lang];
+  const body = { 
+    leap: () => `<p class="tag">${k.tag(e.x.a,e.x.b)}</p><h2>${evLabel(e)}</h2><p>${x.what}</p><h3>${f.notice}</h3>${ul(k.signs)}<h3>${f.new}</h3>${ul(x.after)}<h3>${f.helps}</h3>${ul(k.help)}<p>${k.pass}</p><p class="small">${k.note}</p>`,
+    spurt:() => `<h2>${evLabel(e)}</h2><p>${k.what}</p><h3>${f.notice}</h3>${ul(k.signs)}<h3>${f.helps}</h3>${ul(k.help)}<p>${k.pass}</p>${src('spurts')}`,
+    cry:  () => `<h2>${k.label}</h2><p>${k.what}</p><h3>${f.notice}</h3>${ul(k.signs)}<h3>${f.helps}</h3>${ul(k.help)}<p>${k.pass}</p>${src('crying')}`,
+    teeth:() => `<h2>${k.label}</h2><p>${k.what}</p><h3>${f.coming}</h3>${ul(e.t.map(t=>t[lang]))}<h3>${f.notice}</h3>${ul(k.signs)}<h3>${f.helps}</h3>${ul(k.help)}<p>${k.avoid}</p><p><b>${k.not}</b></p>${src('teething')}${src('teethchart')}`,
+    sleep:() => `<h2>${x.name}</h2><p>${x.what}</p><h3>${f.notice}</h3>${ul(k.signs)}<h3>${f.helps}</h3>${ul(k.help)}<p>${k.pass}</p>${src('sleepchg')}`,
+    sep:  () => `<h2>${k.label}</h2><p>${k.what}</p><h3>${f.notice}</h3>${ul(k.signs)}<h3>${f.helps}</h3>${ul(k.help)}<p>${k.pass}</p>${src('sepanx')}`,
+  }[e.k]();
+  return tile(`${EVC[e.k]} ev`, `${body}<p class="small"><b>${f.ask}</b></p>`);
+}
+/* the next few fussy stretches after week w, with the date each starts */
+function upcoming(w, n){
+  const out = [];
+  for (let k = w+1; k <= MAX && out.length < n; k++) for (const e of started(k)) if (out.length < n) out.push([k, e]);
+  return out;
+}
+const comingList = (w,n) => { const u = upcoming(w,n), f = F(); return u.length ? `<div class="soon">${u.map(([k,e]) => `<a href="#week-${k}"><b>${evLabel(e)}</b><span>${f.around(fmt(weekStart(k)))}</span></a>`).join('')}</div>` : `<p>${f.nextNone}</p>`; };
+function nowTile(w){
+  const ev = events(w), f = F();
+  if (!ev.length){ const u = upcoming(w,1)[0]; return tile('lilac now', `<h2>${f.homeCalm}</h2><p>${f.homeCalmB}</p>${u?`<p><b>${f.next}:</b> ${evLabel(u[1])}, ${f.around(fmt(weekStart(u[0])))}</p>`:''}`, `#week-${w}`); }
+  return tile('lilac now', `<h2>${f.homeT}</h2>${ul(ev.map(evLabel))}<span class="go">${f.more}</span>`, `#week-${w}`);
+}
+function skillsTile(w){
+  const d = devWeek(w), sk = SKILLS.filter(x => inR(d,x)), f = F();
+  return sk.length ? tile('mint', `<h2>${f.skillsT}</h2><p>${f.skillsB}</p>${ul(sk.map(x=>`<b>${x[lang]}</b> (${x.by[lang]})`))}${src([...new Set(sk.map(x=>x.src))])}`) : '';
+}
+/* everything about why this week may be hard, for the week page */
+function fussy(w){
+  const ev = events(w), f = F(), U = T(), age = Math.floor((dayFor(w)-birth())/7);
+  const fever = age < 13 ? tile('peach', `<h2>${U.feverT}</h2><p><b>${U.feverB}</b></p>${src('fever')}`) : '';
+  const call = tile('berry ev', `<h2>${f.callT}</h2>${ul(f.call)}<p><b>${f.call911}</b></p><a class="src" style="color:#fff" href="${SOURCES.sick.u}" target="_blank" rel="noopener">${SOURCES.sick.n[lang]}${U.linkNote}</a>`);
+  return `${ev.length?`<h2 class="sec">${f.why}</h2>`:tile('lilac', `<h2>${f.homeCalm}</h2><p>${f.homeCalmB}</p>`)}${ev.map(evTile).join('')}${fever}${call}`;
+}
 
 function ruler(){
   const cur = nowWeek(), s = start, U = T(), n = Math.min(10, MAX-s+1);
@@ -316,15 +371,14 @@ function ruler(){
   for (let i=0;i<n;i++){
     const w = s+i, y = 552-i*34, m = monthIn(w), here = w===cur;
     svg += `<path d="M154 ${y}H128" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>` + (here ? heart(98,y+8,1.65,RD)+num(98,y+4,w>99?16:20,w,'#fff') : num(98,y+8,22,w));
-    const d = devWeek(w), notes = [];
-    if (here) notes.push([U.here, m ? `${U.month(m)}: ${fmt(addMonths(birth(),m))}` : range(weekStart(w),weekStart(w)+6)]);
-    else if (w===0) notes.push([U.born, fmt(birth())]);
-    else if (m) notes.push([U.month(m), fmt(addMonths(birth(),m))]);
-    else if (SPURTS.some(([a])=>a===d)) notes.push([U.spurt]);
-    else if (leapAt(w)) notes.push([U.leap]);
-    else if (STAGES.some(x=>x.w===d && x.w>0)) notes.push([STAGES.find(x=>x.w===d)[lang].t]);
-    const t = notes[0];
-    rows += `<a href="#week-${w}" style="top:${y-14-17}px" aria-label="${U.week(w)}${t?', '+t.filter(Boolean).join(', '):''}">${t?`<b${t[1]?'':' style="font-size:15px;font-weight:700"'}>${t[0]}</b>${t[1]?`<small>${t[1]}</small>`:''}`:''}</a>`;
+    const ev = events(w), st = started(w).map(e=>e.id);
+    const tags = ev.filter(e => e.k==='leap' || e.k==='spurt' || st.includes(e.id)).map(evShort);
+    const md = m && `${U.month(m)}, ${fmt(addMonths(birth(),m),{month:'short',day:'numeric'})}`;
+    const t = here ? [U.here, [md, ...tags].filter(Boolean).join(' · ') || range(weekStart(w),weekStart(w)+6)]
+      : w===0 ? [U.born, fmt(birth())]
+      : m ? [md, tags.join(' · ')]
+      : tags.length ? [tags[0], tags.slice(1).join(' · ')] : null;
+    rows += `<a href="#week-${w}" style="top:${y-14-17}px" aria-label="${U.week(w)}${t?', '+t.filter(Boolean).join(', '):''}">${t?`<b>${t[0]}</b>${t[1]?`<small>${t[1]}</small>`:''}`:''}</a>`;
   }
   return `<section class="tile sky gir" id="ruler"><div class="neck"><svg role="img" aria-label="${U.giraffe}" viewBox="0 14 350 566">${neck(590)}${GHEAD}${svg}</svg>${rows}</div></section>
   <div class="moves"><button class="chip" data-do="move" data-n="-8" ${s<=0?'disabled':''}>${U.earlier}</button><button class="chip" data-do="move" data-n="0">${U.today}</button><button class="chip" data-do="move" data-n="8" ${s+9>=MAX?'disabled':''}>${U.later}</button></div>`;
@@ -347,22 +401,22 @@ const VIEWS = {
     const hello = `<div class="hello"><div><h1>${U.hello[h<12?0:h<18?1:2]}</h1>${ageText()}</div><div class="acts">${acts()}</div></div>`;
     const env = tile('peach env', `<span class="dear">${U.dear[cfg.who]}</span>${envelope}`, '#letter'), cnt = c => tile(`${c} count${addMonths(birth(),ageAt(birth(),Math.max(birth(),today())).m)===today()&&today()>birth()?' now':''}`, countdown(), '#ahead');
     if (wide.matches) return `${hello}<div class="rowA">${tile('pink hero', `<h1>${s.t}. ${s.s}.</h1><p>${s.b}</p>${src(S.src)}${artAt(w)}`)}<div class="col"><div class="two">${env}${cnt('sky')}</div>${tile('mint grow', `<h2 data-count="${m}">${U.seen(seenCount(m),4)}</h2>${checks(m)}${note(m)}`)}</div></div>
-      <div class="rowB"><div class="col">${ruler()}</div><div class="col">${tryTile(s)}${extras(w).join('')}</div>${tile('lilac', `<h2>${U.how[cfg.who]}</h2><p>${U.forYou}</p><p>${U.sadT} ${U.sadB}</p><div style="margin:auto -8px -20px">${parentArt()}</div>`, '#you')}</div>
+      <div class="rowB"><div class="col">${ruler()}</div><div class="col">${nowTile(w)}${tile('butter', `<h2>${F().next}</h2>${comingList(w,4)}`)}${tryTile(s)}</div>${tile('pink', `<h2>${U.how[cfg.who]}</h2><p>${U.forYou}</p><p>${U.sadT} ${U.sadB}</p><div style="margin:auto -8px -20px">${parentArt()}</div>`, '#you')}</div>
       <div class="paceRow"><div class="open">${paceText()}</div>${pace()}</div>${readyTile()}`;
-    return `${hello}${tile('pink hero', `<h1>${s.t}</h1><p>${s.s}</p>${artAt(w)}`, `#week-${w}`)}
+    return `${hello}${tile('pink hero', `<h1>${s.t}</h1><p>${s.s}</p>${artAt(w)}`, `#week-${w}`)}${nowTile(w)}
       <div class="two">${tile('sky gmini', `${giraffeMini(w)}<span>${U.weeksOld(w)}</span>`, '#ahead')}<div class="col">${env}${cnt('butter')}</div></div>
-      <div class="two">${tile('mint', `<h2>${U.seen(seenCount(m),4)}</h2>${minis(m)}`, `#week-${w}`)}${tile('lilac', `<h2>${U.how[cfg.who]}</h2><p>${U.minute}</p>`, '#you')}</div>${readyTile()}`;
+      <div class="two">${tile('mint', `<h2>${U.seen(seenCount(m),4)}</h2>${minis(m)}`, `#week-${w}`)}${tile('pink', `<h2>${U.how[cfg.who]}</h2><p>${U.minute}</p>`, '#you')}</div>${readyTile()}`;
   },
   week(w){
     const S = stageAt(w), s = S[lang], U = T(), m = listAt(w), a = ageAt(devStart(), Math.max(devStart(), dayFor(w)));
     return `${back()}${tile('pink', `<p><b>${U.week(w)}, ${range(weekStart(w),weekStart(w)+6)}</b><br>${ageText(w)}${early()?`<br>${U.corrected(U.age(a.m,a.w))}`:''}</p><h1>${s.t}.<br>${s.s}.</h1><p>${s.b}</p>${src(S.src)}<div style="width:230px;align-self:center;margin:8px 0 -20px">${artAt(w)}</div>`)}
-      ${tile('mint', `<h2>${U.haveSeen}</h2>${checks(m)}${note(m)}`)}${tryTile(s)}${extras(w).join('')}
+      ${fussy(w)}${skillsTile(w)}${tile('mint', `<h2>${U.haveSeen}</h2>${checks(m)}${note(m)}`)}${tryTile(s)}
       <div class="moves">${w>0?`<a class="chip" href="#week-${w-1}">${U.prev}</a>`:''}${w<MAX?`<a class="chip" href="#week-${w+1}">${U.next}</a>`:''}</div>`;
   },
   ahead(){
     const U = T(), w = nowWeek(), i = STAGES.indexOf(stageAt(w)), n = STAGES[i+1];
     const at = n && Math.min(MAX, n.w>=MAX ? MAX : n.w + Math.ceil((devStart()-birth())/7));
-    return `<h1>${U.ahead}</h1>${ruler()}${n?tile('pink', `<p><b>${U.upNext}, ${U.week(at).toLowerCase()}</b></p><h2>${n[lang].t}</h2><p>${n[lang].s}</p>`, `#week-${at}`):''}<div class="open">${paceText()}${pace()}</div>${earlyTile()}`;
+    return `<h1>${U.ahead}</h1>${ruler()}${n?tile('pink', `<p><b>${U.upNext}, ${U.week(at).toLowerCase()}</b></p><h2>${n[lang].t}</h2><p>${n[lang].s}</p>`, `#week-${at}`):''}${tile('butter', `<h2>${F().next}</h2>${comingList(w,6)}`)}<div class="open">${paceText()}${pace()}</div>${earlyTile()}`;
   },
   doctor(){
     const U = T(), v = nextVisit(), m = listAt(nowWeek()), k = v||'later', d = v && addMonths(birth(),v);
@@ -376,7 +430,7 @@ const VIEWS = {
   },
   letter(){
     const U = T(), w = nowWeek(), s = stageAt(w)[lang], a = ageAt(birth(),Math.max(birth(),today())), n = a.m+1;
-    const lines = [w===0?U.imAge(0,0):U.imAge(a.m, w), ...s.l]; if (n<=24) lines.push(U.turn(U.month(n), fmt(addMonths(birth(),n))));
+    const lines = [w===0?U.imAge(0,0):U.imAge(a.m, w), ...s.l]; if (events(w).some(e=>e.k!=='sep')) lines.push(F().letter); if (n<=24) lines.push(U.turn(U.month(n), fmt(addMonths(birth(),n))));
     return `${back()}<section class="tile peach letter"><svg aria-hidden="true" viewBox="0 0 350 150">${heart(40,70,1.2,'#F58F73')}${heart(312,92,.9,'#F58F73')}${heart(300,36,.6,'#F58F73')}${head(175,94,1.15)}</svg>
       <div class="paper"><svg class="hands" aria-hidden="true" viewBox="0 0 322 40"><rect x="72" width="46" height="34" rx="17" fill="${SK}"/><rect x="204" width="46" height="34" rx="17" fill="${SK}"/></svg><h1>${U.dear[cfg.who]}</h1><div id="letterText" style="display:contents">${lines.map(l=>`<p>${l}</p>`).join('')}</div><p class="love">${U.love}</p></div>
       <svg class="flap" aria-hidden="true" viewBox="0 0 350 120"><path d="M0 0L175 84L350 0V120H0Z" fill="#F58F73"/>${heart(175,88,1.5,RD)}</svg></section>
@@ -405,7 +459,7 @@ function render(moved){
   $('barActs').innerHTML = acts();
   $('view').className = v==='home' ? '' : 'narrow';
   $('view').innerHTML = VIEWS[v](arg);
-  $('foot').innerHTML = `<span>${U.made}</span><span>${U.priv}</span>`;
+  $('foot').innerHTML = `<span><b>${F().disclaimer}</b></span><span>${U.made} ${U.priv}</span>`;
   const q = document.querySelector('[data-q]');
   if (q){ q.value = cfg.q[q.dataset.q] || ''; $('qp').textContent = q.value; }
   if (moved){ scrollTo(0,0); $('view').focus({preventScroll:true}); }
@@ -422,7 +476,7 @@ function setup(){
     <fieldset class="who"><legend>${U.whoL}</legend><label><input type="radio" name="who" value="mama" ${c.who!=='papa'?'checked':''}>${U.mama}</label><label><input type="radio" name="who" value="papa" ${c.who==='papa'?'checked':''}>${U.papa}</label></fieldset>
     <label for="dueInput">${U.earlyL}</label><input type="date" id="dueInput" value="${c.dueDate||''}" aria-describedby="setupErr">
     <p class="err" id="setupErr" role="alert"></p><button class="btn" type="submit">${U.go}</button>
-    <p class="small">${U.priv}</p><div class="acts" style="justify-content:center;flex-wrap:wrap"><button class="text" type="button" data-do="lang" lang="${lang==='en'?'es':'en'}">${U.other}</button>${cfg?`<button class="text" type="button" data-do="cancel">${U.cancel}</button>`:''}</div></form>`;
+    <p class="small">${U.priv}</p><p class="small">${FUSS[lang].disclaimer}</p><div class="acts" style="justify-content:center;flex-wrap:wrap"><button class="text" type="button" data-do="lang" lang="${lang==='en'?'es':'en'}">${U.other}</button>${cfg?`<button class="text" type="button" data-do="cancel">${U.cancel}</button>`:''}</div></form>`;
 }
 const dueOk = (b,d) => !d || (isDate(d) && parse(d)>=parse(b) && parse(d)-parse(b)<=125);
 function check(b,d){

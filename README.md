@@ -23,6 +23,7 @@ What to expect this week, one thing to do about it, milestones to spot, and a le
 Enter your baby's birth date once. The app then follows their real age:
 
 - **This week**: what's changing, one thing to do, something to try together, and where the advice comes from
+- **Why so fussy?**: leaps, growth spurts, the crying weeks, teething, sleep changes and separation anxiety, with what you may notice, what helps, and when to call the pediatrician
 - **Dear mama / Dear papa**: a short letter from your baby that changes as they grow
 - **Ahead**: a giraffe ruler of the weeks, with birthdays on their real dates, plus the normal range for sitting, crawling and walking
 - **Doctor**: milestones you've seen and questions to ask, ready to print, and the checkup in your calendar
@@ -113,7 +114,7 @@ Weeks & Leaps collects nothing. There is no backend, no account system, and no a
 
 ## ⚠️ Disclaimer
 
-This is **general information, not medical advice**, and it hasn't been reviewed by a pediatrician. Every baby develops differently. If you have any concerns about your child's development, talk to your pediatrician.
+This is **not a doctor and not medical advice**. It is general information that follows public guidance from the American Academy of Pediatrics, the CDC, the WHO and other medical organizations, and it hasn't been reviewed by a pediatrician. Leaps come from the book *The Wonder Weeks*, not from pediatric guidelines. Every baby develops differently. If you have any concerns about your child's development, talk to your pediatrician.
 
 ## Roadmap
 
