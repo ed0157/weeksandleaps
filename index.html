@@ -43,9 +43,10 @@
   #app{ max-width:560px; margin:0 auto; padding:calc(22px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(112px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left)); }
   #view{ display:flex; flex-direction:column; gap:var(--gap); }
   .bar .brand, .bar .acts{ display:none; }
-  .tabs{ position:fixed; z-index:5; left:50%; transform:translateX(-50%); bottom:calc(14px + env(safe-area-inset-bottom)); width:min(420px,calc(100% - 32px)); padding:5px; border-radius:33px; background:#fff; box-shadow:0 6px 24px rgba(74,29,51,.22); display:flex; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x proximity; scrollbar-width:none; }
-  .tabs::-webkit-scrollbar{ display:none; }
-  .tabs a{ flex:0 0 23.500%; scroll-snap-align:start; min-height:54px; border-radius:27px; color:var(--ink); font-size:14px; font-weight:800; line-height:1.2; text-decoration:none; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; text-align:center; }
+  .tabs{ position:fixed; z-index:5; left:50%; transform:translateX(-50%); bottom:calc(14px + env(safe-area-inset-bottom)); width:min(420px,calc(100% - 32px)); padding:5px; border-radius:33px; background:#fff; box-shadow:0 6px 24px rgba(74,29,51,.22); display:flex; align-items:center; }
+  .track{ flex:1; min-width:0; display:flex; overflow-x:auto; overscroll-behavior-x:contain; scroll-snap-type:x proximity; scrollbar-width:none; } .track::-webkit-scrollbar{ display:none; }
+  .more{ flex:none; width:36px; height:54px; padding:0; border:0; background:none; color:#fff; cursor:pointer; display:grid; place-items:center; } .more svg{ padding:6px; border-radius:50%; background:var(--berry); width:28px; height:28px; } .more.off{ visibility:hidden; }
+  .tabs a{ flex:0 0 33.334%; scroll-snap-align:start; min-height:54px; border-radius:27px; color:var(--ink); font-size:14px; font-weight:800; line-height:1.2; text-decoration:none; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; text-align:center; }
   .tabs a[aria-current]{ background:var(--pink); }
   .tabs svg{ width:22px; height:22px; }
   .hello h1{ font-size:27px; white-space:nowrap; }
@@ -176,7 +177,7 @@
     #app{ max-width:1200px; padding:24px 24px 40px; }
     .bar{ display:flex; align-items:center; justify-content:space-between; gap:24px; margin-bottom:26px; }
     .bar .brand{ display:block; font-size:23px; font-weight:800; color:var(--ink); text-decoration:none; } .bar .acts{ display:flex; }
-    .tabs{ position:static; transform:none; width:auto; padding:0; box-shadow:none; gap:4px; overflow:visible; }
+    .tabs{ position:static; transform:none; width:auto; padding:0; box-shadow:none; } .track{ gap:4px; overflow:visible; } .more{ display:none; }
     .tabs a{ flex:none; white-space:nowrap; min-height:44px; padding:0 18px; border-radius:22px; font-size:17px; } .tabs svg, .hello .acts{ display:none; }
     .hello h1{ font-size:40px; }
     #view.narrow{ max-width:620px; margin:0 auto; }
@@ -383,6 +384,7 @@ function reportParts(){
 /* one report section as plain text blocks */
 const reportPart = ([h, items]) => { let out = '', open = false; for (const [k,x] of items){ if (k==='li'){ if (!open){ out += '<ul>'; open = true; } out += `<li>${esc(x)}</li>`; } else { if (open){ out += '</ul>'; open = false; } out += k==='h' ? `<h3>${esc(x)}</h3>` : `<p>${esc(x)}</p>`; } } return `<section class="tile rep"><h2>${h}</h2>${out}${open?'</ul>':''}</section>`; };
 const paper = () => reportParts().filter(p => p[2]).map(reportPart).join('');
+const safeTile = link => { const r = R(); return tile('lilac noprint', `<h2>${r.safe}</h2><p>${r.safeB}</p><button class="btn" data-do="backup">${r.backup}</button><label class="btn line filebtn" for="restoreFile">${r.restore}</label><input type="file" id="restoreFile" class="vh" accept=".json,application/json">${link ? `<a class="src" href="#help">${r.help}: ${r.helpT.toLowerCase()}</a>` : ''}<p class="small" id="backupMsg" role="status"></p><div id="restoreAsk" class="col"></div>`); };
 function reportHead(){
   const r = R(), U = T(), a = ageAt(devStart(), Math.max(devStart(), today()));
   return [cfg.name, r.born(fmtD(cfg.birthDate)), ageText() + (early() ? `. ${U.corrected(U.age(a.m,a.w))}. ${r.dueOn(fmtD(cfg.dueDate))}` : ''), r.made(fmtD(ymd(today())))].filter(Boolean);
@@ -515,7 +517,7 @@ const VIEWS = {
       ${tile('butter', `<label for="q" style="font-size:24px">${U.questions}</label><textarea id="q" rows="5" data-q="${k}" placeholder="${U.qph}"></textarea><div class="printed" id="qp"></div>`)}
       <a class="tile berry cta" href="#report">${R().openReport}</a>
       <div class="tile lilac noprint"><label for="appt">${U.appt}</label><input type="date" id="appt" data-appt="${k}" value="${ap}"><button class="btn line" data-do="cal">${U.cal}</button></div>
-      <p class="small soft noprint" style="text-align:center">${U.stays}</p>`;
+      ${safeTile(true)}`;
   },
   record(){
     const r = R(), U = T(), cur = listAt(nowWeek()), us = store.units === 'us', t = ymd(today());
@@ -535,7 +537,7 @@ const VIEWS = {
         <p class="err" id="growErr" role="alert"></p><button class="btn line" type="submit">${r.addBtn}</button>
         <div class="moves" role="group" aria-label="${r.unitsL}">${['metric','us'].map((u,i)=>`<button type="button" class="chip${store.units===u?' cur':''}" data-do="units" data-u="${u}" aria-pressed="${store.units===u}">${r.units[i]}</button>`).join('')}</div></form>`)}
       <a class="tile berry cta" href="#report">${r.openReport}</a>
-      ${tile('lilac', `<h2>${r.safe}</h2><p>${r.safeB}</p><button class="btn" data-do="backup">${r.backup}</button><label class="btn line filebtn" for="restoreFile">${r.restore}</label><input type="file" id="restoreFile" class="vh" accept=".json,application/json"><a class="src" href="#help">${r.help}: ${r.helpT.toLowerCase()}</a><p class="small" id="backupMsg" role="status"></p><div id="restoreAsk" class="col"></div>`)}`;
+      ${safeTile(true)}`;
   },
   report(){
     const r = R(), U = T(), head = reportHead();
@@ -553,7 +555,7 @@ const VIEWS = {
     const r = R(), ol = a => `<ol>${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
     return `<h1>${r.helpT}</h1><p>${r.helpB}</p>
       ${tile('pink', `<h2>${r.iosT}</h2>${ol(r.ios)}`)}${tile('mint', `<h2>${r.andT}</h2>${ol(r.and)}`)}${tile('sky', `<h2>${r.pcT}</h2>${ol(r.pc)}`)}
-      ${tile('lilac', `<h2>${r.helpData}</h2><p>${r.helpDataB}</p><a class="src" href="#record">${r.helpRecord}</a>`)}`;
+      ${safeTile()}`;
   },
   letter(){
     const U = T(), w = nowWeek(), s = stageAt(w)[lang], a = ageAt(birth(),Math.max(birth(),today())), n = a.m+1;
@@ -576,14 +578,24 @@ function route(){
   return [Object.hasOwn(VIEWS,h) && h!=='week' ? h : 'home'];
 }
 let shown = '';
+/* arrows on the menu show which way there is more */
+function arrows(){
+  const t = $('tabs').querySelector('.track'); if (!t) return;
+  const [l,r] = $('tabs').querySelectorAll('.more');
+  l.classList.toggle('off', t.scrollLeft < 4); r.classList.toggle('off', t.scrollLeft > t.scrollWidth - t.clientWidth - 4);
+}
+addEventListener('resize', arrows);
 function render(moved){
   const U = T(), [v,arg] = route();
   document.documentElement.lang = lang;
   if (start === null) start = Math.max(0, Math.min(MAX-9, nowWeek()-3));
   const on = v==='week'||v==='letter' ? 'home' : v==='record'||v==='report' ? 'doctor' : v;
   $('tabs').setAttribute('aria-label','Weeks & Leaps');
-  $('tabs').innerHTML = ['home','ahead','doctor','you','help'].map((k,i)=>`<a href="#${k}"${k===on?' aria-current="page"':''}>${icon(ICONS[k])}${U.nav[i]}</a>`).join('');
-  const cur = $('tabs').querySelector('[aria-current]'); if (cur && !wide.matches) $('tabs').scrollLeft = Math.max(0, cur.offsetLeft - ($('tabs').clientWidth - cur.offsetWidth)/2);
+  const arrow = (d,p) => `<button class="more off" data-do="slide" data-d="${d}" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg></button>`;
+  $('tabs').innerHTML = arrow(-1,'M15 4L7 12L15 20') + '<div class="track">' + ['home','ahead','doctor','you','help'].map((k,i)=>`<a href="#${k}"${k===on?' aria-current="page"':''}>${icon(ICONS[k])}${U.nav[i]}</a>`).join('') + '</div>' + arrow(1,'M9 4L17 12L9 20');
+  const track = $('tabs').querySelector('.track'), cur = track.querySelector('[aria-current]');
+  if (cur && !wide.matches) track.scrollLeft += cur.getBoundingClientRect().left - track.getBoundingClientRect().left - (track.clientWidth - cur.offsetWidth)/2;
+  track.addEventListener('scroll', arrows, {passive:true}); arrows();
   $('barActs').innerHTML = acts();
   $('view').className = v==='home' ? '' : 'narrow';
   $('view').innerHTML = VIEWS[v](arg);
@@ -630,6 +642,7 @@ const DO = {
       setup(setupMode); $('birthInput').value = b; $('dueInput').value = d; $('nameInput').value = n; document.querySelector(`[name=who][value=${w}]`).checked = true;
     } else render();
   },
+  slide(b){ const t = $('tabs').querySelector('.track'); t.scrollBy({ left:b.dataset.d*t.clientWidth*.7, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); },
   edit(){ setup('edit'); }, addBaby(){ setup('add'); }, cancel(){ open(); },
   baby(b){ store.cur = b.dataset.id; cfg = pick(); start = null; save(); const y = scrollY; render(); scrollTo(0,y); const again = document.querySelector('.kids .cur'); if (again) again.focus({preventScroll:true}); },
   removeBaby(b){ if (!sure(b)) return; store.babies = store.babies.filter(x => x !== cfg); store.cur = store.babies[0].id; cfg = pick(); start = null; save(); history.replaceState(null,'','#home'); open(true); },
@@ -647,10 +660,15 @@ const DO = {
   delFirst(b){ if (!sure(b)) return; cfg.firsts = cfg.firsts.filter(x => x.id !== b.dataset.id); save(); keep(); },
   delGrow(b){ if (!sure(b)) return; cfg.growth = cfg.growth.filter(x => x.id !== b.dataset.id); save(); keep(); },
   units(b){ store.units = b.dataset.u; save(); keep(); document.querySelector('[data-do=units].cur').focus({preventScroll:true}); },
-  backup(){
-    const body = JSON.stringify({ app:'weeksandleaps', saved:new Date().toISOString(), data:store }, null, 1);
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([body],{type:'application/json'})); a.download = `weeksandleaps-backup-${ymd(today())}.json`; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000);
-    $('backupMsg').textContent = R().saved;
+  async backup(){
+    const name = `weeksandleaps-backup-${ymd(today())}.json`, file = new File([JSON.stringify({ app:'weeksandleaps', saved:new Date().toISOString(), data:store }, null, 1)], name, {type:'application/json'});
+    /* on a phone the share sheet offers Save to Files; elsewhere, download */
+    if (matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({files:[file]})){
+      try{ await navigator.share({files:[file]}); if ($('backupMsg')) $('backupMsg').textContent = R().savedShare; return; }
+      catch(e){ if (e.name === 'AbortError') return; }
+    }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+    if ($('backupMsg')) $('backupMsg').textContent = R().saved;
   },
   doRestore(){ if (!pending) return; store = pending; pending = null; lang = store.lang; cfg = pick(); start = null; save(); render(); $('backupMsg').textContent = R().restored; $('backupMsg').scrollIntoView({block:'center'}); },
   noRestore(){ pending = null; $('restoreAsk').innerHTML = ''; $('restoreFile').value = ''; },
